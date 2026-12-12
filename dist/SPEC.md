@@ -2,7 +2,7 @@
 
 English | [Deutsch](SPEC.de.md)
 
-Normative description of ELSE notation, a standard for maths input as text. As of: reference implementation, commit bc9774fe2b9f.
+Normative description of ELSE notation, a standard for maths input as text. As of: reference implementation, commit 8dff58a923fe.
 
 - **Target format:** MathML Core (W3C). The route is via LaTeX as an intermediate form: the column "LaTeX" is normative,
   the MathML in `conformance.json` is generated from it with temml.
