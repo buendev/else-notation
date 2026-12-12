@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>ELSE-Notation: Minimalbeispiel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <h1>ELSE-Notation: Minimalbeispiel</h1>
+  <p><a href="minimal.html" hreflang="en" lang="en">English</a> | Deutsch</p>
+  <div id="ausgabe"></div>
+
+  <!-- 1. Der Parser aus diesem Repo (setzt window.ElseNotation); Temml und marked sind darin enthalten. -->
+  <script src="../dist/else-notation.min.js"></script>
+  <!-- 2. Aufruf: Text mit Formeln in Backticks oder math-Blöcken rein, HTML mit MathML raus. -->
+  <script>
+    const text = [
+      'Mitternachtsformel: `x = (-b +- sqrt(b^2 - 4 a c))/(2 a)`',
+      '',
+      '```math',
+      'sum_(k=1)^n k = (n(n+1))/2',
+      '```'
+    ].join('\n');
+    document.getElementById('ausgabe').innerHTML = ElseNotation.renderDocument(text).html;
+  </script>
+</body>
+</html>

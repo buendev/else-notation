@@ -1,0 +1,24 @@
+ELSE-Notation – Siegel (Konformitätszeichen)
+© 2026 Knut Büttner. Alle Rechte vorbehalten.
+
+Das Siegel darf nach der Lizenz für das Konformitätszeichen (KONFORMITAET.md) genutzt werden, also für ein
+Produkt, das die Konformitätstests der im Siegel genannten Fassung besteht. Es wird nur unverändert und als
+Ganzes genutzt.
+
+Die Buchstaben sind aus der Schrift Luciole gesetzt (als Pfade), © 2024–2025 Laurent Bourcellier,
+Jonathan Fabreguettes, Daniel Flipo, lizenziert unter CC BY 4.0 (LICENSES/CC-BY-4.0.txt).
+
+---
+
+Englische Übersetzung. Maßgeblich ist der deutsche Text oben.
+English translation. The German text above is binding.
+
+ELSE notation – seal (conformance mark)
+© 2026 Knut Büttner. All rights reserved.
+
+The seal may be used under the licence for the conformance mark (KONFORMITAET.md), that is for a product
+that passes the conformance tests of the version stated in the seal. It is only used unchanged and as a
+whole.
+
+The letters are set in the font Luciole (as paths), © 2024–2025 Laurent Bourcellier,
+Jonathan Fabreguettes, Daniel Flipo, licensed under CC BY 4.0 (LICENSES/CC-BY-4.0.txt).

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-number-format="point">
+<head>
+  <meta charset="utf-8">
+  <title>ELSE notation: minimal example</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <h1>ELSE notation: minimal example</h1>
+  <p>English | <a href="minimal.de.html" hreflang="de" lang="de">Deutsch</a></p>
+  <div id="output"></div>
+
+  <!-- 1. The parser from this repository (sets window.ElseNotation); Temml and marked are included. -->
+  <script src="../dist/else-notation.min.js"></script>
+  <!-- 2. Call: text with formulas in backticks or math blocks in, HTML with MathML out.
+       data-number-format="point" on <html>: decimal point (2.5) and comma between arguments, as usual in English. -->
+  <script>
+    const text = [
+      'Quadratic formula: `x = (-b +- sqrt(b^2 - 4 a c))/(2 a)`',
+      '',
+      'Area of a circle with radius 2.5 cm: `A = pi * 2.5^2 ~~ 19.63 [cm^2]`',
+      '',
+      '```math',
+      'sum_(k=1)^n k = (n(n+1))/2',
+      '```'
+    ].join('\n');
+    document.getElementById('output').innerHTML = ElseNotation.renderDocument(text).html;
+  </script>
+</body>
+</html>

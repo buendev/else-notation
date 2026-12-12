@@ -1,0 +1,17 @@
+# Änderungen
+
+[English](CHANGELOG.md) | Deutsch
+
+## 1.3.0 (11. Dezember 2026): erste öffentliche Fassung
+
+- **Spezifikation** auf Deutsch (`dist/SPEC.de.md`, maßgeblich) und Englisch (`dist/SPEC.md`), Zeile für Zeile
+  abgeglichen, sodass Eingabe und LaTeX in beiden Sprachen übereinstimmen.
+- **Konformitätstests** (`dist/conformance.json`): Eingabe, erwartetes LaTeX und erwartetes MathML, Abschnitt und Thema
+  auf Englisch und Deutsch.
+- **Baustein** `dist/else-notation.min.js`: eine Skriptdatei mit Temml und marked, legt `window.ElseNotation` an. Läuft
+  offline, braucht keinen Server.
+- **Braille-Code ELSE für MathCAT** (`dist/mathcat`): Regeln, Patch und Tests.
+- **Konformitätszeichen:** das Siegel „kompatibel mit ELSE-Notation 1.3“ auf Deutsch und Englisch, als SVG, PNG, WebP,
+  PDF und EPS, auf hellem und dunklem Grund erkennbar.
+- **Übersicht** aller Schreibweisen mit gesetzten Formeln unter https://buendev.github.io/else-notation/de/.
+- Issue-Vorlagen für neue Schreibweisen, Fehler in der Spezifikation, Fehler im Baustein und neue Testfälle.

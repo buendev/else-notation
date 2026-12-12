@@ -1,0 +1,25 @@
+---
+# Braille code "ELSE" for MathCAT: ELSE notation, a standard for maths input as text,
+# first used in a German school. ELSE is ASCIIMath with a few differences: this file only holds the differences and includes the ASCIIMath file.
+# ASCIIMath rules: MIT License, Copyright (c) 2022 NSoiffer; https://github.com/daisy/MathCAT.
+- include: "../ASCIIMath/definitions.yaml"
+
+- AddSpacing: {
+    "=", "<", ">",
+    "≠", "≤", "≥",
+    "≅", "≈", "≡",
+    "→", "↔", "↠", "↣", "↦", "⇒", "⇔",
+    "mod", "∧", "∨", "∈", "∉", "∼", "∥", "⊥",
+    "⟶", "⟷", "⟹", "⟺", "⟼", "⩽", "⩾",
+  }
+
+- FunctionNames: {
+    "lambda", "Lambda", "and", "or", "if",
+    "lim", "Lim",
+    "sin", "cos", "tan", "arcsin", "arccos", "arctan", "sinh", "cosh", "tanh", "cot", "coth", "sech", "csch", "sec", "csc",
+    "log", "ln", "abs", "norm", "floor", "ceil",
+    "Sin", "Cos", "Tan", "Arcsin", "Arccos", "Arctan", "Sinh", "Cosh", "Tanh", "Cot", "Sec", "Csc",
+    "Log", "Ln", "det", "exp", "dim", "mod", "gcd", "lcm", "lub", "glb", "min", "max",
+    "round", "nderive", "nintegrate", "nsolve",
+    "dbinom", "cbinom", "qbinom", "dhyper", "chyper", "dpoisson", "cpoisson", "dnormal", "cnormal", "qnormal", "Var",
+  }

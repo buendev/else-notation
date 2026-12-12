@@ -1,0 +1,46 @@
+---
+# Braille code "ELSE" for MathCAT: ELSE notation, a standard for maths input as text,
+# first used in a German school. ELSE is ASCIIMath with a few differences: this file only holds the differences and includes the ASCIIMath file.
+# ASCIIMath rules: MIT License, Copyright (c) 2022 NSoiffer; https://github.com/daisy/MathCAT.
+ - include: "../ASCIIMath/unicode.yaml"
+
+# ELSE differences (the last definition of a character wins)
+ - "/": [t: "/"]                        # 0x2f
+ - " ": [t: "𝐖"]                       # 0xa0
+ - "÷": [t: ":"]                        # 0xf7
+ - "∧": [t: "and"]                       # 0x2227
+ - "∨": [t: "or"]                        # 0x2228
+ - "∼": [t: "sim"]                         # 0x223c
+ - "⌈": [t: "ceil("]                     # 0x2308
+ - "⌉": [t: ")"]                         # 0x2309
+ - "⌊": [t: "floor("]                    # 0x230a
+ - "⌋": [t: ")"]                         # 0x230b
+ - "∥": [t: "||"]
+ - "‖": [t: "||"]
+ - "°": [t: "°"]                          # 0xb0 (ASCIIMath writes \circ unless the language is German)
+
+# MathML from other sources (English textbooks): the meaning in ELSE notation
+ - "·": [t: "*"]                          # 0xb7 (middle dot as an operator; as an accent it is dot)
+ - "λ": [t: "𝐖~l𝐖"]                      # 0x3bb (lambda is the mapping in ELSE)
+ - "ϵ": [t: "𝐖epsilon𝐖"]                 # 0x3f5
+ - "–": [t: "-"]                          # 0x2013 (en dash as minus)
+ - "​": [t: ""]                           # 0x200b
+ - "↔": [t: "<=>"]                        # 0x2194 (ASCIIMath writes harr, which ELSE does not know)
+ - "∇": [t: "𝐖nabla𝐖"]                   # 0x2207
+ - "∖": [t: "𝐰\\𝐰"]                       # 0x2216 (set difference A \ B)
+ - "∗": [t: "*"]                          # 0x2217 (as a superscript; the operator f ** g is a rule)
+ - "∘": [t: "𝐰@𝐰"]                        # 0x2218 (composition f @ g; as a superscript it is the degree sign)
+ - "∙": [t: "*"]                          # 0x2219
+ - "∣": [t: "𝐰mid𝐰"]                      # 0x2223 (divides)
+ - "∤": [t: "𝐰!mid𝐰"]                     # 0x2224 (does not divide)
+ - "∬": [t: "𝐖iint𝐖"]                    # 0x222c
+ - "∭": [t: "𝐖iiint𝐖"]                   # 0x222d
+ - "⟨": [t: "<<"]                         # 0x27e8
+ - "⟩": [t: ">>"]                         # 0x27e9
+ - "⟶": [t: "->"]                         # 0x27f6
+ - "⟷": [t: "<=>"]                        # 0x27f7
+ - "⟹": [t: "=>"]                         # 0x27f9
+ - "⟺": [t: "<=>"]                        # 0x27fa
+ - "⟼": [t: "|->"]                        # 0x27fc
+ - "⩽": [t: "<="]                         # 0x2a7d
+ - "⩾": [t: ">="]                         # 0x2a7e

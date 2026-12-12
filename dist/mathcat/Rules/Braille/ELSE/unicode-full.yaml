@@ -1,0 +1,18 @@
+---
+# Braille code "ELSE" for MathCAT: ELSE notation, a standard for maths input as text,
+# first used in a German school. ELSE is ASCIIMath with a few differences: this file only holds the differences and includes the ASCIIMath file.
+# ASCIIMath rules: MIT License, Copyright (c) 2022 NSoiffer; https://github.com/daisy/MathCAT.
+ - include: "../ASCIIMath/unicode-full.yaml"
+
+# ELSE differences (the last definition of a character wins)
+ - "ä": [t: "ä"]                          # 0xe4
+ - "ö": [t: "ö"]                          # 0xf6
+ - "ü": [t: "ü"]                          # 0xfc
+ - "Ä": [t: "Ä"]                          # 0xc4
+ - "Ö": [t: "Ö"]                          # 0xd6
+ - "Ü": [t: "Ü"]                          # 0xdc
+ - "ß": [t: "ß"]                          # 0xdf
+ - "°": [t: "°"]                          # 0xb0
+ - "ı": [t: "i"]                          # 0x131 (dotless i, as under a hat)
+ - "ȷ": [t: "j"]                          # 0x237
+ - "ℓ": [t: "l"]                          # 0x2113 (script l is an ordinary variable; ASCIIMath writes cc l)

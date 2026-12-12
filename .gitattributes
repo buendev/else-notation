@@ -1,0 +1,5 @@
+dist/** -text
+siegel/png/** binary
+siegel/webp/** binary
+siegel/pdf/** binary
+siegel/eps/** -text

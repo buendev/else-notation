@@ -1,0 +1,881 @@
+---
+# Braille code "ELSE" for MathCAT: ELSE notation, a standard for maths input as text,
+# first used in a German school. ELSE is ASCIIMath with a few differences: this file only holds the differences and includes the ASCIIMath file.
+# ASCIIMath rules: MIT License, Copyright (c) 2022 NSoiffer; https://github.com/daisy/MathCAT.
+# Rules with names of their own come first, so they are tried before the ASCIIMath rules for the same tag.
+# Guideline for MathML from other sources (e.g. English textbooks): the notation writes meaning, not typography.
+# Typographic habits are mapped onto the existing ELSE form (bold lowercase letter -> vec(v), bold uppercase letter -> A,
+# script letter -> cc(L), [matrix] -> mat(...)).
+-
+  name: else-lambda
+  tag: mrow
+  match: "count(*)=3 and *[2][self::m:mo][.='↦' or .='⟼']"
+  replace:
+  - t: "𝐖lambda("
+  - x: "*[1]"
+  - t: ";"
+  - x: "*[3]"
+  - t: ")"
+
+-
+  name: else-mixed-number
+  tag: mrow
+  match: "count(*)=3 and *[1][self::m:mn] and *[2][self::m:mo][.='⁤'] and *[3][self::m:mfrac]"
+  replace:
+  - t: "𝐖mixed("
+  - x: "*[1]"
+  - t: ";"
+  - x: "*[3]/*[1]"
+  - t: ";"
+  - x: "*[3]/*[2]"
+  - t: ")"
+
+-
+  # |matrix| is the determinant
+  name: else-det-bars
+  tag: mrow
+  match: "(IsBracketed(., '|', '|') or IsBracketed(., '∣', '∣')) and count(*)=3 and *[2][self::m:mtable]"
+  replace:
+  - t: "𝐖det(mat("
+  - x: "*[2]"
+  - t: "))"
+
+-
+  name: else-abs
+  tag: mrow
+  # not between two operands without an operator (the point P(1|2|3))
+  match: "(IsBracketed(., '|', '|') or IsBracketed(., '∣', '∣')) and count(*)=3 and
+          (*[1][@form='prefix'] or
+           not(preceding-sibling::*[1][not(self::m:mo) or .='⁢'] and following-sibling::*[1][not(self::m:mo) or .='⁢']))"
+  replace:
+  - t: "𝐖abs("
+  - x: "*[2]"
+  - t: ")"
+
+-
+  name: else-norm-double-bar
+  tag: mrow
+  match: "IsBracketed(., '‖', '‖')"
+  replace:
+  - t: "𝐖norm("
+  - x: "*[2]"
+  - t: ")"
+
+-
+  name: else-cases
+  tag: mrow
+  match: "*[1][self::m:mo][.='{'] and *[2][self::m:mtable] and (count(*)=2 or (count(*)=3 and *[3][self::m:mo][.='']))"
+  replace:
+  - t: "𝐖cases("
+  - x: "*[2]/*"
+  - t: ")"
+
+-
+  name: else-cases-row
+  tag: mtr
+  match: "parent::m:mtable[parent::m:mrow[*[1][self::m:mo][.='{'] and *[2][self::m:mtable] and (count(*)=2 or (count(*)=3 and *[3][self::m:mo][.='']))]]"
+  replace:
+  - t: "("
+  - x: "*"
+  - t: ")"
+
+-
+  # A condition column is separated by "::" (cases((x::x>=0)(-x::x<0))). Empty cells and cells with only
+  # the word "if" (else-cases-for) are left out.
+  # A system of equations has no condition column: cells that only split an equation at its relation
+  # (x+y | = | 2, aligned columns) are joined, cases((x+y=2)(x-y=0)).
+  name: else-cases-cell
+  tag: mtd
+  match: "parent::m:mtr[parent::m:mtable[parent::m:mrow[*[1][self::m:mo][.='{'] and *[2][self::m:mtable] and (count(*)=2 or (count(*)=3 and *[3][self::m:mo][.='']))]]]"
+  variables:
+  - Next: "following-sibling::m:mtd[not(contains('||if|for|when|für|falls|wenn|', concat('|', normalize-space(translate(., ' ', '')), '|')))][1]"
+  replace:
+  - test:
+      if: "not(contains('||if|for|when|für|falls|wenn|', concat('|', normalize-space(translate(., ' ', '')), '|')))"
+      then:
+      - x: "*"
+      - test:
+          if: "$Next and
+               not(descendant::*[not(*)][normalize-space(translate(., ' ', ''))!=''][last()][self::m:mo]
+                     [.='=' or .='<' or .='>' or .='≤' or .='≥' or .='≠' or .='≈' or .='≡' or .='⩽' or .='⩾' or .='≅' or .='≃' or .='∝' or
+                      .='→' or .='⇒' or .='⇔' or .='⟹' or .='⟺' or .='≔']) and
+               not($Next/descendant::*[not(*)][normalize-space(translate(., ' ', ''))!=''][1][self::m:mo]
+                     [.='=' or .='<' or .='>' or .='≤' or .='≥' or .='≠' or .='≈' or .='≡' or .='⩽' or .='⩾' or .='≅' or .='≃' or .='∝' or
+                      .='→' or .='⇒' or .='⇔' or .='⟹' or .='⟺' or .='≔'])"
+          then: [t: "::"]
+
+-
+  # "für x > 0" (ELSE, German pages) and "if x > 0", "for", "when" (English textbooks): the word is not written, "::" says it.
+  name: else-cases-for
+  tag: mtext
+  match: "(starts-with(., 'für') or normalize-space(.)='if' or normalize-space(.)='for' or normalize-space(.)='when' or normalize-space(.)='für' or normalize-space(.)='falls' or normalize-space(.)='wenn') and ancestor::m:mtable[parent::m:mrow[*[1][self::m:mo][.='{'] and *[2][self::m:mtable] and (count(*)=2 or (count(*)=3 and *[3][self::m:mo][.='']))]]"
+  replace: [t: ""]
+
+-
+  # a comma that ends the value cell of a case ("x, if x > 0") is typography
+  name: else-cases-comma
+  tag: mo
+  match: ".=',' and not(following-sibling::*) and (parent::m:mtd or parent::m:mrow[not(following-sibling::*)][parent::m:mtd]) and ancestor::m:mtable[1][parent::m:mrow[*[1][self::m:mo][.='{'] and *[2][self::m:mtable] and (count(*)=2 or (count(*)=3 and *[3][self::m:mo][.='']))]]"
+  replace: [t: ""]
+
+-
+  name: else-angle-mo
+  tag: mrow
+  match: "count(*)=2 and *[1][self::m:mo][.='∠' or .='∡']"
+  replace:
+  - t: "𝐖angle("
+  - x: "*[2]"
+  - t: ")"
+
+-
+  name: else-unit
+  tag: mrow
+  match: "@class='else-unit'"
+  replace:
+  - t: "𝐰["
+  - x: "*[2]"
+  - t: "]"
+
+-
+  name: else-unit-word
+  tag: mi
+  match: "ancestor::m:mrow[@class='else-unit']"
+  replace: [x: "text()"]
+
+-
+  name: else-differential
+  tag: mi
+  match: ".='d' and count(following-sibling::*)=2 and following-sibling::*[2][self::m:mi] and ancestor::m:mrow[preceding-sibling::*[1][descendant-or-self::*[.='∫' or .='∬' or .='∭' or .='∮']]]"
+  replace:
+  - t: "𝐖"
+  - x: "text()"
+
+-
+  # Bold letters and digits (mathvariant="bold", Mathematical Bold characters) in English textbooks:
+  # a bold lowercase letter and the bold zero are vectors, vec(v) and vec(0); a bold uppercase letter is a matrix
+  # (or a vector field), written as the plain letter A; a bold digit 1-9 is emphasis, written as the plain digit.
+  # Only after an element or subset sign is a bold N, Z, Q, R, C a number set (x in RR, x in RR^n).
+  name: else-bold-number-set
+  tag: mi
+  match: "string-length(.)=1 and translate(., '𝐍𝐙𝐐𝐑𝐂𝑵𝒁𝑸𝑹𝑪𝗡𝗭𝗤𝗥𝗖', '')='' and
+          (preceding-sibling::*[1][self::m:mo][.='∈' or .='∉' or .='⊂' or .='⊆' or .='⊊' or .='⊄' or .='⊈'] or
+           not(preceding-sibling::*) and parent::m:msup[preceding-sibling::*[1][self::m:mo][.='∈' or .='∉' or .='⊂' or .='⊆' or .='⊊' or .='⊄' or .='⊈']])"
+  replace:
+  - t: "𝐖"
+  - x: "translate(., '𝐍𝐙𝐐𝐑𝐂𝑵𝒁𝑸𝑹𝑪𝗡𝗭𝗤𝗥𝗖', 'NZQRCNZQRCNZQRC')"
+  - x: "translate(., '𝐍𝐙𝐐𝐑𝐂𝑵𝒁𝑸𝑹𝑪𝗡𝗭𝗤𝗥𝗖', 'NZQRCNZQRCNZQRC')"
+  - t: "𝐖"
+
+-
+  name: else-bold-plain
+  tag: [mi, mn]
+  match: "string-length(.)=1 and translate(., '𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗', '')=''"
+  replace:
+  - x: "translate(., '𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗', 'ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ123456789')"
+
+-
+  # a bold number of more than one figure (12 in bold) is the plain number
+  name: else-bold-number
+  tag: mn
+  match: "string-length(.)>1 and translate(., '𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗.,', '')=''"
+  replace:
+  - x: "translate(., '𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗', '0123456789')"
+
+-
+  name: else-bold-vector
+  tag: [mi, mn]
+  match: "string-length(.)=1 and translate(., '𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇𝟎', '')=''"
+  replace:
+  - test:
+      if: "preceding-sibling::*[1][self::m:mo][.='⁢']"
+      then: [t: "𝐖"]
+  - t: "vec("
+  - x: "translate(., '𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇𝟎', 'abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz0')"
+  - t: ")"
+
+-
+  # 12,500 (block separator of the number format that MathCAT uses) is written without the separator: 12500
+  # Not for German MathML (lang='de'): there 0,375 is a decimal comma.
+  name: else-number-blocks
+  tag: mn
+  match: "$DecimalSeparators='.' and not(ancestor::*[@lang][1][starts-with(@lang, 'de')]) and contains(., ',') and translate(., '0123456789,.', '')='' and
+          string-length(substring-before(., ',')) >= 1 and string-length(substring-before(., ',')) <= 3 and
+          not(contains(substring-after(., '.'), ',')) and
+          string-length(substring-before(concat(., '.'), '.')) = string-length(substring-before(., ',')) + 4 * (string-length(substring-before(concat(., '.'), '.')) - string-length(translate(substring-before(concat(., '.'), '.'), ',', '')))"
+  replace: [x: "translate(., ',', '')"]
+
+-
+  name: else-integral-limits
+  tag: msubsup
+  match: "*[1][.='∫' or .='∬' or .='∭' or .='∮']"
+  replace:
+  - x: "*[1]"
+  - t: "_"
+  - test:
+      if: "*[2][IsNode(., 'leaf') and string-length(.) = 1]"
+      then: [x: "*[2]"]
+      else:
+      - t: "("
+      - x: "*[2]"
+      - t: ")"
+  - t: "^"
+  - test:
+      if: "*[3][IsNode(., 'leaf') and string-length(.) = 1]"
+      then: [x: "*[3]"]
+      else:
+      - t: "("
+      - x: "*[3]"
+      - t: ")"
+  - t: "𝐰"
+
+-
+  # lim_(x->0) f(x): the limit needs a blank before what follows
+  name: else-limit
+  tag: [msub, munder]
+  match: "*[1][.='lim' or .='Lim']"
+  replace:
+  - x: "*[1]"
+  - t: "_("
+  - x: "*[2]"
+  - t: ")𝐰"
+
+-
+  name: else-function-index
+  tag: msub
+  match: "*[1][self::m:mi][IsInDefinition(., 'Braille', 'FunctionNames')]"
+  replace:
+  - x: "*[1]"
+  - t: "_("
+  - x: "*[2]"
+  - t: ")"
+
+-
+  # 60^∘: the ring operator as a superscript is the degree sign
+  name: else-degree-ring
+  tag: msup
+  match: "*[2][.='∘']"
+  replace:
+  - x: "*[1]"
+  - t: "°"
+
+-
+  # z^∗ (conjugate, adjoint) is z^*; elsewhere ∗ is the star operator f ** g
+  name: else-star
+  tag: mo
+  match: ".='∗' and not(parent::m:msup or parent::m:msub or parent::m:msubsup)"
+  replace: [t: "𝐰**𝐰"]
+
+-
+  name: else-binom
+  tag: mrow
+  match: "IsBracketed(., '(', ')') and *[2][self::m:mfrac][starts-with(@linethickness,'0')]"
+  replace:
+  - t: "𝐖binom("
+  - x: "*[2]/*[1]"
+  - t: ";"
+  - x: "*[2]/*[2]"
+  - t: ")"
+
+-
+  # matrices and vectors: round, square and bar fences are all written mat(...) / vec(...) (|matrix| is det(mat(...)))
+  name: else-mtr
+  tag: [mtr, mlabeledtr]
+  match: "parent::m:mtable[parent::m:mrow[IsBracketed(., '(', ')') or IsBracketed(., '[', ']') or IsBracketed(., '|', '|') or IsBracketed(., '∣', '∣')]]"
+  replace:
+  - test:
+      if: "count(*) > 1"
+      then: [t: "("]
+  - x: "*"
+  - test:
+      if: "count(*) > 1"
+      then: [t: ")"]
+  - test:
+      if: "count(*) = 1 and following-sibling::*"
+      then: [t: ";"]
+
+-
+  name: else-mtd
+  tag: mtd
+  match: "parent::m:mtr[parent::m:mtable[parent::m:mrow[IsBracketed(., '(', ')') or IsBracketed(., '[', ']') or IsBracketed(., '|', '|') or IsBracketed(., '∣', '∣')]]]"
+  replace:
+  - x: "*"
+  - test:
+      if: "following-sibling::*"
+      then:
+      - test:
+          if: "contains(@style, 'border-right')"
+          then: [t: "::"]
+          else: [t: ";"]
+
+-
+  name: else-vec-mat-prefix
+  tag: mrow
+  match: "(IsBracketed(., '(', ')') or IsBracketed(., '[', ']')) and count(*)=3 and *[2][self::m:mtable]"
+  replace:
+  - t: "𝐖"
+  - test:
+      if: "*[2][count(*[1]/*)=1]"
+      then: [t: "vec("]
+      else: [t: "mat("]
+  - x: "*[2]"
+  - t: ")"
+
+-
+  # a table without fences and with one row (a displayed equation, possibly numbered): the row, then the label as [1]
+  name: else-single-row-table
+  tag: mtable
+  match: "count(*)=1 and not(parent::m:mrow[count(*) > 1]) and
+          (*[1][self::m:mlabeledtr]/*[position()>1]/* or *[1][self::m:mtr]/*/*)"
+  replace:
+  - test:
+      if: "*[1][self::m:mlabeledtr]"
+      then:
+      - x: "*[1]/*[position()>1]/*"
+      - t: "𝐰["
+      - x: "translate(normalize-space(*[1]/*[1]), '()', '')"
+      - t: "]"
+      else: [x: "*[1]/*/*"]
+
+-
+  name: else-triangle
+  tag: mrow
+  match: "*[1][self::m:mi][.='△']"
+  replace:
+  - t: "𝐖triangle("
+  - x: "*[position()>1][not(self::m:mspace)]"
+  - t: ")"
+
+-
+  name: else-angle
+  tag: mrow
+  match: "*[1][self::m:mi][.='∠' or .='∡']"
+  replace:
+  - t: "𝐖angle("
+  - x: "*[position()>1][not(self::m:mspace)]"
+  - t: ")"
+
+-
+  # an empty pair of braces {} is the empty set O/ (as ∅); else-set-prefix needs an element
+  name: else-empty-set
+  tag: mrow
+  match: "IsBracketed(., '{', '}') and
+          (count(*)=2 or (count(*)=3 and *[2][self::m:mrow or self::m:mspace][not(*)][normalize-space(.)='']))"
+  replace: [t: "O/"]
+
+-
+  name: else-set-prefix
+  tag: mrow
+  match: "IsBracketed(., '{', '}')"
+  replace:
+  - t: "𝐖set("
+  - x: "*[position()>1 and position()<last()]"
+  - t: ")"
+
+-
+  # ⟨u, v⟩ is <<u;v>>
+  name: else-angle-brackets
+  tag: mrow
+  match: "IsBracketed(., '⟨', '⟩') or IsBracketed(., '〈', '〉')"
+  replace:
+  - t: "<<"
+  - x: "*[position()>1 and position()<last()]"
+  - t: ">>"
+
+-
+  # half-open interval (0, 3] is ]0;3]; an open interval after ∈ / ∉, x ∈ (0, 3), is ]0;3[
+  name: else-interval
+  tag: mrow
+  match: "count(*)=3 and *[2][self::m:mrow][count(*)=3][*[2][.=',']] and
+          (IsBracketed(., '(', ']') or IsBracketed(., '[', ')') or
+           (IsBracketed(., '(', ')') and preceding-sibling::*[1][self::m:mo][.='∈' or .='∉']))"
+  replace:
+  - test:
+      if: "*[1][.='(']"
+      then: [t: "]"]
+      else: [t: "["]
+  - x: "*[2]/*[1]"
+  - t: ";"
+  - x: "*[2]/*[3]"
+  - test:
+      if: "*[3][.=')']"
+      then: [t: "["]
+      else: [t: "]"]
+
+-
+  # [x+1] used as a bracket is (x+1); not for intervals, matrices, the evaluation bracket [F(x)]_a^b or a label [1]
+  name: else-square-group
+  tag: mrow
+  match: "IsBracketed(., '[', ']') and count(*)=3 and not(*[2][self::m:mtable]) and
+          not(*[2][self::m:mrow][*[.=',' or .=';']]) and not(parent::m:msub or parent::m:msup or parent::m:msubsup) and
+          not(@data-previous-space-width) and not(preceding-sibling::*[1][self::m:mo][.='⁡']) and
+          preceding-sibling::*[1][self::m:mo][.='⁢']"
+  replace:
+  - t: "("
+  - x: "*[2]"
+  - t: ")"
+
+-
+  # a sign plus (x = +3) carries no meaning
+  name: else-unary-plus
+  tag: mrow
+  match: "count(*)=2 and *[1][self::m:mo][.='+'] and
+          not(preceding-sibling::*[1][not(self::m:mo) or .='%' or .='!' or .=')' or .=']' or .='′' or .='°' or .='⁢'])"
+  replace: [x: "*[2]"]
+
+-
+  # ∼p (prefix) is the negation, not "distributed as"
+  name: else-tilde-not
+  tag: mrow
+  match: "count(*)=2 and *[1][self::m:mo][.='∼' or .='~']"
+  replace:
+  - t: "𝐖not𝐖"
+  - x: "*[2]"
+
+-
+  # ∇f, ∇·F, ∇×F are grad(f), div(F), rot(F)
+  # (MathCAT makes ∇⋅ an operator row: mrow(mrow(∇ ⋅) F))
+  name: else-nabla
+  tag: mrow
+  match: "(count(*)=3 and *[1][.='∇'] and *[2][self::m:mo][.='⋅' or .='·' or .='∙' or .='×' or .='⁢']) or
+          (count(*)=2 and (*[1][self::m:mo][.='∇'] or
+             *[1][self::m:mrow][count(*)=2][*[1][.='∇']][*[2][self::m:mo][.='⋅' or .='·' or .='∙' or .='×']]))"
+  variables:
+  - Op: "*[1][self::m:mrow]/*[2] | *[1][.='∇']/following-sibling::*[1][count(../*)=3]"
+  replace:
+  - test:
+      if: "$Op[.='×']"
+      then: [t: "𝐖rot("]
+      else:
+      - test:
+          if: "$Op[.='⋅' or .='·' or .='∙']"
+          then: [t: "𝐖div("]
+          else: [t: "𝐖grad("]
+  - x: "*[last()]"
+  - t: ")"
+
+-
+  # function without brackets: sin t is sin(t), sin^2 t is sin(t)^2, sin^-1 x is arcsin(x), log_2 x is log_(2)(x).
+  # A function name directly after a letter gets a blank (x sin(x), not xsin(x)).
+  name: else-function-apply
+  tag: mrow
+  match: "count(*)=3 and *[2][self::m:mo][.='⁡'] and
+          *[1][self::m:mi or ((self::m:msup or self::m:msub) and *[1][self::m:mi])]
+             [descendant-or-self::m:mi[1][IsInDefinition(., 'Braille', 'FunctionNames')]
+                [not(.='lim' or .='Lim' or .='lambda' or .='Lambda' or .='and' or .='or' or .='if' or .='mod')]]"
+  variables:
+  - Head: "*[1]"
+  - Arg: "*[3]"
+  replace:
+  - test:
+      if: "preceding-sibling::*[1][self::m:mo][.='⁢'] and preceding-sibling::*[2][not(self::m:mn)]"
+      then: [t: "𝐰"]
+  - test:
+      if: "$Head[self::m:msup] and $Head/*[1][.='sin' or .='cos' or .='tan'] and
+           (normalize-space($Head/*[2])='-1' or normalize-space($Head/*[2])='−1')"
+      then:
+      - t: "arc"
+      - x: "string($Head/*[1])"
+      else:
+      - test:
+          if: "$Head[self::m:msup]"
+          then: [x: "string($Head/*[1])"]
+          else: [x: "$Head"]
+  - test:
+      if: "$Arg[self::m:mrow][IsBracketed(., '(', ')')] or
+           $Arg[self::m:msup or self::m:msub][*[1][self::m:mrow][IsBracketed(., '(', ')')]]"
+      then: [x: "$Arg"]
+      else_test:
+        # int x sin x dx: MathCAT puts the differential into the argument; it stays outside the brackets
+        if: "$Arg[self::m:mrow][count(*) >= 5][*[last()-1][.='⁢']][*[last()-2][self::m:mi][.='d' or .='ⅆ']]
+                 [*[last()-3][.='⁢']]"
+        then:
+        - t: "("
+        - x: "$Arg/*[position() < last()-3]"
+        - t: ")𝐰d"
+        - x: "$Arg/*[last()]"
+        else:
+        - t: "("
+        - x: "$Arg"
+        - t: ")"
+  - test:
+      if: "$Head[self::m:msup] and not($Head/*[1][.='sin' or .='cos' or .='tan'] and
+           (normalize-space($Head/*[2])='-1' or normalize-space($Head/*[2])='−1'))"
+      then:
+      - t: "^"
+      - test:
+          if: "$Head/*[2][IsNode(., 'leaf') and string-length(.) = 1]"
+          then: [x: "$Head/*[2]"]
+          else:
+          - t: "("
+          - x: "$Head/*[2]"
+          - t: ")"
+
+-
+  # the same in a flat row (lim_(x->0) tan x, which MathCAT does not nest): the argument gets brackets
+  name: else-function-arg-flat
+  tag: "!*"
+  match: "not(self::m:math) and not($ElseFunctionArg) and preceding-sibling::*[1][self::m:mo][.='⁡'] and parent::m:mrow[count(*) > 3] and
+          preceding-sibling::*[2][self::m:mi][IsInDefinition(., 'Braille', 'FunctionNames')]
+             [not(.='lim' or .='Lim' or .='lambda' or .='Lambda' or .='and' or .='or' or .='if' or .='mod')] and
+          not(self::m:mrow and IsBracketed(., '(', ')'))"
+  replace:
+  - with:
+      variables: [ElseFunctionArg: "true()"]
+      replace:
+      - t: "("
+      - x: "."
+      - t: ")"
+
+-
+  # invisible times that the ELSE parser would not read as a product: after a fraction (1/2 x is 1/(2x) in ELSE),
+  # and between a closing and an opening bracket ((x-1)(x+2), sqrt(2)(x+1))
+  # (not after a plain index: a_1(x+1) and f_x(x,y) stay as they are, the parser reads them as an application;
+  # not for named points and probabilities with an uppercase script base: P_(n)^((k))(X = 3))
+  name: else-explicit-times
+  tag: mo
+  match: ".='⁢' and
+          ((preceding-sibling::*[1][self::m:mfrac] and following-sibling::*[1]
+              [self::m:mi[not(.='d' or .='ⅆ')] or self::m:mn or self::m:msqrt or self::m:mroot or
+               self::m:msub or self::m:msup or self::m:mfrac or
+               self::m:mrow[IsBracketed(., '(', ')') or IsBracketed(., '[', ']')]]) or
+           (following-sibling::*[1][self::m:mfrac] and preceding-sibling::*[1]
+              [self::m:mi or self::m:mn or self::m:msqrt or self::m:mroot or self::m:msub or self::m:msup or
+               self::m:mfrac or self::m:mrow[IsBracketed(., '(', ')') or IsBracketed(., '[', ']')]]) or
+          (following-sibling::*[1][not(self::m:mo)][descendant-or-self::*[not(*)][1][.='(' or .='[']] and
+           preceding-sibling::*[1][self::m:msqrt or self::m:mroot or
+               descendant-or-self::*[not(*)][last()][.=')' or .=']' or .='|' or .='‖' or .='!']] and
+           not(preceding-sibling::*[1][self::m:msub or self::m:msup or self::m:msubsup]
+                 [*[1][self::m:mi][translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', '')='']]) and
+           not(following-sibling::*[1][*[2][self::m:mrow][m:mo[.='|' or .='∣']]])))"
+  replace: [t: "*"]
+
+-
+  # punctuation at the end of the formula: a single . or , (; becomes , and : becomes .)
+  name: else-final-punctuation
+  tag: [mo, mtext]
+  match: "(normalize-space(.)='.' or normalize-space(.)=',' or normalize-space(.)=';' or normalize-space(.)=':') and not(following::*)"
+  replace:
+  - test:
+      if: "normalize-space(.)=',' or normalize-space(.)=';'"
+      then: [t: ","]
+      else: [t: "."]
+
+-
+  # set builder {x | x > 0}, {x ∣ x > 0}, {x : x > 0}
+  name: else-set-condition
+  tag: mo
+  match: "(.='|' or .='∣' or .=':') and parent::m:mrow[parent::m:mrow[*[1][self::m:mo][.='{']]]"
+  replace: [t: "::"]
+
+-
+  # P(A ∣ B): the bar inside a bracket is the condition bar |
+  name: else-condition-bar
+  tag: mo
+  match: ".='∣' and parent::m:mrow[parent::m:mrow[IsBracketed(., '(', ')')]]"
+  replace: [t: "|"]
+
+-
+  # a pair or tuple (2, -1) that is not an argument list is written as a point (2|-1)
+  name: else-pair-separator
+  tag: mo
+  match: ".=',' and parent::m:mrow[parent::m:mrow[IsBracketed(., '(', ')')]
+            [not(preceding-sibling::*[1][self::m:mo][.='⁡' or .='∈' or .='∉'])]
+            [not(parent::m:msub or parent::m:msup or parent::m:msubsup or parent::m:munder or parent::m:mover or parent::m:munderover)]]"
+  replace: [t: "|"]
+
+-
+  name: else-list-separator
+  tag: mo
+  match: ".=',' and parent::m:mrow[parent::m:mrow[*[1][self::m:mo][.='(' or .='[' or .=']' or .='{' or .='⟨' or .='〈']]]"
+  replace: [t: ";"]
+
+-
+  # text in a formula is quoted; it gets a blank where it would otherwise stick to a neighbour
+  name: else-mtext
+  tag: mtext
+  match: "string-length(normalize-space(.)) > 1 and not(ancestor::m:mrow[@class='else-unit'])"
+  replace:
+  - test:
+      if: "parent::m:mrow and preceding-sibling::*[1][not(self::m:mo) or .='⁢' or .='⁡']"
+      then: [t: "𝐰"]
+  - t: "\""
+  - x: "normalize-space(.)"
+  - t: "\""
+  - test:
+      if: "parent::m:mrow and following-sibling::*[1][not(self::m:mo) or .='⁢' or .='⁡']"
+      then: [t: "𝐰"]
+
+-
+  name: else-powset
+  tag: mi
+  match: "@class='mathcal' and .='𝒫'"
+  replace: [t: "powset"]
+
+-
+  # script letters (mathvariant="script", ℒ, 𝒜; also bold script) are cc(L); ℓ is the plain l (unicode-full.yaml)
+  name: else-script
+  tag: mi
+  match: "string-length(.)=1 and translate(., '𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃', '')=''"
+  replace:
+  - test:
+      if: "preceding-sibling::*[1][self::m:mo][.='⁢']"
+      then: [t: "𝐖"]
+  - t: "cc("
+  - x: "translate(., '𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃', 'ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz')"
+  - t: ")"
+
+-
+  name: else-bar
+  tag: menclose
+  match: "@notation='top'"
+  replace:
+  - t: "bar("
+  - x: "*[1]"
+  - t: ")"
+
+-
+  include: "../ASCIIMath/ASCIIMath_Rules.yaml"
+
+# Rules with an ASCIIMath name replace the ASCIIMath rule in place (same name and tag: the last one wins).
+-
+  name: default
+  tag: math
+  match: "."
+  variables:
+  - MatchingWhitespace: "false()"
+  - ElseFunctionArg: "false()"
+  replace: [x: "*"]
+
+-
+  # a wide space (mspace) is a blank; ASCIIMath writes "\ ", which ELSE reads as the set difference
+  name: whitespace
+  tag: "!*"
+  match: "not(self::m:math) and not($MatchingWhitespace) and (@data-previous-space-width >= 0.7 or @data-following-space-width >= 0.7)"
+  replace:
+   - with:
+      variables: [MatchingWhitespace: "true()"]
+      replace:
+      - test:
+          if: "@data-previous-space-width >= 0.7"
+          then: [t: "𝐰"]
+      - x: "."
+      - test:
+          if: "@data-following-space-width >= 0.7"
+          then: [t: "𝐰"]
+
+-
+  name: "accents"
+  tag: mover
+  match: "*[2][IsInDefinition(., 'Braille', 'Accents')]"
+  replace:
+  - t: "𝐖"
+  - x: "DefinitionValue(*[2], 'Braille', 'Accents')"
+  - t: "("
+  - x: "*[1]"
+  - t: ")"
+
+-
+  name: "default"
+  tag: [msub, msup, msubsup]
+  match: "."
+  replace:
+  # (pi/2)^-: a fraction or a row without brackets as the base is bracketed (pi/2^- would be pi/(2^-))
+  - test:
+      if: "*[1][self::m:mfrac or (self::m:mrow and count(*) > 1 and not(IsBracketed(., '', '')) and not(*[2][self::m:mo][.='⁡']))]"
+      then:
+      - t: "("
+      - x: "*[1]"
+      - t: ")"
+      else: [x: "*[1]"]
+  - test:
+      if: "self::m:msub or self::m:msubsup"
+      then: [t: "_"]
+      else: [t: "^"]
+  - test:
+      if: "*[2][IsNode(., 'leaf') and string-length(.) = 1] or *[2][IsBracketed(., '(', ')')]"
+      then:
+      - x: "*[2]"
+      - test:
+          if: "not(self::m:msubsup)"
+          then: [t: "𝐖"]    # need to separate script from what follows]
+      else:
+      - t: "("
+      - x: "*[2]"
+      - t: ")"
+  - test:
+      if: "self::m:msubsup"
+      then:
+      - t: "^"
+      - test:
+          if: "*[3][IsNode(., 'leaf') and string-length(.) = 1]"
+          then:
+          - x: "*[3]"
+          - t: "𝐖"    # need to separate script from what follows
+          else:
+          - t: "("
+          - x: "*[3]"
+          - t: ")"
+
+-
+  name: default
+  tag: mmultiscripts
+  match: "."
+  variables:
+  # computing the number of postscripts is messy because of <mprescripts> being optionally present -- we use "mod" to get the count right
+  - Prescripts: "m:mprescripts/following-sibling::*"
+  - NumChildren: "count(*)"       # need to stash this since the count is wrong inside '*[...]' below
+  - Postscripts: "*[position()>1 and position() < (last() + ($NumChildren mod 2) -count($Prescripts))]"
+  replace:
+  - test:
+      if: "$Prescripts"
+      then:
+      - t: "\\𝐰"        # empty base not needed if this is the only expr
+      - test:
+          if: "not($Prescripts[1][self::m:none])"
+          then_test:
+              if: "$Prescripts[1][IsNode(., 'leaf') and string-length(.) = 1]"
+              then: [x: "$Prescripts[1]"]
+              else:
+              - t: "_("
+              - x: "$Prescripts[1]"
+              - t: ")"
+      - test:
+          if: "not($Prescripts[2][self::m:none])"
+          then_test:
+              if: "$Prescripts[2][IsNode(., 'leaf') and string-length(.) = 1]"
+              then: [x: "$Prescripts[2]"]
+              else:
+              - t: "^("
+              - x: "$Prescripts[2]"
+              - t: ")"
+      - test:
+          if: "count($Prescripts)>2"
+          then:
+          - t: "\\𝐰"        # empty base not needed if this is the only expr
+          - test:
+              if: "not($Prescripts[3][self::m:none])"
+              then_test:
+                  if: "$Prescripts[3][IsNode(., 'leaf') and string-length(.) = 1]"
+                  then: [x: "$Prescripts[3]"]
+                  else:
+                  - t: "_("
+                  - x: "$Prescripts[3]"
+                  - t: ")"
+          - test:
+              if: "not($Prescripts[4][self::m:none])"
+              then_test:
+                  if: "$Prescripts[4][IsNode(., 'leaf') and string-length(.) = 1]"
+                  then: [x: "$Prescripts[4]"]
+                  else:
+                  - t: "^("
+                  - x: "$Prescripts[4]"
+                  - t: ")"
+          - test:
+              if: "count($Prescripts) > 4"   # give up and just dump them out so at least the content is there
+              then: [t: "\\𝐰", x: "$Prescripts[position() > 4]"]
+
+  - x: "*[1]"
+  - test:
+      if: "$Postscripts"
+      then:
+      - test:
+          if: "not($Postscripts[1][self::m:none])"
+          then_test:
+              if: "$Postscripts[1][IsNode(., 'leaf') and string-length(.) = 1]"
+              then: [x: "$Postscripts[1]"]
+              else:
+              - t: "_("
+              - x: "$Postscripts[1]"
+              - t: ")"
+      - test:
+          if: "not($Postscripts[2][self::m:none])"
+          then_test:
+              if: "$Postscripts[2][IsNode(., 'leaf') and string-length(.) = 1]"
+              then: [x: "$Postscripts[2]"]
+              else:
+              - t: "^("
+              - x: "$Postscripts[2]"
+              - t: ")"
+      - test:
+          if: "count($Postscripts)>2"
+          then:
+          - test:
+              if: "not($Postscripts[3][self::m:none])"
+              then_test:
+                  if: "$Postscripts[3][IsNode(., 'leaf') and string-length(.) = 1]"
+                  then: [x: "$Postscripts[3]"]
+                  else:
+                  - t: "_("
+                  - x: "$Postscripts[3]"
+                  - t: ")"
+          - test:
+              if: "not($Postscripts[4][self::m:none])"
+              then_test:
+                  if: "$Postscripts[4][IsNode(., 'leaf') and string-length(.) = 1]"
+                  then: [x: "$Postscripts[4]"]
+                  else:
+                  - t: "^("
+                  - x: "$Postscripts[4]"
+                  - t: ")"
+          - test:
+              if: "count($Postscripts)>4"
+              then:
+              - test:
+                  if: "not($Postscripts[5][self::m:none])"
+                  then_test:
+                      if: "$Postscripts[5][IsNode(., 'leaf') and string-length(.) = 1]"
+                      then: [x: "$Postscripts[5]"]
+                      else:
+                      - t: "_("
+                      - x: "$Postscripts[5]"
+                      - t: ")"
+              - test:
+                  if: "not($Postscripts[6][self::m:none])"
+                  then_test:
+                      if: "$Postscripts[6][IsNode(., 'leaf') and string-length(.) = 1]"
+                      then: [x: "$Postscripts[6]"]
+                      else:
+                      - t: "^("
+                      - x: "$Postscripts[6]"
+                      - t: ")"
+              - test:
+                  if: "count($Postscripts)>6"
+                  then:
+                  - test:
+                      if: "not($Postscripts[7][self::m:none])"
+                      then_test:
+                          if: "$Postscripts[7][IsNode(., 'leaf') and string-length(.) = 1]"
+                          then: [x: "$Postscripts[7]"]
+                          else:
+                          - t: "_("
+                          - x: "$Postscripts[7]"
+                          - t: ")"
+                  - test:
+                      if: "not($Postscripts[8][self::m:none])"
+                      then_test:
+                          if: "$Postscripts[8][IsNode(., 'leaf') and string-length(.) = 1]"
+                          then: [x: "$Postscripts[8]"]
+                          else:
+                          - t: "^("
+                          - x: "$Postscripts[8]"
+                          - t: ")"
+                  - test:
+                      if: "count($Postscripts) > 8"   # give up and just dump them out so at least the content is there
+                      then:
+                      - x: "$Postscripts[position() > 8]"
+  - t: "𝐰"    # need to separate script from what follows
+
+
+-
+  # not used in ELSE
+  name: undelimited-table
+  tag: mtable
+  match: "false()"
+  replace: [x: "."]
+
+-
+  # not used in ELSE
+  name: mtext-single-letter
+  tag: mtext
+  match: "false()"
+  replace: [x: "."]

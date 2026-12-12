@@ -1,0 +1,2591 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index e3d42983..8de62d33 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -27,7 +27,7 @@ default = ["rules-all"]
+ # These only change what is embedded: without `include-zip`, the Rules directory is read from disk.
+ rules-all = ["lang-all", "braille-all"]
+ lang-all = ["lang-de", "lang-el", "lang-en", "lang-es", "lang-fi", "lang-fr", "lang-hu", "lang-id", "lang-ja", "lang-nb", "lang-pl", "lang-pt", "lang-ru", "lang-sv", "lang-vi", "lang-zh"]
+-braille-all = ["braille-asciimath", "braille-cmu", "braille-french", "braille-latex", "braille-nemeth", "braille-russian", "braille-swedish", "braille-ueb", "braille-vietnam"]
++braille-all = ["braille-asciimath", "braille-cmu", "braille-else", "braille-french", "braille-latex", "braille-nemeth", "braille-russian", "braille-swedish", "braille-ueb", "braille-vietnam"]
+ lang-de = []
+ lang-el = []
+ lang-en = []
+@@ -46,6 +46,7 @@ lang-vi = []
+ lang-zh = []
+ braille-asciimath = []
+ braille-cmu = []
++braille-else = []
+ braille-french = []
+ braille-latex = []
+ braille-nemeth = []
+diff --git a/Rules/Braille/ELSE/ELSE_Rules.yaml b/Rules/Braille/ELSE/ELSE_Rules.yaml
+new file mode 100644
+index 00000000..229e07e1
+--- /dev/null
++++ b/Rules/Braille/ELSE/ELSE_Rules.yaml
+@@ -0,0 +1,881 @@
++---
++# Braille code "ELSE" for MathCAT: ELSE notation, a standard for maths input as text,
++# first used in a German school. ELSE is ASCIIMath with a few differences: this file only holds the differences and includes the ASCIIMath file.
++# ASCIIMath rules: MIT License, Copyright (c) 2022 NSoiffer; https://github.com/daisy/MathCAT.
++# Rules with names of their own come first, so they are tried before the ASCIIMath rules for the same tag.
++# Guideline for MathML from other sources (e.g. English textbooks): the notation writes meaning, not typography.
++# Typographic habits are mapped onto the existing ELSE form (bold lowercase letter -> vec(v), bold uppercase letter -> A,
++# script letter -> cc(L), [matrix] -> mat(...)).
++-
++  name: else-lambda
++  tag: mrow
++  match: "count(*)=3 and *[2][self::m:mo][.='↦' or .='⟼']"
++  replace:
++  - t: "𝐖lambda("
++  - x: "*[1]"
++  - t: ";"
++  - x: "*[3]"
++  - t: ")"
++
++-
++  name: else-mixed-number
++  tag: mrow
++  match: "count(*)=3 and *[1][self::m:mn] and *[2][self::m:mo][.='⁤'] and *[3][self::m:mfrac]"
++  replace:
++  - t: "𝐖mixed("
++  - x: "*[1]"
++  - t: ";"
++  - x: "*[3]/*[1]"
++  - t: ";"
++  - x: "*[3]/*[2]"
++  - t: ")"
++
++-
++  # |matrix| is the determinant
++  name: else-det-bars
++  tag: mrow
++  match: "(IsBracketed(., '|', '|') or IsBracketed(., '∣', '∣')) and count(*)=3 and *[2][self::m:mtable]"
++  replace:
++  - t: "𝐖det(mat("
++  - x: "*[2]"
++  - t: "))"
++
++-
++  name: else-abs
++  tag: mrow
++  # not between two operands without an operator (the point P(1|2|3))
++  match: "(IsBracketed(., '|', '|') or IsBracketed(., '∣', '∣')) and count(*)=3 and
++          (*[1][@form='prefix'] or
++           not(preceding-sibling::*[1][not(self::m:mo) or .='⁢'] and following-sibling::*[1][not(self::m:mo) or .='⁢']))"
++  replace:
++  - t: "𝐖abs("
++  - x: "*[2]"
++  - t: ")"
++
++-
++  name: else-norm-double-bar
++  tag: mrow
++  match: "IsBracketed(., '‖', '‖')"
++  replace:
++  - t: "𝐖norm("
++  - x: "*[2]"
++  - t: ")"
++
++-
++  name: else-cases
++  tag: mrow
++  match: "*[1][self::m:mo][.='{'] and *[2][self::m:mtable] and (count(*)=2 or (count(*)=3 and *[3][self::m:mo][.='']))"
++  replace:
++  - t: "𝐖cases("
++  - x: "*[2]/*"
++  - t: ")"
++
++-
++  name: else-cases-row
++  tag: mtr
++  match: "parent::m:mtable[parent::m:mrow[*[1][self::m:mo][.='{'] and *[2][self::m:mtable] and (count(*)=2 or (count(*)=3 and *[3][self::m:mo][.='']))]]"
++  replace:
++  - t: "("
++  - x: "*"
++  - t: ")"
++
++-
++  # A condition column is separated by "::" (cases((x::x>=0)(-x::x<0))). Empty cells and cells with only
++  # the word "if" (else-cases-for) are left out.
++  # A system of equations has no condition column: cells that only split an equation at its relation
++  # (x+y | = | 2, aligned columns) are joined, cases((x+y=2)(x-y=0)).
++  name: else-cases-cell
++  tag: mtd
++  match: "parent::m:mtr[parent::m:mtable[parent::m:mrow[*[1][self::m:mo][.='{'] and *[2][self::m:mtable] and (count(*)=2 or (count(*)=3 and *[3][self::m:mo][.='']))]]]"
++  variables:
++  - Next: "following-sibling::m:mtd[not(contains('||if|for|when|für|falls|wenn|', concat('|', normalize-space(translate(., ' ', '')), '|')))][1]"
++  replace:
++  - test:
++      if: "not(contains('||if|for|when|für|falls|wenn|', concat('|', normalize-space(translate(., ' ', '')), '|')))"
++      then:
++      - x: "*"
++      - test:
++          if: "$Next and
++               not(descendant::*[not(*)][normalize-space(translate(., ' ', ''))!=''][last()][self::m:mo]
++                     [.='=' or .='<' or .='>' or .='≤' or .='≥' or .='≠' or .='≈' or .='≡' or .='⩽' or .='⩾' or .='≅' or .='≃' or .='∝' or
++                      .='→' or .='⇒' or .='⇔' or .='⟹' or .='⟺' or .='≔']) and
++               not($Next/descendant::*[not(*)][normalize-space(translate(., ' ', ''))!=''][1][self::m:mo]
++                     [.='=' or .='<' or .='>' or .='≤' or .='≥' or .='≠' or .='≈' or .='≡' or .='⩽' or .='⩾' or .='≅' or .='≃' or .='∝' or
++                      .='→' or .='⇒' or .='⇔' or .='⟹' or .='⟺' or .='≔'])"
++          then: [t: "::"]
++
++-
++  # "für x > 0" (ELSE, German pages) and "if x > 0", "for", "when" (English textbooks): the word is not written, "::" says it.
++  name: else-cases-for
++  tag: mtext
++  match: "(starts-with(., 'für') or normalize-space(.)='if' or normalize-space(.)='for' or normalize-space(.)='when' or normalize-space(.)='für' or normalize-space(.)='falls' or normalize-space(.)='wenn') and ancestor::m:mtable[parent::m:mrow[*[1][self::m:mo][.='{'] and *[2][self::m:mtable] and (count(*)=2 or (count(*)=3 and *[3][self::m:mo][.='']))]]"
++  replace: [t: ""]
++
++-
++  # a comma that ends the value cell of a case ("x, if x > 0") is typography
++  name: else-cases-comma
++  tag: mo
++  match: ".=',' and not(following-sibling::*) and (parent::m:mtd or parent::m:mrow[not(following-sibling::*)][parent::m:mtd]) and ancestor::m:mtable[1][parent::m:mrow[*[1][self::m:mo][.='{'] and *[2][self::m:mtable] and (count(*)=2 or (count(*)=3 and *[3][self::m:mo][.='']))]]"
++  replace: [t: ""]
++
++-
++  name: else-angle-mo
++  tag: mrow
++  match: "count(*)=2 and *[1][self::m:mo][.='∠' or .='∡']"
++  replace:
++  - t: "𝐖angle("
++  - x: "*[2]"
++  - t: ")"
++
++-
++  name: else-unit
++  tag: mrow
++  match: "@class='else-unit'"
++  replace:
++  - t: "𝐰["
++  - x: "*[2]"
++  - t: "]"
++
++-
++  name: else-unit-word
++  tag: mi
++  match: "ancestor::m:mrow[@class='else-unit']"
++  replace: [x: "text()"]
++
++-
++  name: else-differential
++  tag: mi
++  match: ".='d' and count(following-sibling::*)=2 and following-sibling::*[2][self::m:mi] and ancestor::m:mrow[preceding-sibling::*[1][descendant-or-self::*[.='∫' or .='∬' or .='∭' or .='∮']]]"
++  replace:
++  - t: "𝐖"
++  - x: "text()"
++
++-
++  # Bold letters and digits (mathvariant="bold", Mathematical Bold characters) in English textbooks:
++  # a bold lowercase letter and the bold zero are vectors, vec(v) and vec(0); a bold uppercase letter is a matrix
++  # (or a vector field), written as the plain letter A; a bold digit 1-9 is emphasis, written as the plain digit.
++  # Only after an element or subset sign is a bold N, Z, Q, R, C a number set (x in RR, x in RR^n).
++  name: else-bold-number-set
++  tag: mi
++  match: "string-length(.)=1 and translate(., '𝐍𝐙𝐐𝐑𝐂𝑵𝒁𝑸𝑹𝑪𝗡𝗭𝗤𝗥𝗖', '')='' and
++          (preceding-sibling::*[1][self::m:mo][.='∈' or .='∉' or .='⊂' or .='⊆' or .='⊊' or .='⊄' or .='⊈'] or
++           not(preceding-sibling::*) and parent::m:msup[preceding-sibling::*[1][self::m:mo][.='∈' or .='∉' or .='⊂' or .='⊆' or .='⊊' or .='⊄' or .='⊈']])"
++  replace:
++  - t: "𝐖"
++  - x: "translate(., '𝐍𝐙𝐐𝐑𝐂𝑵𝒁𝑸𝑹𝑪𝗡𝗭𝗤𝗥𝗖', 'NZQRCNZQRCNZQRC')"
++  - x: "translate(., '𝐍𝐙𝐐𝐑𝐂𝑵𝒁𝑸𝑹𝑪𝗡𝗭𝗤𝗥𝗖', 'NZQRCNZQRCNZQRC')"
++  - t: "𝐖"
++
++-
++  name: else-bold-plain
++  tag: [mi, mn]
++  match: "string-length(.)=1 and translate(., '𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗', '')=''"
++  replace:
++  - x: "translate(., '𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗', 'ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ123456789')"
++
++-
++  # a bold number of more than one figure (12 in bold) is the plain number
++  name: else-bold-number
++  tag: mn
++  match: "string-length(.)>1 and translate(., '𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗.,', '')=''"
++  replace:
++  - x: "translate(., '𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗', '0123456789')"
++
++-
++  name: else-bold-vector
++  tag: [mi, mn]
++  match: "string-length(.)=1 and translate(., '𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇𝟎', '')=''"
++  replace:
++  - test:
++      if: "preceding-sibling::*[1][self::m:mo][.='⁢']"
++      then: [t: "𝐖"]
++  - t: "vec("
++  - x: "translate(., '𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇𝟎', 'abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz0')"
++  - t: ")"
++
++-
++  # 12,500 (block separator of the number format that MathCAT uses) is written without the separator: 12500
++  # Not for German MathML (lang='de'): there 0,375 is a decimal comma.
++  name: else-number-blocks
++  tag: mn
++  match: "$DecimalSeparators='.' and not(ancestor::*[@lang][1][starts-with(@lang, 'de')]) and contains(., ',') and translate(., '0123456789,.', '')='' and
++          string-length(substring-before(., ',')) >= 1 and string-length(substring-before(., ',')) <= 3 and
++          not(contains(substring-after(., '.'), ',')) and
++          string-length(substring-before(concat(., '.'), '.')) = string-length(substring-before(., ',')) + 4 * (string-length(substring-before(concat(., '.'), '.')) - string-length(translate(substring-before(concat(., '.'), '.'), ',', '')))"
++  replace: [x: "translate(., ',', '')"]
++
++-
++  name: else-integral-limits
++  tag: msubsup
++  match: "*[1][.='∫' or .='∬' or .='∭' or .='∮']"
++  replace:
++  - x: "*[1]"
++  - t: "_"
++  - test:
++      if: "*[2][IsNode(., 'leaf') and string-length(.) = 1]"
++      then: [x: "*[2]"]
++      else:
++      - t: "("
++      - x: "*[2]"
++      - t: ")"
++  - t: "^"
++  - test:
++      if: "*[3][IsNode(., 'leaf') and string-length(.) = 1]"
++      then: [x: "*[3]"]
++      else:
++      - t: "("
++      - x: "*[3]"
++      - t: ")"
++  - t: "𝐰"
++
++-
++  # lim_(x->0) f(x): the limit needs a blank before what follows
++  name: else-limit
++  tag: [msub, munder]
++  match: "*[1][.='lim' or .='Lim']"
++  replace:
++  - x: "*[1]"
++  - t: "_("
++  - x: "*[2]"
++  - t: ")𝐰"
++
++-
++  name: else-function-index
++  tag: msub
++  match: "*[1][self::m:mi][IsInDefinition(., 'Braille', 'FunctionNames')]"
++  replace:
++  - x: "*[1]"
++  - t: "_("
++  - x: "*[2]"
++  - t: ")"
++
++-
++  # 60^∘: the ring operator as a superscript is the degree sign
++  name: else-degree-ring
++  tag: msup
++  match: "*[2][.='∘']"
++  replace:
++  - x: "*[1]"
++  - t: "°"
++
++-
++  # z^∗ (conjugate, adjoint) is z^*; elsewhere ∗ is the star operator f ** g
++  name: else-star
++  tag: mo
++  match: ".='∗' and not(parent::m:msup or parent::m:msub or parent::m:msubsup)"
++  replace: [t: "𝐰**𝐰"]
++
++-
++  name: else-binom
++  tag: mrow
++  match: "IsBracketed(., '(', ')') and *[2][self::m:mfrac][starts-with(@linethickness,'0')]"
++  replace:
++  - t: "𝐖binom("
++  - x: "*[2]/*[1]"
++  - t: ";"
++  - x: "*[2]/*[2]"
++  - t: ")"
++
++-
++  # matrices and vectors: round, square and bar fences are all written mat(...) / vec(...) (|matrix| is det(mat(...)))
++  name: else-mtr
++  tag: [mtr, mlabeledtr]
++  match: "parent::m:mtable[parent::m:mrow[IsBracketed(., '(', ')') or IsBracketed(., '[', ']') or IsBracketed(., '|', '|') or IsBracketed(., '∣', '∣')]]"
++  replace:
++  - test:
++      if: "count(*) > 1"
++      then: [t: "("]
++  - x: "*"
++  - test:
++      if: "count(*) > 1"
++      then: [t: ")"]
++  - test:
++      if: "count(*) = 1 and following-sibling::*"
++      then: [t: ";"]
++
++-
++  name: else-mtd
++  tag: mtd
++  match: "parent::m:mtr[parent::m:mtable[parent::m:mrow[IsBracketed(., '(', ')') or IsBracketed(., '[', ']') or IsBracketed(., '|', '|') or IsBracketed(., '∣', '∣')]]]"
++  replace:
++  - x: "*"
++  - test:
++      if: "following-sibling::*"
++      then:
++      - test:
++          if: "contains(@style, 'border-right')"
++          then: [t: "::"]
++          else: [t: ";"]
++
++-
++  name: else-vec-mat-prefix
++  tag: mrow
++  match: "(IsBracketed(., '(', ')') or IsBracketed(., '[', ']')) and count(*)=3 and *[2][self::m:mtable]"
++  replace:
++  - t: "𝐖"
++  - test:
++      if: "*[2][count(*[1]/*)=1]"
++      then: [t: "vec("]
++      else: [t: "mat("]
++  - x: "*[2]"
++  - t: ")"
++
++-
++  # a table without fences and with one row (a displayed equation, possibly numbered): the row, then the label as [1]
++  name: else-single-row-table
++  tag: mtable
++  match: "count(*)=1 and not(parent::m:mrow[count(*) > 1]) and
++          (*[1][self::m:mlabeledtr]/*[position()>1]/* or *[1][self::m:mtr]/*/*)"
++  replace:
++  - test:
++      if: "*[1][self::m:mlabeledtr]"
++      then:
++      - x: "*[1]/*[position()>1]/*"
++      - t: "𝐰["
++      - x: "translate(normalize-space(*[1]/*[1]), '()', '')"
++      - t: "]"
++      else: [x: "*[1]/*/*"]
++
++-
++  name: else-triangle
++  tag: mrow
++  match: "*[1][self::m:mi][.='△']"
++  replace:
++  - t: "𝐖triangle("
++  - x: "*[position()>1][not(self::m:mspace)]"
++  - t: ")"
++
++-
++  name: else-angle
++  tag: mrow
++  match: "*[1][self::m:mi][.='∠' or .='∡']"
++  replace:
++  - t: "𝐖angle("
++  - x: "*[position()>1][not(self::m:mspace)]"
++  - t: ")"
++
++-
++  # an empty pair of braces {} is the empty set O/ (as ∅); else-set-prefix needs an element
++  name: else-empty-set
++  tag: mrow
++  match: "IsBracketed(., '{', '}') and
++          (count(*)=2 or (count(*)=3 and *[2][self::m:mrow or self::m:mspace][not(*)][normalize-space(.)='']))"
++  replace: [t: "O/"]
++
++-
++  name: else-set-prefix
++  tag: mrow
++  match: "IsBracketed(., '{', '}')"
++  replace:
++  - t: "𝐖set("
++  - x: "*[position()>1 and position()<last()]"
++  - t: ")"
++
++-
++  # ⟨u, v⟩ is <<u;v>>
++  name: else-angle-brackets
++  tag: mrow
++  match: "IsBracketed(., '⟨', '⟩') or IsBracketed(., '〈', '〉')"
++  replace:
++  - t: "<<"
++  - x: "*[position()>1 and position()<last()]"
++  - t: ">>"
++
++-
++  # half-open interval (0, 3] is ]0;3]; an open interval after ∈ / ∉, x ∈ (0, 3), is ]0;3[
++  name: else-interval
++  tag: mrow
++  match: "count(*)=3 and *[2][self::m:mrow][count(*)=3][*[2][.=',']] and
++          (IsBracketed(., '(', ']') or IsBracketed(., '[', ')') or
++           (IsBracketed(., '(', ')') and preceding-sibling::*[1][self::m:mo][.='∈' or .='∉']))"
++  replace:
++  - test:
++      if: "*[1][.='(']"
++      then: [t: "]"]
++      else: [t: "["]
++  - x: "*[2]/*[1]"
++  - t: ";"
++  - x: "*[2]/*[3]"
++  - test:
++      if: "*[3][.=')']"
++      then: [t: "["]
++      else: [t: "]"]
++
++-
++  # [x+1] used as a bracket is (x+1); not for intervals, matrices, the evaluation bracket [F(x)]_a^b or a label [1]
++  name: else-square-group
++  tag: mrow
++  match: "IsBracketed(., '[', ']') and count(*)=3 and not(*[2][self::m:mtable]) and
++          not(*[2][self::m:mrow][*[.=',' or .=';']]) and not(parent::m:msub or parent::m:msup or parent::m:msubsup) and
++          not(@data-previous-space-width) and not(preceding-sibling::*[1][self::m:mo][.='⁡']) and
++          preceding-sibling::*[1][self::m:mo][.='⁢']"
++  replace:
++  - t: "("
++  - x: "*[2]"
++  - t: ")"
++
++-
++  # a sign plus (x = +3) carries no meaning
++  name: else-unary-plus
++  tag: mrow
++  match: "count(*)=2 and *[1][self::m:mo][.='+'] and
++          not(preceding-sibling::*[1][not(self::m:mo) or .='%' or .='!' or .=')' or .=']' or .='′' or .='°' or .='⁢'])"
++  replace: [x: "*[2]"]
++
++-
++  # ∼p (prefix) is the negation, not "distributed as"
++  name: else-tilde-not
++  tag: mrow
++  match: "count(*)=2 and *[1][self::m:mo][.='∼' or .='~']"
++  replace:
++  - t: "𝐖not𝐖"
++  - x: "*[2]"
++
++-
++  # ∇f, ∇·F, ∇×F are grad(f), div(F), rot(F)
++  # (MathCAT makes ∇⋅ an operator row: mrow(mrow(∇ ⋅) F))
++  name: else-nabla
++  tag: mrow
++  match: "(count(*)=3 and *[1][.='∇'] and *[2][self::m:mo][.='⋅' or .='·' or .='∙' or .='×' or .='⁢']) or
++          (count(*)=2 and (*[1][self::m:mo][.='∇'] or
++             *[1][self::m:mrow][count(*)=2][*[1][.='∇']][*[2][self::m:mo][.='⋅' or .='·' or .='∙' or .='×']]))"
++  variables:
++  - Op: "*[1][self::m:mrow]/*[2] | *[1][.='∇']/following-sibling::*[1][count(../*)=3]"
++  replace:
++  - test:
++      if: "$Op[.='×']"
++      then: [t: "𝐖rot("]
++      else:
++      - test:
++          if: "$Op[.='⋅' or .='·' or .='∙']"
++          then: [t: "𝐖div("]
++          else: [t: "𝐖grad("]
++  - x: "*[last()]"
++  - t: ")"
++
++-
++  # function without brackets: sin t is sin(t), sin^2 t is sin(t)^2, sin^-1 x is arcsin(x), log_2 x is log_(2)(x).
++  # A function name directly after a letter gets a blank (x sin(x), not xsin(x)).
++  name: else-function-apply
++  tag: mrow
++  match: "count(*)=3 and *[2][self::m:mo][.='⁡'] and
++          *[1][self::m:mi or ((self::m:msup or self::m:msub) and *[1][self::m:mi])]
++             [descendant-or-self::m:mi[1][IsInDefinition(., 'Braille', 'FunctionNames')]
++                [not(.='lim' or .='Lim' or .='lambda' or .='Lambda' or .='and' or .='or' or .='if' or .='mod')]]"
++  variables:
++  - Head: "*[1]"
++  - Arg: "*[3]"
++  replace:
++  - test:
++      if: "preceding-sibling::*[1][self::m:mo][.='⁢'] and preceding-sibling::*[2][not(self::m:mn)]"
++      then: [t: "𝐰"]
++  - test:
++      if: "$Head[self::m:msup] and $Head/*[1][.='sin' or .='cos' or .='tan'] and
++           (normalize-space($Head/*[2])='-1' or normalize-space($Head/*[2])='−1')"
++      then:
++      - t: "arc"
++      - x: "string($Head/*[1])"
++      else:
++      - test:
++          if: "$Head[self::m:msup]"
++          then: [x: "string($Head/*[1])"]
++          else: [x: "$Head"]
++  - test:
++      if: "$Arg[self::m:mrow][IsBracketed(., '(', ')')] or
++           $Arg[self::m:msup or self::m:msub][*[1][self::m:mrow][IsBracketed(., '(', ')')]]"
++      then: [x: "$Arg"]
++      else_test:
++        # int x sin x dx: MathCAT puts the differential into the argument; it stays outside the brackets
++        if: "$Arg[self::m:mrow][count(*) >= 5][*[last()-1][.='⁢']][*[last()-2][self::m:mi][.='d' or .='ⅆ']]
++                 [*[last()-3][.='⁢']]"
++        then:
++        - t: "("
++        - x: "$Arg/*[position() < last()-3]"
++        - t: ")𝐰d"
++        - x: "$Arg/*[last()]"
++        else:
++        - t: "("
++        - x: "$Arg"
++        - t: ")"
++  - test:
++      if: "$Head[self::m:msup] and not($Head/*[1][.='sin' or .='cos' or .='tan'] and
++           (normalize-space($Head/*[2])='-1' or normalize-space($Head/*[2])='−1'))"
++      then:
++      - t: "^"
++      - test:
++          if: "$Head/*[2][IsNode(., 'leaf') and string-length(.) = 1]"
++          then: [x: "$Head/*[2]"]
++          else:
++          - t: "("
++          - x: "$Head/*[2]"
++          - t: ")"
++
++-
++  # the same in a flat row (lim_(x->0) tan x, which MathCAT does not nest): the argument gets brackets
++  name: else-function-arg-flat
++  tag: "!*"
++  match: "not(self::m:math) and not($ElseFunctionArg) and preceding-sibling::*[1][self::m:mo][.='⁡'] and parent::m:mrow[count(*) > 3] and
++          preceding-sibling::*[2][self::m:mi][IsInDefinition(., 'Braille', 'FunctionNames')]
++             [not(.='lim' or .='Lim' or .='lambda' or .='Lambda' or .='and' or .='or' or .='if' or .='mod')] and
++          not(self::m:mrow and IsBracketed(., '(', ')'))"
++  replace:
++  - with:
++      variables: [ElseFunctionArg: "true()"]
++      replace:
++      - t: "("
++      - x: "."
++      - t: ")"
++
++-
++  # invisible times that the ELSE parser would not read as a product: after a fraction (1/2 x is 1/(2x) in ELSE),
++  # and between a closing and an opening bracket ((x-1)(x+2), sqrt(2)(x+1))
++  # (not after a plain index: a_1(x+1) and f_x(x,y) stay as they are, the parser reads them as an application;
++  # not for named points and probabilities with an uppercase script base: P_(n)^((k))(X = 3))
++  name: else-explicit-times
++  tag: mo
++  match: ".='⁢' and
++          ((preceding-sibling::*[1][self::m:mfrac] and following-sibling::*[1]
++              [self::m:mi[not(.='d' or .='ⅆ')] or self::m:mn or self::m:msqrt or self::m:mroot or
++               self::m:msub or self::m:msup or self::m:mfrac or
++               self::m:mrow[IsBracketed(., '(', ')') or IsBracketed(., '[', ']')]]) or
++           (following-sibling::*[1][self::m:mfrac] and preceding-sibling::*[1]
++              [self::m:mi or self::m:mn or self::m:msqrt or self::m:mroot or self::m:msub or self::m:msup or
++               self::m:mfrac or self::m:mrow[IsBracketed(., '(', ')') or IsBracketed(., '[', ']')]]) or
++          (following-sibling::*[1][not(self::m:mo)][descendant-or-self::*[not(*)][1][.='(' or .='[']] and
++           preceding-sibling::*[1][self::m:msqrt or self::m:mroot or
++               descendant-or-self::*[not(*)][last()][.=')' or .=']' or .='|' or .='‖' or .='!']] and
++           not(preceding-sibling::*[1][self::m:msub or self::m:msup or self::m:msubsup]
++                 [*[1][self::m:mi][translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', '')='']]) and
++           not(following-sibling::*[1][*[2][self::m:mrow][m:mo[.='|' or .='∣']]])))"
++  replace: [t: "*"]
++
++-
++  # punctuation at the end of the formula: a single . or , (; becomes , and : becomes .)
++  name: else-final-punctuation
++  tag: [mo, mtext]
++  match: "(normalize-space(.)='.' or normalize-space(.)=',' or normalize-space(.)=';' or normalize-space(.)=':') and not(following::*)"
++  replace:
++  - test:
++      if: "normalize-space(.)=',' or normalize-space(.)=';'"
++      then: [t: ","]
++      else: [t: "."]
++
++-
++  # set builder {x | x > 0}, {x ∣ x > 0}, {x : x > 0}
++  name: else-set-condition
++  tag: mo
++  match: "(.='|' or .='∣' or .=':') and parent::m:mrow[parent::m:mrow[*[1][self::m:mo][.='{']]]"
++  replace: [t: "::"]
++
++-
++  # P(A ∣ B): the bar inside a bracket is the condition bar |
++  name: else-condition-bar
++  tag: mo
++  match: ".='∣' and parent::m:mrow[parent::m:mrow[IsBracketed(., '(', ')')]]"
++  replace: [t: "|"]
++
++-
++  # a pair or tuple (2, -1) that is not an argument list is written as a point (2|-1)
++  name: else-pair-separator
++  tag: mo
++  match: ".=',' and parent::m:mrow[parent::m:mrow[IsBracketed(., '(', ')')]
++            [not(preceding-sibling::*[1][self::m:mo][.='⁡' or .='∈' or .='∉'])]
++            [not(parent::m:msub or parent::m:msup or parent::m:msubsup or parent::m:munder or parent::m:mover or parent::m:munderover)]]"
++  replace: [t: "|"]
++
++-
++  name: else-list-separator
++  tag: mo
++  match: ".=',' and parent::m:mrow[parent::m:mrow[*[1][self::m:mo][.='(' or .='[' or .=']' or .='{' or .='⟨' or .='〈']]]"
++  replace: [t: ";"]
++
++-
++  # text in a formula is quoted; it gets a blank where it would otherwise stick to a neighbour
++  name: else-mtext
++  tag: mtext
++  match: "string-length(normalize-space(.)) > 1 and not(ancestor::m:mrow[@class='else-unit'])"
++  replace:
++  - test:
++      if: "parent::m:mrow and preceding-sibling::*[1][not(self::m:mo) or .='⁢' or .='⁡']"
++      then: [t: "𝐰"]
++  - t: "\""
++  - x: "normalize-space(.)"
++  - t: "\""
++  - test:
++      if: "parent::m:mrow and following-sibling::*[1][not(self::m:mo) or .='⁢' or .='⁡']"
++      then: [t: "𝐰"]
++
++-
++  name: else-powset
++  tag: mi
++  match: "@class='mathcal' and .='𝒫'"
++  replace: [t: "powset"]
++
++-
++  # script letters (mathvariant="script", ℒ, 𝒜; also bold script) are cc(L); ℓ is the plain l (unicode-full.yaml)
++  name: else-script
++  tag: mi
++  match: "string-length(.)=1 and translate(., '𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃', '')=''"
++  replace:
++  - test:
++      if: "preceding-sibling::*[1][self::m:mo][.='⁢']"
++      then: [t: "𝐖"]
++  - t: "cc("
++  - x: "translate(., '𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃', 'ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz')"
++  - t: ")"
++
++-
++  name: else-bar
++  tag: menclose
++  match: "@notation='top'"
++  replace:
++  - t: "bar("
++  - x: "*[1]"
++  - t: ")"
++
++-
++  include: "../ASCIIMath/ASCIIMath_Rules.yaml"
++
++# Rules with an ASCIIMath name replace the ASCIIMath rule in place (same name and tag: the last one wins).
++-
++  name: default
++  tag: math
++  match: "."
++  variables:
++  - MatchingWhitespace: "false()"
++  - ElseFunctionArg: "false()"
++  replace: [x: "*"]
++
++-
++  # a wide space (mspace) is a blank; ASCIIMath writes "\ ", which ELSE reads as the set difference
++  name: whitespace
++  tag: "!*"
++  match: "not(self::m:math) and not($MatchingWhitespace) and (@data-previous-space-width >= 0.7 or @data-following-space-width >= 0.7)"
++  replace:
++   - with:
++      variables: [MatchingWhitespace: "true()"]
++      replace:
++      - test:
++          if: "@data-previous-space-width >= 0.7"
++          then: [t: "𝐰"]
++      - x: "."
++      - test:
++          if: "@data-following-space-width >= 0.7"
++          then: [t: "𝐰"]
++
++-
++  name: "accents"
++  tag: mover
++  match: "*[2][IsInDefinition(., 'Braille', 'Accents')]"
++  replace:
++  - t: "𝐖"
++  - x: "DefinitionValue(*[2], 'Braille', 'Accents')"
++  - t: "("
++  - x: "*[1]"
++  - t: ")"
++
++-
++  name: "default"
++  tag: [msub, msup, msubsup]
++  match: "."
++  replace:
++  # (pi/2)^-: a fraction or a row without brackets as the base is bracketed (pi/2^- would be pi/(2^-))
++  - test:
++      if: "*[1][self::m:mfrac or (self::m:mrow and count(*) > 1 and not(IsBracketed(., '', '')) and not(*[2][self::m:mo][.='⁡']))]"
++      then:
++      - t: "("
++      - x: "*[1]"
++      - t: ")"
++      else: [x: "*[1]"]
++  - test:
++      if: "self::m:msub or self::m:msubsup"
++      then: [t: "_"]
++      else: [t: "^"]
++  - test:
++      if: "*[2][IsNode(., 'leaf') and string-length(.) = 1] or *[2][IsBracketed(., '(', ')')]"
++      then:
++      - x: "*[2]"
++      - test:
++          if: "not(self::m:msubsup)"
++          then: [t: "𝐖"]    # need to separate script from what follows]
++      else:
++      - t: "("
++      - x: "*[2]"
++      - t: ")"
++  - test:
++      if: "self::m:msubsup"
++      then:
++      - t: "^"
++      - test:
++          if: "*[3][IsNode(., 'leaf') and string-length(.) = 1]"
++          then:
++          - x: "*[3]"
++          - t: "𝐖"    # need to separate script from what follows
++          else:
++          - t: "("
++          - x: "*[3]"
++          - t: ")"
++
++-
++  name: default
++  tag: mmultiscripts
++  match: "."
++  variables:
++  # computing the number of postscripts is messy because of <mprescripts> being optionally present -- we use "mod" to get the count right
++  - Prescripts: "m:mprescripts/following-sibling::*"
++  - NumChildren: "count(*)"       # need to stash this since the count is wrong inside '*[...]' below
++  - Postscripts: "*[position()>1 and position() < (last() + ($NumChildren mod 2) -count($Prescripts))]"
++  replace:
++  - test:
++      if: "$Prescripts"
++      then:
++      - t: "\\𝐰"        # empty base not needed if this is the only expr
++      - test:
++          if: "not($Prescripts[1][self::m:none])"
++          then_test:
++              if: "$Prescripts[1][IsNode(., 'leaf') and string-length(.) = 1]"
++              then: [x: "$Prescripts[1]"]
++              else:
++              - t: "_("
++              - x: "$Prescripts[1]"
++              - t: ")"
++      - test:
++          if: "not($Prescripts[2][self::m:none])"
++          then_test:
++              if: "$Prescripts[2][IsNode(., 'leaf') and string-length(.) = 1]"
++              then: [x: "$Prescripts[2]"]
++              else:
++              - t: "^("
++              - x: "$Prescripts[2]"
++              - t: ")"
++      - test:
++          if: "count($Prescripts)>2"
++          then:
++          - t: "\\𝐰"        # empty base not needed if this is the only expr
++          - test:
++              if: "not($Prescripts[3][self::m:none])"
++              then_test:
++                  if: "$Prescripts[3][IsNode(., 'leaf') and string-length(.) = 1]"
++                  then: [x: "$Prescripts[3]"]
++                  else:
++                  - t: "_("
++                  - x: "$Prescripts[3]"
++                  - t: ")"
++          - test:
++              if: "not($Prescripts[4][self::m:none])"
++              then_test:
++                  if: "$Prescripts[4][IsNode(., 'leaf') and string-length(.) = 1]"
++                  then: [x: "$Prescripts[4]"]
++                  else:
++                  - t: "^("
++                  - x: "$Prescripts[4]"
++                  - t: ")"
++          - test:
++              if: "count($Prescripts) > 4"   # give up and just dump them out so at least the content is there
++              then: [t: "\\𝐰", x: "$Prescripts[position() > 4]"]
++
++  - x: "*[1]"
++  - test:
++      if: "$Postscripts"
++      then:
++      - test:
++          if: "not($Postscripts[1][self::m:none])"
++          then_test:
++              if: "$Postscripts[1][IsNode(., 'leaf') and string-length(.) = 1]"
++              then: [x: "$Postscripts[1]"]
++              else:
++              - t: "_("
++              - x: "$Postscripts[1]"
++              - t: ")"
++      - test:
++          if: "not($Postscripts[2][self::m:none])"
++          then_test:
++              if: "$Postscripts[2][IsNode(., 'leaf') and string-length(.) = 1]"
++              then: [x: "$Postscripts[2]"]
++              else:
++              - t: "^("
++              - x: "$Postscripts[2]"
++              - t: ")"
++      - test:
++          if: "count($Postscripts)>2"
++          then:
++          - test:
++              if: "not($Postscripts[3][self::m:none])"
++              then_test:
++                  if: "$Postscripts[3][IsNode(., 'leaf') and string-length(.) = 1]"
++                  then: [x: "$Postscripts[3]"]
++                  else:
++                  - t: "_("
++                  - x: "$Postscripts[3]"
++                  - t: ")"
++          - test:
++              if: "not($Postscripts[4][self::m:none])"
++              then_test:
++                  if: "$Postscripts[4][IsNode(., 'leaf') and string-length(.) = 1]"
++                  then: [x: "$Postscripts[4]"]
++                  else:
++                  - t: "^("
++                  - x: "$Postscripts[4]"
++                  - t: ")"
++          - test:
++              if: "count($Postscripts)>4"
++              then:
++              - test:
++                  if: "not($Postscripts[5][self::m:none])"
++                  then_test:
++                      if: "$Postscripts[5][IsNode(., 'leaf') and string-length(.) = 1]"
++                      then: [x: "$Postscripts[5]"]
++                      else:
++                      - t: "_("
++                      - x: "$Postscripts[5]"
++                      - t: ")"
++              - test:
++                  if: "not($Postscripts[6][self::m:none])"
++                  then_test:
++                      if: "$Postscripts[6][IsNode(., 'leaf') and string-length(.) = 1]"
++                      then: [x: "$Postscripts[6]"]
++                      else:
++                      - t: "^("
++                      - x: "$Postscripts[6]"
++                      - t: ")"
++              - test:
++                  if: "count($Postscripts)>6"
++                  then:
++                  - test:
++                      if: "not($Postscripts[7][self::m:none])"
++                      then_test:
++                          if: "$Postscripts[7][IsNode(., 'leaf') and string-length(.) = 1]"
++                          then: [x: "$Postscripts[7]"]
++                          else:
++                          - t: "_("
++                          - x: "$Postscripts[7]"
++                          - t: ")"
++                  - test:
++                      if: "not($Postscripts[8][self::m:none])"
++                      then_test:
++                          if: "$Postscripts[8][IsNode(., 'leaf') and string-length(.) = 1]"
++                          then: [x: "$Postscripts[8]"]
++                          else:
++                          - t: "^("
++                          - x: "$Postscripts[8]"
++                          - t: ")"
++                  - test:
++                      if: "count($Postscripts) > 8"   # give up and just dump them out so at least the content is there
++                      then:
++                      - x: "$Postscripts[position() > 8]"
++  - t: "𝐰"    # need to separate script from what follows
++
++
++-
++  # not used in ELSE
++  name: undelimited-table
++  tag: mtable
++  match: "false()"
++  replace: [x: "."]
++
++-
++  # not used in ELSE
++  name: mtext-single-letter
++  tag: mtext
++  match: "false()"
++  replace: [x: "."]
+diff --git a/Rules/Braille/ELSE/definitions.yaml b/Rules/Braille/ELSE/definitions.yaml
+new file mode 100644
+index 00000000..f3e6ef50
+--- /dev/null
++++ b/Rules/Braille/ELSE/definitions.yaml
+@@ -0,0 +1,25 @@
++---
++# Braille code "ELSE" for MathCAT: ELSE notation, a standard for maths input as text,
++# first used in a German school. ELSE is ASCIIMath with a few differences: this file only holds the differences and includes the ASCIIMath file.
++# ASCIIMath rules: MIT License, Copyright (c) 2022 NSoiffer; https://github.com/daisy/MathCAT.
++- include: "../ASCIIMath/definitions.yaml"
++
++- AddSpacing: {
++    "=", "<", ">",
++    "≠", "≤", "≥",
++    "≅", "≈", "≡",
++    "→", "↔", "↠", "↣", "↦", "⇒", "⇔",
++    "mod", "∧", "∨", "∈", "∉", "∼", "∥", "⊥",
++    "⟶", "⟷", "⟹", "⟺", "⟼", "⩽", "⩾",
++  }
++
++- FunctionNames: {
++    "lambda", "Lambda", "and", "or", "if",
++    "lim", "Lim",
++    "sin", "cos", "tan", "arcsin", "arccos", "arctan", "sinh", "cosh", "tanh", "cot", "coth", "sech", "csch", "sec", "csc",
++    "log", "ln", "abs", "norm", "floor", "ceil",
++    "Sin", "Cos", "Tan", "Arcsin", "Arccos", "Arctan", "Sinh", "Cosh", "Tanh", "Cot", "Sec", "Csc",
++    "Log", "Ln", "det", "exp", "dim", "mod", "gcd", "lcm", "lub", "glb", "min", "max",
++    "round", "nderive", "nintegrate", "nsolve",
++    "dbinom", "cbinom", "qbinom", "dhyper", "chyper", "dpoisson", "cpoisson", "dnormal", "cnormal", "qnormal", "Var",
++  }
+diff --git a/Rules/Braille/ELSE/unicode-full.yaml b/Rules/Braille/ELSE/unicode-full.yaml
+new file mode 100644
+index 00000000..d41e9264
+--- /dev/null
++++ b/Rules/Braille/ELSE/unicode-full.yaml
+@@ -0,0 +1,18 @@
++---
++# Braille code "ELSE" for MathCAT: ELSE notation, a standard for maths input as text,
++# first used in a German school. ELSE is ASCIIMath with a few differences: this file only holds the differences and includes the ASCIIMath file.
++# ASCIIMath rules: MIT License, Copyright (c) 2022 NSoiffer; https://github.com/daisy/MathCAT.
++ - include: "../ASCIIMath/unicode-full.yaml"
++
++# ELSE differences (the last definition of a character wins)
++ - "ä": [t: "ä"]                          # 0xe4
++ - "ö": [t: "ö"]                          # 0xf6
++ - "ü": [t: "ü"]                          # 0xfc
++ - "Ä": [t: "Ä"]                          # 0xc4
++ - "Ö": [t: "Ö"]                          # 0xd6
++ - "Ü": [t: "Ü"]                          # 0xdc
++ - "ß": [t: "ß"]                          # 0xdf
++ - "°": [t: "°"]                          # 0xb0
++ - "ı": [t: "i"]                          # 0x131 (dotless i, as under a hat)
++ - "ȷ": [t: "j"]                          # 0x237
++ - "ℓ": [t: "l"]                          # 0x2113 (script l is an ordinary variable; ASCIIMath writes cc l)
+diff --git a/Rules/Braille/ELSE/unicode.yaml b/Rules/Braille/ELSE/unicode.yaml
+new file mode 100644
+index 00000000..5abec8c5
+--- /dev/null
++++ b/Rules/Braille/ELSE/unicode.yaml
+@@ -0,0 +1,46 @@
++---
++# Braille code "ELSE" for MathCAT: ELSE notation, a standard for maths input as text,
++# first used in a German school. ELSE is ASCIIMath with a few differences: this file only holds the differences and includes the ASCIIMath file.
++# ASCIIMath rules: MIT License, Copyright (c) 2022 NSoiffer; https://github.com/daisy/MathCAT.
++ - include: "../ASCIIMath/unicode.yaml"
++
++# ELSE differences (the last definition of a character wins)
++ - "/": [t: "/"]                        # 0x2f
++ - " ": [t: "𝐖"]                       # 0xa0
++ - "÷": [t: ":"]                        # 0xf7
++ - "∧": [t: "and"]                       # 0x2227
++ - "∨": [t: "or"]                        # 0x2228
++ - "∼": [t: "sim"]                         # 0x223c
++ - "⌈": [t: "ceil("]                     # 0x2308
++ - "⌉": [t: ")"]                         # 0x2309
++ - "⌊": [t: "floor("]                    # 0x230a
++ - "⌋": [t: ")"]                         # 0x230b
++ - "∥": [t: "||"]
++ - "‖": [t: "||"]
++ - "°": [t: "°"]                          # 0xb0 (ASCIIMath writes \circ unless the language is German)
++
++# MathML from other sources (English textbooks): the meaning in ELSE notation
++ - "·": [t: "*"]                          # 0xb7 (middle dot as an operator; as an accent it is dot)
++ - "λ": [t: "𝐖~l𝐖"]                      # 0x3bb (lambda is the mapping in ELSE)
++ - "ϵ": [t: "𝐖epsilon𝐖"]                 # 0x3f5
++ - "–": [t: "-"]                          # 0x2013 (en dash as minus)
++ - "​": [t: ""]                           # 0x200b
++ - "↔": [t: "<=>"]                        # 0x2194 (ASCIIMath writes harr, which ELSE does not know)
++ - "∇": [t: "𝐖nabla𝐖"]                   # 0x2207
++ - "∖": [t: "𝐰\\𝐰"]                       # 0x2216 (set difference A \ B)
++ - "∗": [t: "*"]                          # 0x2217 (as a superscript; the operator f ** g is a rule)
++ - "∘": [t: "𝐰@𝐰"]                        # 0x2218 (composition f @ g; as a superscript it is the degree sign)
++ - "∙": [t: "*"]                          # 0x2219
++ - "∣": [t: "𝐰mid𝐰"]                      # 0x2223 (divides)
++ - "∤": [t: "𝐰!mid𝐰"]                     # 0x2224 (does not divide)
++ - "∬": [t: "𝐖iint𝐖"]                    # 0x222c
++ - "∭": [t: "𝐖iiint𝐖"]                   # 0x222d
++ - "⟨": [t: "<<"]                         # 0x27e8
++ - "⟩": [t: ">>"]                         # 0x27e9
++ - "⟶": [t: "->"]                         # 0x27f6
++ - "⟷": [t: "<=>"]                        # 0x27f7
++ - "⟹": [t: "=>"]                         # 0x27f9
++ - "⟺": [t: "<=>"]                        # 0x27fa
++ - "⟼": [t: "|->"]                        # 0x27fc
++ - "⩽": [t: "<="]                         # 0x2a7d
++ - "⩾": [t: ">="]                         # 0x2a7e
+diff --git a/Rules/Braille/shared_rules.yaml b/Rules/Braille/shared_rules.yaml
+index dcd9cb9e..2b8a45ad 100644
+--- a/Rules/Braille/shared_rules.yaml
++++ b/Rules/Braille/shared_rules.yaml
+@@ -6,7 +6,7 @@
+   match: "."
+   replace:
+   - test:
+-    - if: "$BrailleCode = 'LaTeX' or $BrailleCode = 'ASCIIMath'"
++    - if: "$BrailleCode = 'LaTeX' or $BrailleCode = 'ASCIIMath' or $BrailleCode = 'ELSE'"
+       then: [x: "DefinitionValue('LongDivisionNotSupported', 'Speech', 'BrailleMessages')"]
+     - else: [x: "BrailleChars(DefinitionValue('LongDivisionNotSupported', 'Speech', 'BrailleMessages'), $BrailleCode)"]
+ 
+@@ -15,6 +15,6 @@
+   match: "."
+   replace:
+   - test:
+-    - if: "$BrailleCode = 'LaTeX' or $BrailleCode = 'ASCIIMath'"
++    - if: "$BrailleCode = 'LaTeX' or $BrailleCode = 'ASCIIMath' or $BrailleCode = 'ELSE'"
+       then: [x: "DefinitionValue('ElementaryMathNotSupported', 'Speech', 'BrailleMessages')"]
+     - else: [x: "BrailleChars(DefinitionValue('ElementaryMathNotSupported', 'Speech', 'BrailleMessages'), $BrailleCode)"]
+diff --git a/examples/braille_cells.rs b/examples/braille_cells.rs
+new file mode 100644
+index 00000000..5848077c
+--- /dev/null
++++ b/examples/braille_cells.rs
+@@ -0,0 +1,45 @@
++// Count braille cells per braille code for a corpus of MathML expressions.
++//
++// Input:  a UTF-8 text file, one expression per line: "<id>\t<mathml>" (the MathML must not contain tabs or newlines).
++// Output: one line per expression and code on stdout: "<id>\t<code>\t<cells>\t<braille>".
++//         cells = number of Unicode scalar values in MathCAT's braille string, i.e. one cell per character for the
++//         8-dot text codes (ASCIIMath, LaTeX, ELSE) and one cell per braille pattern (incl. U+2800) for Nemeth/UEB.
++//         On an error the line is "<id>\t<code>\tERROR\t<message>".
++//
++// Usage:  cargo run --release --example braille_cells -- <Rules dir> <input.tsv> [codes] [language] > cells.tsv
++//         codes defaults to "Nemeth,UEB,LaTeX,ASCIIMath,ELSE", language to "en" (ELSE does not depend on it)
++use libmathcat::interface::*;
++use std::io::{BufRead, BufReader, BufWriter, Write};
++
++fn main() {
++    let args: Vec<String> = std::env::args().collect();
++    if args.len() < 3 {
++        eprintln!("usage: braille_cells <Rules dir> <input.tsv> [codes] [language]");
++        std::process::exit(2);
++    }
++    let codes: Vec<String> = args.get(3).map(|s| s.as_str()).unwrap_or("Nemeth,UEB,LaTeX,ASCIIMath,ELSE")
++        .split(',').map(|s| s.trim().to_string()).collect();
++    set_rules_dir(&args[1]).expect("set_rules_dir failed");
++    set_preference("Language", args.get(4).map(|s| s.as_str()).unwrap_or("en")).unwrap();
++    eprintln!("MathCAT {} codes {:?}", get_version(), codes);
++
++    let input = BufReader::new(std::fs::File::open(&args[2]).expect("cannot open input"));
++    let mut out = BufWriter::new(std::io::stdout().lock());
++    for (n, line) in input.lines().enumerate() {
++        let line = line.expect("read error");
++        if line.trim().is_empty() { continue; }
++        let (id, mathml) = match line.split_once('\t') {
++            Some(pair) => pair,
++            None => { eprintln!("line {}: no tab, skipped", n + 1); continue; }
++        };
++        for code in &codes {
++            let result = set_preference("BrailleCode", code)
++                .and_then(|_| set_mathml(mathml))
++                .and_then(|_| get_braille(""));
++            match result {
++                Ok(braille) => writeln!(out, "{}\t{}\t{}\t{}", id, code, braille.chars().count(), braille),
++                Err(e) => writeln!(out, "{}\t{}\tERROR\t{}", id, code, errors_to_string(&e).replace(['\t', '\n'], " ")),
++            }.expect("write error");
++        }
++    }
++}
+diff --git a/src/braille.rs b/src/braille.rs
+index ff344422..58eb8e13 100644
+--- a/src/braille.rs
++++ b/src/braille.rs
+@@ -271,6 +271,7 @@ fn get_braille_code(code: &str) -> Option<&'static dyn BrailleCode> {
+         "French" => &French,
+         "LaTeX" => &LaTeX,
+         "ASCIIMath" => &AsciiMath,
++        "ELSE" => &Else,
+         _ => return None,
+     });
+ }
+@@ -286,6 +287,7 @@ struct French;
+ #[allow(non_camel_case_types)]
+ struct LaTeX;
+ struct AsciiMath;
++struct Else;
+ 
+ impl BrailleCode for Nemeth {
+     fn name(&self) -> &'static str { "Nemeth" }
+@@ -379,6 +381,13 @@ impl BrailleCode for AsciiMath {
+     fn cleanup(&self, pref_manager: Ref<PreferenceManager>, raw_braille: String) -> String { ASCIIMath_cleanup(pref_manager, raw_braille) }
+ }
+ 
++/// ELSE notation, a linear maths notation for input as text, first used in a German school (see Rules/Braille/ELSE/). Same text-based output
++/// pipeline as ASCIIMath: the rules emit U+1D416/U+1D430 as space markers that the cleanup turns into blanks.
++impl BrailleCode for Else {
++    fn name(&self) -> &'static str { "ELSE" }
++    fn cleanup(&self, pref_manager: Ref<PreferenceManager>, raw_braille: String) -> String { ASCIIMath_cleanup(pref_manager, raw_braille) }
++}
++
+ // FIX: if 8-dot braille is needed, perhaps the highlights can be shifted to a "highlighted" 256 char block in private space 
+ //   they would need to be unshifted for the external world
+ fn is_highlighted(ch: char) -> bool {
+@@ -620,7 +629,7 @@ pub fn get_navigation_node_from_braille_position(mathml: Element, position: usiz
+             }
+             // We can't know what encoding the user is using for LaTeX and ASCIIMath -- assume 8-dot braille
+             let braille_code = PreferenceManager::get().borrow().pref_to_string("BrailleCode");
+-            if braille_code == "LaTeX" || braille_code == "ASCIIMath" {
++            if braille_code == "LaTeX" || braille_code == "ASCIIMath" || braille_code == "ELSE" {
+                 return text.len();
+             } else {    
+                 return match leaf_name {
+diff --git a/src/speech.rs b/src/speech.rs
+index fef14b29..57e3f4a7 100644
+--- a/src/speech.rs
++++ b/src/speech.rs
+@@ -292,21 +292,25 @@ pub fn process_include<F>(current_file: &Path, new_file_name: &str, mut read_new
+         Err(e) => bail!("process_include: canonicalize failed for {} with message {}", parent_path.unwrap().display(), e),
+     };
+ 
+-    // the referenced file might be in a directory that hasn't been zipped up -- find the dir and call the unzip function
++    new_file.push(new_file_name);
++    // the referenced file might be in a directory that hasn't been unzipped yet (e.g., "../ASCIIMath/unicode.yaml") --
++    //   find that dir and call the unzip function
++    let new_file = canonicalize_shim(new_file.as_path()).unwrap_or(new_file);
+     for unzip_dir in new_file.ancestors() {
+         if unzip_dir.ends_with("Rules") {
+             break;      // nothing to unzip
+         }
+         if unzip_dir.ends_with("Languages") || unzip_dir.ends_with("Braille") {
+             // get the subdir ...Rules/Braille/en/...
+-            // could have ...Rules/Braille/definitions.yaml, so 'next()' doesn't exist in this case, but the file wasn't zipped up
+-            if let Some(subdir) = new_file.strip_prefix(unzip_dir).unwrap().iter().next() {
++            // could have ...Rules/Braille/definitions.yaml: that file isn't zipped up, so there is nothing to unzip
++            let rel_path = new_file.strip_prefix(unzip_dir).unwrap();
++            if rel_path.components().count() > 1 &&
++               let Some(subdir) = rel_path.iter().next() {
+                 let default_lang = if unzip_dir.ends_with("Languages") {"en"} else {"UEB"};
+                 PreferenceManager::unzip_files(unzip_dir, subdir.to_str().unwrap(), Some(default_lang)).unwrap_or_default();
+             }
+         }
+     }
+-    new_file.push(new_file_name);
+     info!("...processing include: {new_file_name}...");
+     let new_file = match crate::shim_filesystem::canonicalize_shim(new_file.as_path()) {
+         Ok(buf) => buf,
+@@ -3227,6 +3231,33 @@ mod tests {
+ 
+     use super::*;
+ 
++    /// An include into another, still zipped braille code directory ("../ASCIIMath/unicode.yaml" from ELSE)
++    /// must unzip that directory, not only the one of the including file.
++    #[cfg(not(feature = "include-zip"))]
++    #[test]
++    fn include_unzips_target_directory() {
++        use std::io::Write;
++        let rules = tempfile::Builder::new().prefix("mathcat-include-unzip-").tempdir().unwrap();
++        let rules = rules.path().join("Rules");
++        let including_dir = rules.join("Braille").join("Including");
++        let target_dir = rules.join("Braille").join("Target");
++        std::fs::create_dir_all(&including_dir).unwrap();
++        std::fs::create_dir_all(&target_dir).unwrap();
++        let including_file = including_dir.join("unicode.yaml");
++        std::fs::write(&including_file, "---\n - include: \"../Target/unicode.yaml\"\n").unwrap();
++        let mut zip = zip::write::ZipWriter::new(std::fs::File::create(target_dir.join("Target.zip")).unwrap());
++        zip.start_file("unicode.yaml", zip::write::SimpleFileOptions::default()).unwrap();
++        zip.write_all(b"---\n - \"a\": [t: \"a\"]\n").unwrap();
++        zip.finish().unwrap();
++
++        let mut found = None;
++        process_include(&including_file, "../Target/unicode.yaml", |file| {
++            found = Some(std::fs::read_to_string(file)?);
++            Ok(vec![])
++        }).unwrap();
++        assert!(found.unwrap().contains("\"a\""));
++    }
++
+     #[test]
+     fn test_read_statement() {
+         let str = r#"---
+diff --git a/tests/braille.rs b/tests/braille.rs
+index 86bf80e9..fd7a066c 100644
+--- a/tests/braille.rs
++++ b/tests/braille.rs
+@@ -34,6 +34,10 @@ mod braille {
+         mod swedish;
+     }
+ 
++    mod ELSE {
++        mod once;
++    }
++
+     mod LaTeX {
+         mod augenbit;
+         mod other;
+diff --git a/tests/braille/ELSE/once.rs b/tests/braille/ELSE/once.rs
+new file mode 100644
+index 00000000..916ed801
+--- /dev/null
++++ b/tests/braille/ELSE/once.rs
+@@ -0,0 +1,1372 @@
++// Tests for the braille code "ELSE" (input: MathML as produced by the parser of ELSE notation, without annotations).
++// The expected values were first obtained with MathCAT 0.7.2 (NVDA 2026.2) and an emulation of the ASCIIMath
++// cleanup; they pass unchanged against MathCAT main b6bbaec with the rules in Rules/Braille/ELSE
++// (only the differences to ASCIIMath, which they include).
++// The tests else_en_* (09.12.2026) use synthetic MathML as it appears in English textbooks (bold vectors, square
++// matrices, punctuation, function application without brackets ...). They check that such MathML is written in
++// ELSE notation ("the notation writes meaning, not English typography").
++use crate::common::*;
++use anyhow::Result;
++
++/// The name of the braille code (directory Rules/Braille/ELSE, BrailleCode preference value).
++const CODE: &str = "ELSE";
++
++#[test]
++fn else_basic_sum() -> Result<()> {
++    // ELSE input: a + b * c
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>⋅</mo><mi>c</mi></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"a+b*c"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_basic_paren() -> Result<()> {
++    // ELSE input: (a + b) * c
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo form="postfix" stretchy="false">)</mo><mo>⋅</mo><mi>c</mi></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"(a+b)*c"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_basic_unary() -> Result<()> {
++    // ELSE input: -(a + b)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo>−</mo><mo form="prefix" stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo form="postfix" stretchy="false">)</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"-(a+b)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_basic_neg_pow() -> Result<()> {
++    // ELSE input: (-3)^2
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mn>3</mn><msup><mo form="postfix" stretchy="false">)</mo><mn>2</mn></msup></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"(-3)^2"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_basic_pow_neg() -> Result<()> {
++    // ELSE input: -3^2
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo>−</mo><msup><mn>3</mn><mn>2</mn></msup></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"-3^2"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_basic_frac_paren() -> Result<()> {
++    // ELSE input: (a + b)/(c - d)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mi>c</mi><mo>−</mo><mi>d</mi></mrow></mfrac></semantics></math>"##;
++    test_braille(CODE, expr, r##"(a+b)/(c-d)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_basic_frac_chain() -> Result<()> {
++    // ELSE input: a/b/c
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mfrac><mfrac><mi>a</mi><mi>b</mi></mfrac><mi>c</mi></mfrac></semantics></math>"##;
++    test_braille(CODE, expr, r##"(a/b)/c"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_basic_pow_frac() -> Result<()> {
++    // ELSE input: x^(a/b)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><msup><mi>x</mi><mfrac><mi>a</mi><mi>b</mi></mfrac></msup></semantics></math>"##;
++    test_braille(CODE, expr, r##"x^(a/b)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_basic_pow_chain() -> Result<()> {
++    // ELSE input: x^(y^z)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><msup><mi>x</mi><msup><mi>y</mi><mi>z</mi></msup></msup></semantics></math>"##;
++    test_braille(CODE, expr, r##"x^(y^z)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_limit_juxtaposition() -> Result<()> {
++    // ELSE input: n(n+1)/2
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mfrac><mrow><mi>n</mi><mo form="prefix" stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo form="postfix" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow><mn>2</mn></mfrac></semantics></math>"##;
++    test_braille(CODE, expr, r##"(n(n+1))/2"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_nest_frac() -> Result<()> {
++    // ELSE input: (1 + 1/(1 + 1/x))/(2 + y)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mfrac><mrow><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mfrac><mn scriptlevel="2" style="math-depth:2;">1</mn><mi scriptlevel="2" style="math-depth:2;">x</mi></mfrac></mrow></mfrac></mrow><mrow><mn>2</mn><mo>+</mo><mi>y</mi></mrow></mfrac></semantics></math>"##;
++    test_braille(CODE, expr, r##"(1+1/(1+1/x) )/(2+y)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_nest_root() -> Result<()> {
++    // ELSE input: sqrt(1 + sqrt(1 + x))
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><msqrt><mrow><mn>1</mn><mo>+</mo><msqrt><mrow><mn>1</mn><mo>+</mo><mi>x</mi></mrow></msqrt></mrow></msqrt></semantics></math>"##;
++    test_braille(CODE, expr, r##"sqrt(1+sqrt(1+x))"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_nest_root_n() -> Result<()> {
++    // ELSE input: root(3)(x^2 + 1)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mroot><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><mn>3</mn></mroot></semantics></math>"##;
++    test_braille(CODE, expr, r##"root(3)(x^2+1)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_nest_pow() -> Result<()> {
++    // ELSE input: (x^2 + 1)^(n+1)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><msup><mo form="postfix" stretchy="false">)</mo><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"(x^2+1)^(n+1)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_nest_pow_root() -> Result<()> {
++    // ELSE input: sqrt(x^2 + y^2)^3
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><msup><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></msqrt><mn>3</mn></msup></semantics></math>"##;
++    test_braille(CODE, expr, r##"sqrt(x^2+y^2)^3"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_nest_mixed() -> Result<()> {
++    // ELSE input: mixed(4;3;5)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mn>4</mn><mfrac><mn>3</mn><mn>5</mn></mfrac></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"mixed(4;3;5)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_nest_frac_in_root() -> Result<()> {
++    // ELSE input: sqrt((a + b)/(c - d))
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><msqrt><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mi>c</mi><mo>−</mo><mi>d</mi></mrow></mfrac></msqrt></semantics></math>"##;
++    test_braille(CODE, expr, r##"sqrt( (a+b)/(c-d) )"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_idx_simple() -> Result<()> {
++    // ELSE input: a_n + a_(n-1)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"a_n+a_(n-1)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_idx_double() -> Result<()> {
++    // ELSE input: x_(1,2)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><msub><mi>x</mi><mn>1,2</mn></msub></semantics></math>"##;
++    test_braille(CODE, expr, r##"x_(1,2)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_idx_both() -> Result<()> {
++    // ELSE input: x_1^2
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup></semantics></math>"##;
++    test_braille(CODE, expr, r##"x_1^2"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_idx_multi() -> Result<()> {
++    // ELSE input: A_(i j)^(k l)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><msubsup><mi>A</mi><mrow><mi mathvariant="normal">i</mi><mi>j</mi></mrow><mrow><mi>k</mi><mi>l</mi></mrow></msubsup></semantics></math>"##;
++    test_braille(CODE, expr, r##"A_(ij)^(kl)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_idx_chem() -> Result<()> {
++    // ELSE input: SO_4^(2-)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>S</mi><msubsup><mi>O</mi><mn>4</mn><mrow><mn>2</mn><mo lspace="0em" rspace="0em">−</mo></mrow></msubsup></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"SO_4^(2-)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_idx_fn() -> Result<()> {
++    // ELSE input: f_n(x)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><msub><mi>f</mi><mi>n</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"f_n(x)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_idx_log() -> Result<()> {
++    // ELSE input: log_(a)(x)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><msub><mi>log</mi><mi>a</mi></msub><mo>⁡</mo><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"log_(a)(x)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_idx_prime() -> Result<()> {
++    // ELSE input: f'(x) + f''(x)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><msup><mi>f</mi><mo lspace="0em" rspace="0em" class="tml-prime prime-pad">′</mo></msup><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>+</mo><msup><mi>f</mi><mrow><mo lspace="0em" rspace="0em" class="tml-prime prime-pad">′</mo><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></mrow></msup><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"f'(x)+f''(x)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_idx_ableitung_n() -> Result<()> {
++    // ELSE input: f^(2)(x)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><msup><mi>f</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">(</mo><mn>2</mn><mo form="postfix" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></msup><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"f^(2) (x)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_mat_2x2() -> Result<()> {
++    // ELSE input: mat((a;b)(c;d))
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo fence="true" form="prefix">(</mo><mtable columnalign="center center"><mtr><mtd style="padding-left:0em;"><mi>a</mi></mtd><mtd style="padding-right:0em;"><mi>b</mi></mtd></mtr><mtr><mtd style="padding-left:0em;"><mi>c</mi></mtd><mtd style="padding-right:0em;"><mi>d</mi></mtd></mtr></mtable><mo fence="true" form="postfix">)</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"mat((a;b)(c;d))"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_mat_aug() -> Result<()> {
++    // ELSE input: mat((a;b::c)(d;e::f))
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo fence="true" form="prefix">(</mo><mtable columnalign="center center center"><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;"><mi>a</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mi>b</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:0pt;"><mi>c</mi></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;"><mi>d</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mi mathvariant="normal">e</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:0pt;"><mi>f</mi></mtd></mtr></mtable><mo fence="true" form="postfix">)</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"mat((a;b::c)(d;e::f))"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_mat_dots() -> Result<()> {
++    // ELSE input: mat((a_11;...;a_1n)(vdots;ddots;vdots)(a_m1;...;a_mn))
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo fence="true" form="prefix">(</mo><mtable columnalign="center center center"><mtr><mtd style="padding-left:0em;"><msub><mi>a</mi><mn>11</mn></msub></mtd><mtd><mo>…</mo></mtd><mtd style="padding-right:0em;"><mrow><msub><mi>a</mi><mn>1</mn></msub><mi>n</mi></mrow></mtd></mtr><mtr><mtd style="padding-left:0em;"><mrow><mi>⋮</mi><mspace width="0pt" height="14.944pt"/></mrow></mtd><mtd><mo>⋱</mo></mtd><mtd style="padding-right:0em;"><mrow><mi>⋮</mi><mspace width="0pt" height="14.944pt"/></mrow></mtd></mtr><mtr><mtd style="padding-left:0em;"><msub><mi>a</mi><mrow><mi>m</mi><mn>1</mn></mrow></msub></mtd><mtd><mo>…</mo></mtd><mtd style="padding-right:0em;"><msub><mi>a</mi><mrow><mi>m</mi><mi>n</mi></mrow></msub></mtd></mtr></mtable><mo fence="true" form="postfix">)</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"mat((a_(11);...;a_1 n)(vdots; ddots; vdots)(a_(m1);...;a_(mn)))"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_vec_col() -> Result<()> {
++    // ELSE input: vec(1;2;3)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo fence="true" form="prefix">(</mo><mtable columnalign="center"><mtr><mtd style="padding-left:0em;padding-right:0em;"><mn>1</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:0em;"><mn>2</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:0em;"><mn>3</mn></mtd></mtr></mtable><mo fence="true" form="postfix">)</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"vec(1;2;3)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_vec_arrow() -> Result<()> {
++    // ELSE input: vec(a) xx vec(b)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mover><mi>a</mi><mo stretchy="false" style="transform:scale(0.75) translate(10%, 30%);">→</mo></mover><mo>×</mo><mover><mi>b</mi><mo stretchy="false" style="transform:scale(0.75) translate(10%, 30%);">→</mo></mover></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"vec(a) xx vec(b)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_vec_abs() -> Result<()> {
++    // ELSE input: abs(vec(a))
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo form="prefix" stretchy="false">|</mo><mover><mi>a</mi><mo stretchy="false" style="transform:scale(0.75) translate(10%, 30%);">→</mo></mover><mo form="postfix" stretchy="false">|</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"abs(vec(a))"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_vec_norm() -> Result<()> {
++    // ELSE input: norm(vec(a))
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo form="prefix" stretchy="false">‖</mo><mover><mi>a</mi><mo stretchy="false" style="transform:scale(0.75) translate(10%, 30%);">→</mo></mover><mo form="postfix" stretchy="false">‖</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"norm(vec(a))"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_det() -> Result<()> {
++    // ELSE input: det(A)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mrow><mi>det</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>A</mi><mo form="postfix" stretchy="false">)</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"det(A)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_cases() -> Result<()> {
++    // ELSE input: cases((x^2::x>=0)(-x::x<0))
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo fence="true" form="prefix">{</mo><mtable><mtr><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><msup><mi>x</mi><mn>2</mn></msup></mtd><mtd class="tml-left" style="padding-left:1em;padding-right:0em;"><mrow><mtext>für </mtext><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>−</mo><mi>x</mi></mrow></mtd><mtd class="tml-left" style="padding-left:1em;padding-right:0em;"><mrow><mtext>für </mtext><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow></mtd></mtr></mtable><mo fence="true" form="postfix"/></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"cases((x^2::x>=0)(-x::x<0))"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_fn_trig() -> Result<()> {
++    // ELSE input: sin(x)^2 + cos(x)^2 = 1
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mrow><mi>sin</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>x</mi><msup><mo form="postfix" stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mrow><mi>cos</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>x</mi><msup><mo form="postfix" stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"sin(x)^2+cos(x)^2 = 1"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_fn_trig_pow() -> Result<()> {
++    // ELSE input: sin(x^2)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mrow><mi>sin</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo form="postfix" stretchy="false">)</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"sin(x^2)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_fn_exp() -> Result<()> {
++    // ELSE input: e^(-x^2/2)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><msup><mi mathvariant="normal">e</mi><mfrac><mrow><mo lspace="0em" rspace="0em">−</mo><msup><mi>x</mi><mn scriptlevel="2">2</mn></msup></mrow><mn>2</mn></mfrac></msup></semantics></math>"##;
++    test_braille(CODE, expr, r##"e^( (-x^2)/2)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_fn_ln() -> Result<()> {
++    // ELSE input: ln(x) + log(y)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mrow><mi>ln</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mrow><mi>log</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"ln(x)+log(y)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_fn_def() -> Result<()> {
++    // ELSE input: f(x) = (x^2 - 1)/(x + 1)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>f</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"f(x) = (x^2-1)/(x+1)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_fn_lambda() -> Result<()> {
++    // ELSE input: lambda(x;x^2)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>x</mi><mo>↦</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"lambda(x;x^2)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_ana_sum() -> Result<()> {
++    // ELSE input: sum_(k=1)^n k^2
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><msubsup><mo movablelimits="false">∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msup><mi>k</mi><mn>2</mn></msup></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"sum_(k=1)^n k^2"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_ana_prod() -> Result<()> {
++    // ELSE input: prod_(i=1)^n a_i
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><msubsup><mo movablelimits="false">∏</mo><mrow><mi mathvariant="normal">i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msub><mi>a</mi><mi mathvariant="normal">i</mi></msub></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"prod_(i=1)^n a_i"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_ana_int() -> Result<()> {
++    // ELSE input: int_a^b (f(x)) dx
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><msubsup><mo movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mo form="prefix" stretchy="false">(</mo><mi>f</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mspace width="0.1667em"/><mi>d</mi><mi>x</mi></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"int_a^b (f(x)) dx"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_ana_int_general() -> Result<()> {
++    // ELSE input: int(f(x);x)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo movablelimits="false">∫</mo><mi>f</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.1667em"/><mi>d</mi><mi>x</mi></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"int f(x) dx"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_ana_lim() -> Result<()> {
++    // ELSE input: lim_(x->0) sin(x)/x = 1
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><msub><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></msub><mo>⁡</mo><mspace width="0.1667em"/><mfrac><mrow><mrow><mi>sin</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow><mi>x</mi></mfrac><mo>=</mo><mn>1</mn></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"lim_(x->0) (sin(x))/x = 1"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_ana_lim_display() -> Result<()> {
++    // ELSE input (display block, parsed to munder): lim_(h->0) ((e^h - 1)/h) = 1
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><munder><mi>lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mo>⁡</mo><mrow><mo fence="true" form="prefix">(</mo><mfrac><mrow><msup><mi mathvariant="normal">e</mi><mi>h</mi></msup><mo>−</mo><mn>1</mn></mrow><mi>h</mi></mfrac><mo fence="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"lim_(h->0) ( (e^h-1)/h) = 1"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_ana_diffquot() -> Result<()> {
++    // ELSE input: (dy)/(dx)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></semantics></math>"##;
++    test_braille(CODE, expr, r##"dy/dx"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_ana_eval() -> Result<()> {
++    // ELSE input: [F(x)]_a^b
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mi>F</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><msubsup><mo form="postfix" stretchy="false">]</mo><mi>a</mi><mi>b</mi></msubsup></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"[F(x)]_a^b"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_set_list() -> Result<()> {
++    // ELSE input: set(1;2;3)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo form="prefix" stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo form="postfix" stretchy="false">}</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"set(1;2;3)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_set_cond() -> Result<()> {
++    // ELSE input: set(x::x in RR)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo form="prefix" stretchy="false">{</mo><mi>x</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>x</mi><mo>∈</mo><mi>ℝ</mi><mo form="postfix" stretchy="false">}</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"set(x::x in RR)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_set_ops() -> Result<()> {
++    // ELSE input: A uu B nn C
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>A</mi><mo>∪</mo><mi>B</mi><mo>∩</mo><mi>C</mi></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"A uu B nn C"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_set_sub() -> Result<()> {
++    // ELSE input: A sube B
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>A</mi><mo>⊆</mo><mi>B</mi></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"A sube B"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_set_interval() -> Result<()> {
++    // ELSE input: ]0; 1]
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo form="postfix" stretchy="false">]</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"]0;1]"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_set_interval_inf() -> Result<()> {
++    // ELSE input: [0; oo[
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mi>∞</mi><mo form="prefix" stretchy="false">[</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"[0; oo["##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_set_numbers() -> Result<()> {
++    // ELSE input: x in RR^+
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>x</mi><mo>∈</mo><msup><mi>ℝ</mi><mo lspace="0em" rspace="0em">+</mo></msup></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"x in RR^+"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_logic_impl() -> Result<()> {
++    // ELSE input: A => B
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>A</mi><mo stretchy="false">⇒</mo><mi>B</mi></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"A => B"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_logic_iff() -> Result<()> {
++    // ELSE input: A <=> B
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>A</mi><mo stretchy="false">⇔</mo><mi>B</mi></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"A <=> B"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_logic_quant() -> Result<()> {
++    // ELSE input: AA x in RR: x^2 >= 0
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>∀</mi><mi>x</mi><mo>∈</mo><mi>ℝ</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><msup><mi>x</mi><mn>2</mn></msup><mo>≥</mo><mn>0</mn></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"AA x in RR:x^2 >= 0"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_logic_not() -> Result<()> {
++    // ELSE input: not A and B or C
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo form="prefix" stretchy="false">¬</mo><mi>A</mi><mo>∧</mo><mi>B</mi><mo>∨</mo><mi>C</mi></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"not A and B or C"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_rel_chain() -> Result<()> {
++    // ELSE input: a <= b != c
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>b</mi><mo>≠</mo><mi>c</mi></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"a <= b != c"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_rel_approx() -> Result<()> {
++    // ELSE input: pi ~~ 3,14
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>π</mi><mo>≈</mo><mn>3,14</mn></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"pi ~~ 3,14"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_stoch_binom() -> Result<()> {
++    // ELSE input: binom(n;k)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>n</mi><mi>k</mi></mfrac><mo fence="true">)</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"binom(n;k)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_stoch_p() -> Result<()> {
++    // ELSE input: P(A | B)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mrow><mi mathvariant="normal">P</mi></mrow><mo form="prefix" stretchy="false">(</mo><mi>A</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>B</mi><mo form="postfix" stretchy="false">)</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"P(A|B)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_stoch_dist() -> Result<()> {
++    // ELSE input: X sim B(n; p)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>X</mi><mo>∼</mo><mi>B</mi><mo form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>p</mi><mo form="postfix" stretchy="false">)</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"X sim B(n;p)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_stoch_fn() -> Result<()> {
++    // ELSE input: dbinom(n;p;k)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>dbinom</mi><mo>⁡</mo><mo form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>p</mi><mo separator="true">,</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"dbinom(n;p;k)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_stoch_fact() -> Result<()> {
++    // ELSE input: n!/(k!*(n-k)!)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mfrac><mrow><mi>n</mi><mo form="postfix" stretchy="false" lspace="0em" rspace="0em">!</mo></mrow><mrow><mi>k</mi><mo form="postfix" stretchy="false">!</mo><mo>⋅</mo><mo form="prefix" stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false" lspace="0em" rspace="0em">!</mo></mrow></mfrac></semantics></math>"##;
++    test_braille(CODE, expr, r##"(n!)/(k!*(n-k)!)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_unit_simple() -> Result<()> {
++    // ELSE input: x [kg/m]
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>x</mi><mspace width="0.1667em"/><mrow class="else-unit"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em" aria-hidden="true">[</mo><mrow><mtext/><mi>kg</mi></mrow><mi>/</mi><mrow><mi mathvariant="normal">m</mi></mrow><mo form="postfix" stretchy="false" lspace="0em" rspace="0em" aria-hidden="true">]</mo></mrow></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"x [kg/m]"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_text_literal() -> Result<()> {
++    // ELSE input: x in RR "mit" x > 0
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>ℝ</mi><mspace width="0.2778em"/><mtext>mit</mtext><mspace width="0.2778em"/><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"x in RR "mit" x > 0"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_text_set() -> Result<()> {
++    // ELSE input: set(x::"x ist Primzahl")
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mo form="prefix" stretchy="false">{</mo><mi>x</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mtext>x ist Primzahl</mtext><mo form="postfix" stretchy="false">}</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"set(x::"x ist Primzahl")"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_text_percent() -> Result<()> {
++    // ELSE input: 100% + 5%
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mn>100</mn><mi>%</mi><mo>+</mo><mn>5</mn><mi>%</mi></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"100%+5%"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_text_degree() -> Result<()> {
++    // ELSE input: sin(deg(45))
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mrow><mi>sin</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><msup><mn>45</mn><mo lspace="0em" rspace="0em">∘</mo></msup><mo form="postfix" stretchy="false">)</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"sin(45°)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_geo_bar() -> Result<()> {
++    // ELSE input: bar(AB)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><menclose notation="top" class="tml-overline"><mrow><mi>A</mi><mi>B</mi></mrow></menclose></semantics></math>"##;
++    test_braille(CODE, expr, r##"bar(AB)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_geo_triangle() -> Result<()> {
++    // ELSE input: triangle(ABC)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>△</mi><mi>A</mi><mi>B</mi><mi>C</mi></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"triangle(ABC)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_geo_angle() -> Result<()> {
++    // ELSE input: angle(BAC)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>∠</mi><mspace width="0.1667em"/><mi>B</mi><mi>A</mi><mi>C</mi></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"angle(BAC)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_geo_point() -> Result<()> {
++    // ELSE input: P(1|2|3)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>P</mi><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>2</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"P(1|2|3)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_geo_parallel() -> Result<()> {
++    // ELSE input: g || h
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>g</mi><mo>∥</mo><mi>h</mi></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"g || h"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_greek() -> Result<()> {
++    // ELSE input: alpha + beta = pi
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>α</mi><mo>+</mo><mi>β</mi><mo>=</mo><mi>π</mi></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"alpha+beta = pi"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_greek_var() -> Result<()> {
++    // ELSE input: phi(x) + varphi
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mi>φ</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mi>φ</mi></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"phi(x)+phi"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_num_decimal() -> Result<()> {
++    // ELSE input: 3,5 + 0,25
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mn>3,5</mn><mo>+</mo><mn>0,25</mn></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"3,5+0,25"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_num_grouped() -> Result<()> {
++    // ELSE input: 1 000 000 + 2
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><mn>1000000</mn><mo>+</mo><mn>2</mn></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"1000000+2"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_umlaut_ident() -> Result<()> {
++    // ELSE input: V_rück = k_rück*c
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" lang="de" xml:lang="de"><semantics><mrow><msub><mi>V</mi><mtext>rück</mtext></msub><mo>=</mo><msub><mi>k</mi><mtext>rück</mtext></msub><mo>⋅</mo><mi>c</mi></mrow></semantics></math>"##;
++    test_braille(CODE, expr, r##"V_("rück") = k_("rück")*c"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_fett_vektor_mi() -> Result<()> {
++    // MathML as in English textbooks (fett-vektor-mi)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="bold">v</mi><mo>=</mo><mn>2</mn><mi mathvariant="bold">u</mi><mo>+</mo><mi mathvariant="bold">w</mi></math>"##;
++    test_braille(CODE, expr, r##"vec(v) = 2 vec(u)+vec(w)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_fett_null_mn() -> Result<()> {
++    // MathML as in English textbooks (fett-null-mn)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="bold">v</mi><mo>≠</mo><mn mathvariant="bold">0</mn></math>"##;
++    test_braille(CODE, expr, r##"vec(v) != vec(0)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_fett_index() -> Result<()> {
++    // MathML as in English textbooks (fett-index)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="bold">v</mi><mn>1</mn></msub><mo>+</mo><msub><mi mathvariant="bold">v</mi><mn>2</mn></msub></math>"##;
++    test_braille(CODE, expr, r##"vec(v)_1+vec(v)_2"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_matrix_eckig() -> Result<()> {
++    // MathML as in English textbooks (matrix-eckig)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi><mo>=</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>"##;
++    test_braille(CODE, expr, r##"A = mat((1;2)(3;4))"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_vektor_eckig() -> Result<()> {
++    // MathML as in English textbooks (vektor-eckig)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>"##;
++    test_braille(CODE, expr, r##"vec(1;2)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_determinante_striche() -> Result<()> {
++    // MathML as in English textbooks (determinante-striche)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>|</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>|</mo></mrow></math>"##;
++    test_braille(CODE, expr, r##"det(mat((a;b)(c;d)))"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_pfeil_folgt() -> Result<()> {
++    // MathML as in English textbooks (pfeil-folgt)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi><mo>⟹</mo><mi>q</mi></math>"##;
++    test_braille(CODE, expr, r##"p => q"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_pfeil_aequivalent() -> Result<()> {
++    // MathML as in English textbooks (pfeil-aequivalent)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi><mo>⟺</mo><mi>q</mi></math>"##;
++    test_braille(CODE, expr, r##"p <=> q"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_pfeil_lang() -> Result<()> {
++    // MathML as in English textbooks (pfeil-lang)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>⟶</mo><mn>0</mn></math>"##;
++    test_braille(CODE, expr, r##"x -> 0"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_gleichungsnummer() -> Result<()> {
++    // MathML as in English textbooks (gleichungsnummer)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mtable><mlabeledtr><mtd><mtext>(1.2)</mtext></mtd><mtd><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi></mtd></mlabeledtr></mtable></math>"##;
++    test_braille(CODE, expr, r##"y=2x [1.2]"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_tabelle_eine_zeile() -> Result<()> {
++    // MathML as in English textbooks (tabelle-eine-zeile)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mtable><mtr><mtd><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi></mtd></mtr></mtable></math>"##;
++    test_braille(CODE, expr, r##"y=2x"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_satzzeichen_komma() -> Result<()> {
++    // MathML as in English textbooks (satzzeichen-komma)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>2</mn><mo>,</mo></math>"##;
++    test_braille(CODE, expr, r##"x = 2,"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_satzzeichen_semikolon() -> Result<()> {
++    // MathML as in English textbooks (satzzeichen-semikolon)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>2</mn><mo>;</mo></math>"##;
++    test_braille(CODE, expr, r##"x = 2,"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_satzzeichen_doppelpunkt() -> Result<()> {
++    // MathML as in English textbooks (satzzeichen-doppelpunkt)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>:</mo></math>"##;
++    test_braille(CODE, expr, r##"f(x) = 2x."##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_satzzeichen_im_mrow() -> Result<()> {
++    // MathML as in English textbooks (satzzeichen-im-mrow)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><mo>.</mo></math>"##;
++    test_braille(CODE, expr, r##"y = 1/x."##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_verkettung_ring() -> Result<()> {
++    // MathML as in English textbooks (verkettung-ring)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mo>(</mo><mi>f</mi><mo>∘</mo><mi>g</mi><mo>)</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></math>"##;
++    test_braille(CODE, expr, r##"(f @ g)(x) = f(g(x))"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_grad_ring() -> Result<()> {
++    // MathML as in English textbooks (grad-ring)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mn>60</mn><mo>∘</mo></msup></math>"##;
++    test_braille(CODE, expr, r##"60°"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_teilt() -> Result<()> {
++    // MathML as in English textbooks (teilt)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn><mo>∣</mo><mn>12</mn></math>"##;
++    test_braille(CODE, expr, r##"3 mid 12"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_teilt_nicht() -> Result<()> {
++    // MathML as in English textbooks (teilt-nicht)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>5</mn><mo>∤</mo><mn>12</mn></math>"##;
++    test_braille(CODE, expr, r##"5 !mid 12"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_bedingte_wahrscheinlichkeit() -> Result<()> {
++    // MathML as in English textbooks (bedingte-wahrscheinlichkeit)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi><mo>(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo>)</mo></math>"##;
++    test_braille(CODE, expr, r##"P(A|B)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_menge_mid() -> Result<()> {
++    // MathML as in English textbooks (menge-mid)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mo>{</mo><mi>x</mi><mo>∣</mo><mi>x</mi><mo>&gt;</mo><mn>0</mn><mo>}</mo></math>"##;
++    test_braille(CODE, expr, r##"set(x::x > 0)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_menge_doppelpunkt() -> Result<()> {
++    // MathML as in English textbooks (menge-doppelpunkt)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mo>{</mo><mi>x</mi><mo>:</mo><mi>x</mi><mo>&gt;</mo><mn>0</mn><mo>}</mo></math>"##;
++    test_braille(CODE, expr, r##"set(x::x > 0)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_winkelklammer() -> Result<()> {
++    // MathML as in English textbooks (winkelklammer)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mo>⟨</mo><mi mathvariant="bold">u</mi><mo>,</mo><mi mathvariant="bold">v</mi><mo>⟩</mo></math>"##;
++    test_braille(CODE, expr, r##"<<vec(u);vec(v)>>"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_stern_faltung() -> Result<()> {
++    // MathML as in English textbooks (stern-faltung)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mo>(</mo><mi>f</mi><mo>∗</mo><mi>g</mi><mo>)</mo><mo>(</mo><mi>t</mi><mo>)</mo></math>"##;
++    test_braille(CODE, expr, r##"(f ** g)(t)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_stern_konjugiert() -> Result<()> {
++    // MathML as in English textbooks (stern-konjugiert)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>z</mi><mo>∗</mo></msup></math>"##;
++    test_braille(CODE, expr, r##"z^*"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_partiell() -> Result<()> {
++    // MathML as in English textbooks (partiell)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mo>∂</mo><mi>f</mi></mrow><mrow><mo>∂</mo><mi>x</mi></mrow></mfrac></math>"##;
++    test_braille(CODE, expr, r##"(del f)/(del x)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_nabla_grad() -> Result<()> {
++    // MathML as in English textbooks (nabla-grad)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mo>∇</mo><mi>f</mi></math>"##;
++    test_braille(CODE, expr, r##"grad(f)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_nabla_div() -> Result<()> {
++    // MathML as in English textbooks (nabla-div)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mo>∇</mo><mo>⋅</mo><mi mathvariant="bold">F</mi></math>"##;
++    test_braille(CODE, expr, r##"div(F)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_nabla_rot() -> Result<()> {
++    // MathML as in English textbooks (nabla-rot)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mo>∇</mo><mo>×</mo><mi mathvariant="bold">F</mi></math>"##;
++    test_braille(CODE, expr, r##"rot(F)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_nabla_laplace() -> Result<()> {
++    // MathML as in English textbooks (nabla-laplace)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mo>∇</mo><mn>2</mn></msup><mi>f</mi></math>"##;
++    test_braille(CODE, expr, r##"nabla^2 f"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_doppelintegral() -> Result<()> {
++    // MathML as in English textbooks (doppelintegral)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mo>∬</mo><mi>D</mi></msub><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mi>d</mi><mi>A</mi></math>"##;
++    test_braille(CODE, expr, r##"iint_D f(x;y) dA"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_dreifachintegral() -> Result<()> {
++    // MathML as in English textbooks (dreifachintegral)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mo>∭</mo><mi>f</mi><mi>d</mi><mi>V</mi></math>"##;
++    test_braille(CODE, expr, r##"iiint f dV"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_kurvenintegral() -> Result<()> {
++    // MathML as in English textbooks (kurvenintegral)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mo>∮</mo><mi>C</mi></msub><mi>f</mi><mi>d</mi><mi>s</mi></math>"##;
++    test_braille(CODE, expr, r##"oint_C f ds"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_lambda_eigenwert() -> Result<()> {
++    // MathML as in English textbooks (lambda-eigenwert)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi><mi mathvariant="bold">x</mi><mo>=</mo><mi>λ</mi><mi mathvariant="bold">x</mi></math>"##;
++    test_braille(CODE, expr, r##"A vec(x) = ~l vec(x)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_bruch_vor_klammer() -> Result<()> {
++    // MathML as in English textbooks (bruch-vor-klammer)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>"##;
++    test_braille(CODE, expr, r##"1/2*(x+1)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_bruch_vor_pi() -> Result<()> {
++    // MathML as in English textbooks (bruch-vor-pi)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup></math>"##;
++    test_braille(CODE, expr, r##"V = 4/3*pi r^3"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_grenzwert_einseitig() -> Result<()> {
++    // MathML as in English textbooks (grenzwert-einseitig)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><munder><mo movablelimits="true">lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mrow><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><mo>−</mo></msup></mrow></munder><mi>tan</mi><mi>x</mi></math>"##;
++    test_braille(CODE, expr, r##"lim_(x->(pi/2)^- ) tan(x)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_funktion_log_index() -> Result<()> {
++    // MathML as in English textbooks (funktion-log-index)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>log</mi><mn>2</mn></msub><mo>&#x2061;</mo><mi>x</mi></math>"##;
++    test_braille(CODE, expr, r##"log_(2)(x)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_funktion_arcsin() -> Result<()> {
++    // MathML as in English textbooks (funktion-arcsin)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>sin</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>&#x2061;</mo><mi>x</mi></math>"##;
++    test_braille(CODE, expr, r##"arcsin(x)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_funktion_produkt() -> Result<()> {
++    // MathML as in English textbooks (funktion-produkt)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>sin</mi><mi>x</mi><mi>cos</mi><mi>x</mi></math>"##;
++    test_braille(CODE, expr, r##"sin(x) cos(x)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_variable_vor_funktion() -> Result<()> {
++    // MathML as in English textbooks (variable-vor-funktion)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>"##;
++    test_braille(CODE, expr, r##"x sin(x)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_funktion_ln_quadrat() -> Result<()> {
++    // MathML as in English textbooks (funktion-ln-quadrat)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>ln</mi><mn>2</mn></msup><mo>(</mo><mi>x</mi><mo>)</mo></math>"##;
++    test_braille(CODE, expr, r##"ln(x)^2"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_wurzel_vor_klammer() -> Result<()> {
++    // MathML as in English textbooks (wurzel-vor-klammer)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>2</mn></msqrt><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>"##;
++    test_braille(CODE, expr, r##"sqrt(2)*(x+1)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_index_vor_klammer() -> Result<()> {
++    // MathML as in English textbooks (index-vor-klammer)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>a</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>"##;
++    test_braille(CODE, expr, r##"a_1(x+1)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_drei_klammern() -> Result<()> {
++    // MathML as in English textbooks (drei-klammern)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></math>"##;
++    test_braille(CODE, expr, r##"3(x+1)*(x-2)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_intervall_offen() -> Result<()> {
++    // MathML as in English textbooks (intervall-offen)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>∈</mo><mo>(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo>)</mo></math>"##;
++    test_braille(CODE, expr, r##"x in ]0; oo["##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_intervall_rechts_offen() -> Result<()> {
++    // MathML as in English textbooks (intervall-rechts-offen)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo></math>"##;
++    test_braille(CODE, expr, r##"[0;1["##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_intervall_halboffen() -> Result<()> {
++    // MathML as in English textbooks (intervall-halboffen)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>∈</mo><mo>(</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo>]</mo></math>"##;
++    test_braille(CODE, expr, r##"x in ]0;3]"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_punkt_paar() -> Result<()> {
++    // MathML as in English textbooks (punkt-paar)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi><mo>=</mo><mo>(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>)</mo></math>"##;
++    test_braille(CODE, expr, r##"P = (2|3)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_funktion_zwei_argumente() -> Result<()> {
++    // MathML as in English textbooks (funktion-zwei-argumente)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mi>x</mi><mi>y</mi></math>"##;
++    test_braille(CODE, expr, r##"f(x;y) = xy"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_text_bedingung() -> Result<()> {
++    // MathML as in English textbooks (text-bedingung)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>&gt;</mo><mn>0</mn><mtext> for all </mtext><mi>x</mi><mo>∈</mo><mi>A</mi></math>"##;
++    test_braille(CODE, expr, r##"x > 0 "for all" x in A"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_fall_komma_if() -> Result<()> {
++    // MathML as in English textbooks (fall-komma-if)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mi>x</mi><mo>,</mo></mtd><mtd><mtext>if </mtext><mi>x</mi><mo>≥</mo><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mi>x</mi><mo>,</mo></mtd><mtd><mtext>otherwise</mtext></mtd></mtr></mtable></mrow></math>"##;
++    test_braille(CODE, expr, r##"f(x) = cases((x::x>=0)(-x::"otherwise"))"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_negation_tilde_praefix() -> Result<()> {
++    // MathML as in English textbooks (negation-tilde-praefix)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mo>∼</mo><mo>(</mo><mi>p</mi><mo>∧</mo><mi>q</mi><mo>)</mo></math>"##;
++    test_braille(CODE, expr, r##"not(p and q)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_mengendifferenz() -> Result<()> {
++    // MathML as in English textbooks (mengendifferenz)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi><mo>∖</mo><mi>B</mi></math>"##;
++    test_braille(CODE, expr, r##"A \ B"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_mittelpunkt() -> Result<()> {
++    // MathML as in English textbooks (mittelpunkt)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn><mo>·</mo><mn>3</mn></math>"##;
++    test_braille(CODE, expr, r##"2*3"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_geschwungen_groesser() -> Result<()> {
++    // MathML as in English textbooks (geschwungen-groesser)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>⩾</mo><mn>0</mn></math>"##;
++    test_braille(CODE, expr, r##"x >= 0"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_dachvektor() -> Result<()> {
++    // MathML as in English textbooks (dachvektor)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mover><mi>ı</mi><mo>^</mo></mover><mo>+</mo><mover><mi>ȷ</mi><mo>^</mo></mover></math>"##;
++    test_braille(CODE, expr, r##"hat(i)+hat(j)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_tausender_dezimal() -> Result<()> {
++    // MathML as in English textbooks (tausender-dezimal)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1,234,567.89</mn></math>"##;
++    test_braille(CODE, expr, r##"1234567.89"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_wort_gleich() -> Result<()> {
++    // MathML as in English textbooks (wort-gleich)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mtext>Area</mtext><mo>=</mo><mn>12</mn></math>"##;
++    test_braille(CODE, expr, r##""Area" = 12"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_eckig_gruppe_ende() -> Result<()> {
++    // MathML as in English textbooks (eckig-gruppe-ende)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn><mo>[</mo><mn>2</mn><mo>+</mo><mi>x</mi><mo>]</mo></math>"##;
++    test_braille(CODE, expr, r##"3(2+x)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_zahlenformat_tausender() -> Result<()> {
++    // MathML as in English textbooks (zahlenformat-tausender)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi><mo>=</mo><mn>12,500</mn></math>"##;
++    test_braille(CODE, expr, r##"A = 12500"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_leerraum_backslash() -> Result<()> {
++    // MathML as in English textbooks (leerraum-backslash)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>2</mn><mspace width="1em"/><mtext>and</mtext><mspace width="1em"/><mi>y</mi><mo>=</mo><mn>3</mn></math>"##;
++    test_braille(CODE, expr, r##"x = 2 "and" y = 3"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_funktion_ohne_klammer() -> Result<()> {
++    // MathML as in English textbooks (funktion-ohne-klammer)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>sin</mi><mo>&#x2061;</mo><mi>t</mi></math>"##;
++    test_braille(CODE, expr, r##"sin(t)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_funktion_potenz() -> Result<()> {
++    // MathML as in English textbooks (funktion-potenz)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>sin</mi><mn>2</mn></msup><mo>&#x2061;</mo><mi>t</mi><mo>+</mo><msup><mi>cos</mi><mn>2</mn></msup><mo>&#x2061;</mo><mi>t</mi><mo>=</mo><mn>1</mn></math>"##;
++    test_braille(CODE, expr, r##"sin(t)^2+cos(t)^2 = 1"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_betragsstriche() -> Result<()> {
++    // MathML as in English textbooks (betragsstriche)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mo>|</mo><mi>x</mi><mo>-</mo><mn>1</mn><mo>|</mo><mo>&lt;</mo><mn>2</mn></math>"##;
++    test_braille(CODE, expr, r##"abs(x-1) < 2"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_vorzeichen_plus() -> Result<()> {
++    // MathML as in English textbooks (vorzeichen-plus)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mo>+</mo><mn>3</mn></math>"##;
++    test_braille(CODE, expr, r##"x = 3"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_funktionsname_verklebt() -> Result<()> {
++    // MathML as in English textbooks (funktionsname-verklebt)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi><mi>ln</mi><mo>&#x2061;</mo><mi>x</mi></math>"##;
++    test_braille(CODE, expr, r##"b ln(x)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_einseitiger_grenzwert() -> Result<()> {
++    // MathML as in English textbooks (einseitiger-grenzwert)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi><mo>→</mo><msup><mrow><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><mo>-</mo></msup></math>"##;
++    test_braille(CODE, expr, r##"t -> (pi/2)^-"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_leerraum_am_ende() -> Result<()> {
++    // MathML as in English textbooks (leerraum-am-ende)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>2</mn><mspace width="1em"/></math>"##;
++    test_braille(CODE, expr, r##"x = 2"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_integral_funktion() -> Result<()> {
++    // MathML as in English textbooks (integral-funktion)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mo>∫</mo><mi>x</mi><mi>sin</mi><mi>x</mi><mi>d</mi><mi>x</mi></math>"##;
++    test_braille(CODE, expr, r##"int x sin(x) dx"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_index_funktion() -> Result<()> {
++    // MathML as in English textbooks (index-funktion)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>f</mi><mi>x</mi></msub><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math>"##;
++    test_braille(CODE, expr, r##"f_x(x;y)"##)?;
++    return Ok(());
++}
++
++// Decisions of 09.12.2026 (2): a bold uppercase letter is the plain letter, script letters are cc(L),
++// a system of equations is cases((...)(...)) without "::", a bold function stays vec(r)(t).
++
++#[test]
++fn else_en_fett_matrix_gross() -> Result<()> {
++    // MathML as in English textbooks (fett-matrix-gross): a bold uppercase letter is a matrix, written plain
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="bold">A</mi><mi mathvariant="bold">x</mi><mo>=</mo><mi mathvariant="bold">b</mi></math>"##;
++    test_braille(CODE, expr, r##"A vec(x) = vec(b)"##)?;
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi mathvariant="bold-italic">M</mi><mi>T</mi></msup><mo>=</mo><mi mathvariant="bold-italic">M</mi></math>"##;
++    test_braille(CODE, expr, r##"M^T = M"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_fett_gross_akzent() -> Result<()> {
++    // MathML as in English textbooks (fett-gross-akzent): unit normal N with a hat
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mover><mi mathvariant="bold">N</mi><mo>^</mo></mover><mo>(</mo><mi>t</mi><mo>)</mo></math>"##;
++    test_braille(CODE, expr, r##"hat(N)(t)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_fett_zahlenmenge() -> Result<()> {
++    // MathML as in English textbooks (fett-zahlenmenge): only after an element or subset sign a number set
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>λ</mi><mo>∈</mo><mi mathvariant="bold">R</mi></math>"##;
++    test_braille(CODE, expr, r##"~l in RR"##)?;
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>∈</mo><msup><mi mathvariant="bold">R</mi><mi>n</mi></msup></math>"##;
++    test_braille(CODE, expr, r##"x in RR^n"##)?;
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi><mo>⊆</mo><mi mathvariant="bold">N</mi></math>"##;
++    test_braille(CODE, expr, r##"A sube NN"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_fett_gross_kein_zahlenbereich() -> Result<()> {
++    // MathML as in English textbooks (fett-gross-kein-zahlenbereich): points P, Q and a curve R(t) are plain letters
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="bold">P</mi><mo>+</mo><mi mathvariant="bold">Q</mi><mo>=</mo><mi mathvariant="bold">Q</mi><mo>+</mo><mi mathvariant="bold">P</mi></math>"##;
++    test_braille(CODE, expr, r##"P+Q = Q+P"##)?;
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="bold">R</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi mathvariant="bold">r</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>)</mo></math>"##;
++    test_braille(CODE, expr, r##"R(t) = vec(r)(u(t))"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_fett_ziffer() -> Result<()> {
++    // MathML as in English textbooks (fett-ziffer): a bold digit 1-9 is emphasis, the bold zero is the zero vector
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mn mathvariant="bold">2</mn><mi>x</mi><mo>+</mo><mn mathvariant="bold">12</mn><mo>≠</mo><mn mathvariant="bold">0</mn></math>"##;
++    test_braille(CODE, expr, r##"2x+12 != vec(0)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_fett_funktion() -> Result<()> {
++    // MathML as in English textbooks (fett-funktion): a vector-valued function stays vec(r)(t)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="bold">r</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>(</mo><mi>cos</mi><mi>t</mi><mo>,</mo><mi>sin</mi><mi>t</mi><mo>)</mo></math>"##;
++    test_braille(CODE, expr, r##"vec(r)(t) = (cos(t)|sin(t))"##)?;
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi mathvariant="bold">r</mi><mo>′</mo></msup><mo>(</mo><mi>t</mi><mo>)</mo></math>"##;
++    test_braille(CODE, expr, r##"vec(r)'(t)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_schreibschrift() -> Result<()> {
++    // MathML as in English textbooks (schreibschrift): mathvariant="script" and the letterlike script letters are cc(L)
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="script">L</mi><mo>{</mo><mi>f</mi><mo>}</mo><mo>=</mo><mi>F</mi></math>"##;
++    test_braille(CODE, expr, r##"cc(L) set(f) = F"##)?;
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi><mo>⁢</mo><mi mathvariant="script">B</mi></math>"##;
++    test_braille(CODE, expr, r##"a cc(B)"##)?;
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>2</mn><mi>𝒜</mi></math>"##;
++    test_braille(CODE, expr, r##"x = 2 cc(A)"##)?;
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="bold-script">F</mi><mo>,</mo><mi mathvariant="script">g</mi></math>"##;
++    test_braille(CODE, expr, r##"cc(F), cc(g)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_gleichungssystem() -> Result<()> {
++    // MathML as in English textbooks (gleichungssystem): one cell per row
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>{</mo><mtable><mtr><mtd><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mn>2</mn></mtd></mtr><mtr><mtd><mi>x</mi><mo>−</mo><mi>y</mi><mo>=</mo><mn>0</mn></mtd></mtr></mtable></mrow></math>"##;
++    test_braille(CODE, expr, r##"cases((x+y=2)(x-y=0))"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_gleichungssystem_ausgerichtet() -> Result<()> {
++    // MathML as in English textbooks (gleichungssystem-ausgerichtet): columns aligned at the relation are joined
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>{</mo><mtable><mtr><mtd><mi>x</mi><mo>+</mo><mi>y</mi></mtd><mtd><mo>=</mo><mn>2</mn></mtd></mtr><mtr><mtd><mi>x</mi><mo>−</mo><mi>y</mi></mtd><mtd><mo>=</mo><mn>0</mn></mtd></mtr></mtable></mrow></math>"##;
++    test_braille(CODE, expr, r##"cases((x+y=2)(x-y=0))"##)?;
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>{</mo><mtable><mtr><mtd><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi></mtd><mtd><mo>≥</mo></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mi>y</mi></mtd><mtd><mo>&lt;</mo></mtd><mtd><mn>3</mn></mtd></mtr></mtable></mrow></math>"##;
++    test_braille(CODE, expr, r##"cases((2x+y>=4)(y<3))"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_fall_leere_spalte() -> Result<()> {
++    // MathML as in English textbooks (fall-leere-spalte): an empty spacer column between value and condition is left out
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><msup><mi>x</mi><mn>2</mn></msup></mtd><mtd></mtd><mtd><mi>x</mi><mo>≤</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mspace width="1em"/></mtd><mtd><mi>x</mi><mo>&gt;</mo><mn>1</mn></mtd></mtr></mtable></mrow></math>"##;
++    test_braille(CODE, expr, r##"f(x) = cases((x^2::x<=1)(3::x>1))"##)?;
++    // a column with only the word "if"
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mn>5</mn><mi>n</mi></mtd><mtd><mtext>if</mtext></mtd><mtd><mn>0</mn><mo>&lt;</mo><mi>n</mi><mo>&lt;</mo><mn>10</mn></mtd></mtr><mtr><mtd><mn>50</mn></mtd><mtd><mtext>if</mtext></mtd><mtd><mi>n</mi><mo>≥</mo><mn>10</mn></mtd></mtr></mtable></mrow></math>"##;
++    test_braille(CODE, expr, r##"C(n) = cases((5n::0<n<10)(50::n>=10))"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_doppelpfeil_aequivalenz() -> Result<()> {
++    // MathML as in English textbooks (doppelpfeil-aequivalenz): the biconditional ↔ (and ⟷) is <=>, not ASCIIMath harr
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi><mo>↔</mo><mo>¬</mo><mi>q</mi></math>"##;
++    test_braille(CODE, expr, r##"p <=> not q"##)?;
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi><mo>⟷</mo><mi>q</mi></math>"##;
++    test_braille(CODE, expr, r##"p <=> q"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_ell_variable() -> Result<()> {
++    // MathML as in English textbooks (ell-variable): the script l (U+2113) is an ordinary variable, the plain l
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℓ</mi><mo>=</mo><mn>2</mn><mi>𝒜</mi></math>"##;
++    test_braille(CODE, expr, r##"l = 2 cc(A)"##)?;
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi><mo>=</mo><mi>ℓ</mi><mo>⁢</mo><mi>w</mi><mo>,</mo><msub><mi>a</mi><mi>ℓ</mi></msub></math>"##;
++    test_braille(CODE, expr, r##"A = lw, a_l"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_empty_set_braces() -> Result<()> {
++    // MathML as in English textbooks (empty-set-braces): an empty pair of braces {} is the empty set O/, as ∅
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>B</mi><mo>=</mo><mrow><mo fence="false">{</mo><mo fence="false">}</mo></mrow></mrow><mo>.</mo></mrow></math>"##;
++    test_braille(CODE, expr, r##"B = O/."##)?;
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi><mo>=</mo><mrow><mo>{</mo><mrow/><mo>}</mo></mrow></math>"##;
++    test_braille(CODE, expr, r##"A = O/"##)?;
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>{</mo><mi>∅</mi><mo>}</mo></mrow><mo>=</mo><mrow><mo>{</mo><mrow><mo>{</mo><mo>}</mo></mrow><mo>}</mo></mrow></math>"##;
++    test_braille(CODE, expr, r##"set(O/) = set(O/)"##)?;
++    return Ok(());
++}

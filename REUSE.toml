@@ -1,0 +1,47 @@
+# Licence information according to REUSE (https://reuse.software), SPDX identifiers per file.
+version = 1
+
+# Specification, English (translation) and German (master)
+[[annotations]]
+path = ["dist/SPEC.md", "dist/SPEC.de.md"]
+SPDX-FileCopyrightText = "2026 Knut Büttner"
+SPDX-License-Identifier = "CC-BY-ND-4.0"
+
+# Conformance tests
+[[annotations]]
+path = "dist/conformance.json"
+SPDX-FileCopyrightText = "2026 Knut Büttner"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Component and its release data
+[[annotations]]
+path = ["dist/else-notation.min.js", "dist/release.json"]
+SPDX-FileCopyrightText = "2026 Knut Büttner"
+SPDX-License-Identifier = "LicenseRef-else-notation"
+
+# Texts, each in English and German (*.de.*), examples, issue templates and repository settings
+[[annotations]]
+path = [
+  "README.md", "README.de.md",
+  "GOVERNANCE.md", "GOVERNANCE.de.md",
+  "CHANGELOG.md", "CHANGELOG.de.md",
+  "SECURITY.md", "SECURITY.de.md",
+  "LICENSE.md", "KONFORMITAET.md",
+  "examples/minimal.html", "examples/minimal.de.html",
+  ".github/**",
+  "REUSE.toml", ".gitattributes",
+]
+SPDX-FileCopyrightText = "2026 Knut Büttner"
+SPDX-License-Identifier = "CC-BY-ND-4.0"
+
+# Seal (conformance mark), letters set in the font Luciole
+[[annotations]]
+path = ["siegel/**"]
+SPDX-FileCopyrightText = ["2026 Knut Büttner", "Font Luciole: 2024-2025 Laurent Bourcellier, Jonathan Fabreguettes, Daniel Flipo (CC BY 4.0)"]
+SPDX-License-Identifier = "LicenseRef-else-notation-siegel"
+
+# MathCAT additions (braille code ELSE), generated from the publisher's reference implementation; the rules are derived from MathCAT's ASCIIMath rules (MIT).
+[[annotations]]
+path = "dist/mathcat/**"
+SPDX-FileCopyrightText = ["2022 NSoiffer", "2026 Knut Büttner"]
+SPDX-License-Identifier = "MIT"

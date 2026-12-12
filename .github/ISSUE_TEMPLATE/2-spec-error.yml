@@ -1,0 +1,28 @@
+name: Error in the specification / Fehler in der Spezifikation
+description: Something in SPEC.md or SPEC.de.md is wrong, unclear or does not match the component. / Etwas in SPEC.md oder SPEC.de.md ist falsch, unklar oder passt nicht zum Baustein.
+labels: [documentation]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where / Wo
+      description: File, section and row, for example "SPEC.md, Calculus, Derivative". / Datei, Abschnitt und Zeile, zum Beispiel „SPEC.de.md, Analysis, Ableitung“.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong / Was ist falsch
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What it should say / Was dort stehen sollte
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        By submitting you agree that the publisher may use, change and publish your contribution for ELSE notation (GOVERNANCE.md, section 6).
+        Mit dem Einreichen erklären Sie sich einverstanden, dass der Herausgeber Ihren Beitrag für die ELSE-Notation nutzen, ändern und veröffentlichen darf (GOVERNANCE.de.md, Abschnitt 6).
