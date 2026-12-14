@@ -16,6 +16,8 @@ Screenreader und Braillezeile. Herausgeber: Knut Büttner.
 | `dist/mathcat/` | Braillecode ELSE für MathCAT: Regeln, Patch und Tests (Englisch, mit eigener README.md) | MIT (`dist/mathcat/LICENSE-MathCAT.txt`) |
 | `CHANGELOG.md` (en), `CHANGELOG.de.md` (de) | Änderungen je Fassung | CC BY-ND 4.0 |
 | `examples/minimal.html` (en), `examples/minimal.de.html` (de) | Minimalbeispiel: bindet den Baustein in eine Seite ein | CC BY-ND 4.0 |
+| examples/input.html (en), examples/input.de.html (de) | Zweites Beispiel: Eingabefeld für eine Formel, die Ausgabe folgt beim Tippen | CC BY-ND 4.0 |
+| docs/ | Website des Standards (GitHub Pages): Übersicht aller Schreibweisen, die Beispiele und der Baustein zum Ausprobieren, Schriften in docs/fonts/ | Übersicht und Beispiele: CC BY-ND 4.0; Baustein: LicenseRef-else-notation; Schrift Luciole: CC BY 4.0, Luciole Math: SIL OFL 1.1 |
 | `siegel/` | Konformitätszeichen als Bild, Deutsch und Englisch (SVG, PNG, WebP, PDF, EPS), mit Erzeugerskript | LicenseRef-else-notation-siegel; Schrift Luciole: CC BY 4.0 |
 
 Jedes Release erzeugt der Herausgeber aus seiner Referenzumsetzung, damit Spezifikation, Tests und Baustein immer
@@ -38,7 +40,13 @@ Das Minimalbeispiel `examples/minimal.de.html` zeigt alles in einer Datei (engli
    einem Block mit der Kennung `math` (drei Backticks, dann `math`). Zurück kommt ein Objekt: `html` enthält die Seite mit
    MathML, `collector` die einzelnen Formeln.
 
-Die Seite im Browser öffnen genügt; ein Server und ein Netz sind nicht nötig.
+Die Seite im Browser öffnen genügt; ein Server und ein Netz sind nicht nötig. Text und Formeln stehen in Luciole und
+Luciole Math; die Seiten laden beide Schriften aus docs/fonts/. Der Baustein läuft auch ohne sie, mit den Schriften der
+eigenen Seite.
+
+Das zweite Beispiel examples/input.de.html (englisch: examples/input.html) wandelt eine Formel beim Tippen um und
+verweist auf die Übersicht aller Schreibweisen. Beide Beispiele online: https://buendev.github.io/else-notation/examples/minimal.de.html
+und https://buendev.github.io/else-notation/examples/input.de.html.
 
 Weitere Angaben zum Baustein:
 

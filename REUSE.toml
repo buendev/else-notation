@@ -15,7 +15,7 @@ SPDX-License-Identifier = "CC-BY-4.0"
 
 # Component and its release data
 [[annotations]]
-path = ["dist/else-notation.min.js", "dist/release.json"]
+path = ["dist/else-notation.min.js", "dist/release.json", "docs/dist/else-notation.min.js"]
 SPDX-FileCopyrightText = "2026 Knut Büttner"
 SPDX-License-Identifier = "LicenseRef-else-notation"
 
@@ -27,16 +27,33 @@ path = [
   "CHANGELOG.md", "CHANGELOG.de.md",
   "SECURITY.md", "SECURITY.de.md",
   "LICENSE.md", "KONFORMITAET.md",
-  "examples/minimal.html", "examples/minimal.de.html",
+  "examples/**",
   ".github/**",
   "REUSE.toml", ".gitattributes",
 ]
 SPDX-FileCopyrightText = "2026 Knut Büttner"
 SPDX-License-Identifier = "CC-BY-ND-4.0"
 
+# Website (GitHub Pages): overview of all notations and the examples
+[[annotations]]
+path = ["docs/index.html", "docs/de/index.html", "docs/examples/**", "docs/.nojekyll"]
+SPDX-FileCopyrightText = "2026 Knut Büttner"
+SPDX-License-Identifier = "CC-BY-ND-4.0"
+
+# Fonts used by the website and the examples
+[[annotations]]
+path = ["docs/fonts/Luciole-Regular.woff2", "docs/fonts/Luciole-Bold.woff2", "docs/fonts/Luciole-Italic.woff2", "docs/fonts/Luciole-Bold-Italic.woff2"]
+SPDX-FileCopyrightText = "2024-2025 Laurent Bourcellier, Jonathan Fabreguettes, Daniel Flipo"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "docs/fonts/Luciole-Math.woff2"
+SPDX-FileCopyrightText = "2024-2025 Laurent Bourcellier, Jonathan Fabreguettes, Daniel Flipo"
+SPDX-License-Identifier = "OFL-1.1"
+
 # Seal (conformance mark), letters set in the font Luciole
 [[annotations]]
-path = ["siegel/**"]
+path = ["siegel/**", "docs/elsenotation_siegel_de.svg", "docs/elsenotation_siegel_en.svg"]
 SPDX-FileCopyrightText = ["2026 Knut Büttner", "Font Luciole: 2024-2025 Laurent Bourcellier, Jonathan Fabreguettes, Daniel Flipo (CC BY 4.0)"]
 SPDX-License-Identifier = "LicenseRef-else-notation-siegel"
 

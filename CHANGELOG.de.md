@@ -2,6 +2,13 @@
 
 [English](CHANGELOG.md) | Deutsch
 
+## 14. Dezember 2026: Beispiele (Notation und Baustein bleiben bei 1.3.0)
+
+- **Neues Beispiel** examples/input.de.html: Formel eintippen und gesetzt sehen, mit Link auf die Übersicht aller
+  Schreibweisen.
+- **Minimalbeispiel** examples/minimal.de.html jetzt in den Schriften Luciole und Luciole Math.
+- Beide Beispiele stehen auch online, zum Beispiel https://buendev.github.io/else-notation/examples/input.de.html.
+
 ## 1.3.0 (11. Dezember 2026): erste öffentliche Fassung
 
 - **Spezifikation** auf Deutsch (`dist/SPEC.de.md`, maßgeblich) und Englisch (`dist/SPEC.md`), Zeile für Zeile

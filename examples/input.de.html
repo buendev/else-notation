@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>ELSE-Notation: Formel eingeben</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    /* Schriften aus diesem Repo: Luciole (CC BY 4.0) für den Text, Luciole Math (SIL OFL 1.1) für die Formeln. */
+    @font-face { font-family: "Luciole"; src: url("../docs/fonts/Luciole-Regular.woff2") format("woff2"); }
+    @font-face { font-family: "Luciole"; src: url("../docs/fonts/Luciole-Bold.woff2") format("woff2"); font-weight: bold; }
+    @font-face { font-family: "Luciole Math"; src: url("../docs/fonts/Luciole-Math.woff2") format("woff2"); }
+    body { font: 1.125rem/1.6 "Luciole", sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
+    math { font-family: "Luciole Math", math; }
+    input { font: inherit; width: 100%; box-sizing: border-box; padding: 0.4rem; }
+    #output { font-size: 1.5rem; min-height: 5rem; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>ELSE-Notation: Formel eingeben</h1>
+  <p><a href="input.html" hreflang="en" lang="en">English</a> | Deutsch</p>
+  <p><label for="formula">Formel in ELSE-Notation</label>
+    <input id="formula" value="x = (-b +- sqrt(b^2 - 4 a c))/(2 a)" autocomplete="off" autocapitalize="off" spellcheck="false"></p>
+  <h2>Ausgabe</h2>
+  <div id="output" aria-live="polite"></div>
+  <p><a href="https://buendev.github.io/else-notation/de/">Übersicht aller Schreibweisen</a></p>
+
+  <!-- Der Parser aus diesem Repo (setzt window.ElseNotation); Temml und marked sind darin enthalten. -->
+  <script src="../dist/else-notation.min.js"></script>
+  <script>
+    const input = document.getElementById('formula');
+    const output = document.getElementById('output');
+
+    // Eine Formel rein, MathML raus. Bei unfertiger oder falscher Eingabe wirft der Parser einen Fehler, die Seite zeigt dessen Meldung.
+    function show() {
+      try {
+        output.innerHTML = input.value.trim() && ElseNotation.convertMathExpression(input.value, true).mathml;
+      } catch (error) {
+        output.textContent = error.message;
+      }
+    }
+
+    // Eine kurze Tipppause abwarten, damit Screenreader nicht jeden Tastendruck ansagen.
+    let timer;
+    input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(show, 500); });
+    show();
+  </script>
+</body>
+</html>

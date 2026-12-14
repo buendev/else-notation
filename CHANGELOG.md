@@ -2,6 +2,12 @@
 
 English | [Deutsch](CHANGELOG.de.md)
 
+## 14 December 2026: examples (notation and component stay at 1.3.0)
+
+- **New example** examples/input.html: type a formula and see it rendered, with a link to the overview of all notations.
+- **Minimal example** examples/minimal.html now set in the fonts Luciole and Luciole Math.
+- Both examples are also online, for example https://buendev.github.io/else-notation/examples/input.html.
+
 ## 1.3.0 (11 December 2026): first public version
 
 - **Specification** in German (`dist/SPEC.de.md`, the master) and English (`dist/SPEC.md`), checked row by row so that
