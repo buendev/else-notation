@@ -12,7 +12,8 @@
     body { font: 1.125rem/1.6 "Luciole", sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
     math { font-family: "Luciole Math", math; }
     input { font: inherit; width: 100%; box-sizing: border-box; padding: 0.4rem; }
-    #output { font-size: 1.5rem; min-height: 5rem; overflow-x: auto; }
+    #output { font-size: 1.5rem; min-height: 5rem; overflow-x: auto; padding: 0.3rem; } /* Innenabstand: Platz für die Fokusanzeige an der Formel */
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -21,7 +22,8 @@
   <p><label for="formula">Formel in ELSE-Notation</label>
     <input id="formula" value="x = (-b +- sqrt(b^2 - 4 a c))/(2 a)" autocomplete="off" autocapitalize="off" spellcheck="false"></p>
   <h2>Ausgabe</h2>
-  <div id="output" aria-live="polite"></div>
+  <div id="output"></div>
+  <p id="status" role="status" class="sr-only"></p>
   <p><a href="https://buendev.github.io/else-notation/de/">Übersicht aller Schreibweisen</a></p>
 
   <!-- Der Parser aus diesem Repo (setzt window.ElseNotation); Temml und marked sind darin enthalten. -->
@@ -29,20 +31,28 @@
   <script>
     const input = document.getElementById('formula');
     const output = document.getElementById('output');
+    const status = document.getElementById('status');
 
     // Eine Formel rein, MathML raus. Bei unfertiger oder falscher Eingabe wirft der Parser einen Fehler, die Seite zeigt dessen Meldung.
-    function show() {
+    function show(announce) {
+      let message = '';
       try {
         output.innerHTML = input.value.trim() && ElseNotation.convertMathExpression(input.value, true).mathml;
+        const math = output.querySelector('math');
+        // Tab-Halt auf der Formel selbst, nicht auf dem Rahmen: Dann öffnet Enter in NVDA die Formelnavigation.
+        if (math) { math.tabIndex = 0; message = 'Formel gesetzt'; }
       } catch (error) {
         output.textContent = error.message;
+        message = error.message;
       }
+      // Kurze Meldung statt der Formel: Eine Live-Region liest MathML nur als Zeichenkette vor. Die Formel selbst liest der Screenreader auf dem Tab-Halt.
+      if (announce) { status.textContent = ''; setTimeout(() => { status.textContent = message; }, 150); }
     }
 
-    // Eine kurze Tipppause abwarten, damit Screenreader nicht jeden Tastendruck ansagen.
+    // Eine kurze Tipppause abwarten, damit Screenreader nicht jeden Tastendruck ansagen. Beim Laden nichts ansagen.
     let timer;
-    input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(show, 500); });
-    show();
+    input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => show(true), 500); });
+    show(false);
   </script>
 </body>
 </html>

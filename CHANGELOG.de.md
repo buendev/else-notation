@@ -8,6 +8,10 @@
   Schreibweisen.
 - **Minimalbeispiel** examples/minimal.de.html jetzt in den Schriften Luciole und Luciole Math.
 - Beide Beispiele stehen auch online, zum Beispiel https://buendev.github.io/else-notation/examples/input.de.html.
+- **Eingabebeispiel mit Screenreader geprüft** (NVDA): Die Formel ist ein eigener Tab-Halt, Enter öffnet die
+  Formelnavigation. Statt der Formel meldet die Seite kurz „Formel gesetzt“ oder die Fehlermeldung, denn eine
+  Live-Region liest MathML nur als Zeichenkette vor.
+- **Fehlermeldung** am Ende einer unfertigen Eingabe nennt jetzt „Ende der Eingabe“ statt des Kürzels EOF.
 
 ## 1.3.0 (11. Dezember 2026): erste öffentliche Fassung
 

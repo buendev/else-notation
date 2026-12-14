@@ -7,6 +7,10 @@ English | [Deutsch](CHANGELOG.de.md)
 - **New example** examples/input.html: type a formula and see it rendered, with a link to the overview of all notations.
 - **Minimal example** examples/minimal.html now set in the fonts Luciole and Luciole Math.
 - Both examples are also online, for example https://buendev.github.io/else-notation/examples/input.html.
+- **Input example checked with a screen reader** (NVDA): the formula is a tab stop of its own, Enter opens formula
+  navigation. Instead of the formula the page briefly announces “Formula rendered” or the error message, because a
+  live region reads MathML only as a string of characters.
+- **Error message** at the end of incomplete input now says “end of input” instead of the abbreviation EOF.
 
 ## 1.3.0 (11 December 2026): first public version
 
