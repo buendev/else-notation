@@ -1,12 +1,12 @@
 {
-  "release": "else-notation/1.3.0+a5cfe2ec4153",
+  "release": "else-notation/1.3.0+aa6a24eff7f7",
   "notationVersion": "1.3.0",
-  "commit": "a5cfe2ec4153",
+  "commit": "aa6a24eff7f7",
   "sha256": {
-    "else-notation.min.js": "2faaad294b90e9a5b584ddecc8f6651f120009224fdd31f26984479ebc205fec",
-    "SPEC.md": "2ef3a900bb844d99d3be2c46079a38bbc56f73b9427ed4e324036182d0cc71f2",
-    "SPEC.de.md": "0cec481ebb3292439d81ca0d6264d15bca40e3dee310799363ff8fe0b9bff1d6",
-    "conformance.json": "dcd87acbb394c635b29ca37269157fa6f49223aef92c0348c67e51841636b77e",
+    "else-notation.min.js": "eb32a256441e937352b194d6e97eac959952003408cfc587744bb42e0914fcc4",
+    "SPEC.md": "4f5f0fac4cb414768aac130f9a76ee8c9b51fd6173f36f046733920542fd6dfe",
+    "SPEC.de.md": "7c2901d120013b47cd34671508a34c807f070dd1cd8fb657e026f707f9b1310e",
+    "conformance.json": "98b0fd521fd33a694fae6059efa33541696e739e6f26c0be432dc6a7e61c56cf",
     "mathcat/Rules/Braille/ELSE/ELSE_Rules.yaml": "fc60b8899a2bbb0ad502c990114e6649ecdeeacb98f89d29438a5aa43cff568f",
     "mathcat/Rules/Braille/ELSE/definitions.yaml": "1c0a9a5ade75950d964cf157c3a13db79a9db499bcfca798d7d9a482cca6c808",
     "mathcat/Rules/Braille/ELSE/unicode-full.yaml": "fce682654a38bf1151323781f199ae4921a1fbd424c0a6ae4a8ced899c304c48",
