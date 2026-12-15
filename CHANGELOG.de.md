@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) | Deutsch
 
+## 15. Dezember 2026: Übersichtsseite
+
+- **Selbst ausprobieren:** Die Übersicht https://buendev.github.io/else-notation/ verweist gleich unter der Überschrift
+  auf das Beispiel mit Eingabefeld.
+- **Dateinamen** wie conformance.json stehen auf der Übersicht wieder ohne die Meldung „Unerlaubtes Zeichen“.
+
 ## 14. Dezember 2026: Beispiele (Notation und Baustein bleiben bei 1.3.0)
 
 - **Neues Beispiel** examples/input.de.html: Formel eintippen und gesetzt sehen, mit Link auf die Übersicht aller

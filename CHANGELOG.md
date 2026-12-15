@@ -2,6 +2,12 @@
 
 English | [Deutsch](CHANGELOG.de.md)
 
+## 15 December 2026: overview page
+
+- **Try it yourself:** the overview https://buendev.github.io/else-notation/ links to the input example right below
+  the heading.
+- **File names** such as conformance.json appear on the overview again without the message “Character not allowed”.
+
 ## 14 December 2026: examples (notation and component stay at 1.3.0)
 
 - **New example** examples/input.html: type a formula and see it rendered, with a link to the overview of all notations.
