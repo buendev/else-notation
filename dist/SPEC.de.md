@@ -2,7 +2,7 @@
 
 [English](SPEC.md) | Deutsch
 
-Normative Beschreibung der ELSE-Notation, eines Standards für die Mathe-Eingabe als Text. Stand: Referenzumsetzung, Commit 3ebccd187eef.
+Normative Beschreibung der ELSE-Notation, eines Standards für die Mathe-Eingabe als Text. Stand: Referenzumsetzung, Commit 48f159552e65.
 
 - **Zielformat:** MathML Core (W3C). Der Weg führt über LaTeX als Zwischenform: Spalte „LaTeX“ ist normativ, das MathML in
   `conformance.json` entsteht daraus mit temml.
@@ -83,6 +83,8 @@ Argumente von Funktionen und Verteilungen, Elemente einer Menge und Grenzen eine
 | Prozent | 100% | `100%` | 100\% |
 
 Ein Index ohne Klammer reicht über die Buchstaben und Ziffern, die ohne Lücke folgen: a_mn, a_m1 und a_1n sind je ein Index. Hinter einer Ziffer gilt das nur für die Indexbuchstaben i bis n; a_1x bleibt das Produkt aus a_1 und x. Im geklammerten Index sind zwei einzelne Ziffern von 1 bis 9 mit Komma ein Doppelindex: x_(1,2). Jede andere Zahl mit Komma bleibt eine Dezimalzahl, zum Beispiel 0,5 oder 1,25. Mit einem Leerzeichen hinter dem Komma ist es immer ein Doppelindex: a_(1, 5).
+
+Hochzahl und Index klammert man rund: x^(2), a_(n-1). Geschweifte Klammern ohne Semikolon direkt nach ^ oder _, wie in LaTeX, ersetzt die Eingabe durch runde und sagt das an; in älteren Dokumenten werden sie ebenso gelesen. Sonst stehen geschweifte Klammern für eine Menge.
 
 ### Funktionen
 

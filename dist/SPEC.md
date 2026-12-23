@@ -2,7 +2,7 @@
 
 English | [Deutsch](SPEC.de.md)
 
-Normative description of ELSE notation, a standard for maths input as text. As of: reference implementation, commit 3ebccd187eef.
+Normative description of ELSE notation, a standard for maths input as text. As of: reference implementation, commit 48f159552e65.
 
 - **Target format:** MathML Core (W3C). The route is via LaTeX as an intermediate form: the column "LaTeX" is normative,
   the MathML in `conformance.json` is generated from it with temml.
@@ -85,6 +85,8 @@ Arguments of functions and distributions, elements of a set and the bounds of an
 | Percent | 100% | `100%` | 100\% |
 
 A subscript without brackets runs over the letters and digits that follow without a gap: a_mn, a_m1 and a_1n are one subscript each. After a digit this holds only for the index letters i to n; a_1x stays the product of a_1 and x. In a bracketed subscript, two single digits from 1 to 9 with a comma are a double subscript: x_(1,2). Any other number with a comma stays a decimal number, for example 0,5 or 1,25. With a space after the comma it is always a double subscript: a_(1, 5).
+
+Superscripts and subscripts are grouped with round brackets: x^(2), a_(n-1). Curly brackets without a semicolon directly after ^ or _, as in LaTeX, are replaced with round ones as you type, and you are told so; in older documents they are read the same way. Everywhere else curly brackets stand for a set.
 
 ### Functions
 
