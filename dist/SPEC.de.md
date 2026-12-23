@@ -2,7 +2,7 @@
 
 [English](SPEC.md) | Deutsch
 
-Normative Beschreibung der ELSE-Notation, eines Standards für die Mathe-Eingabe als Text. Stand: Referenzumsetzung, Commit 48f159552e65.
+Normative Beschreibung der ELSE-Notation, eines Standards für die Mathe-Eingabe als Text. Stand: Referenzumsetzung, Commit 2b6cff6a5291.
 
 - **Zielformat:** MathML Core (W3C). Der Weg führt über LaTeX als Zwischenform: Spalte „LaTeX“ ist normativ, das MathML in
   `conformance.json` entsteht daraus mit temml.
@@ -404,4 +404,4 @@ c) log_(10)(1000)
 
 Eine Probe der drei Linienarten taktiler Funktionsgraphen in ihrer Reihenfolge: f gestrichelt, g gepunktet, h strich-punkt-punktiert (beim SpotDot-Export: f durchgezogen, g gestrichelt, h gepunktet). Die Zeile in die Eingabe setzen und mit Alt + Umschalt + B als Grafik erzeugen:
 
-plot(f(x) = x^2; g(x) = (1/4)*x^2; h(x) = -x^2 + 1; xMin=-3; xMax=3; yMin=-3; yMax=10; title=Linienprobe; labelMode=braille; output=fuser; grid=true; gridValues=true; export=pdf-quer)
+plot(f(x) = x^2; g(x) = (1/4)*x^2; h(x) = -x^2 + 1; xMin=-3; xMax=3; yMin=-3; yMax=10; title=Linienprobe; labelMode=braille; output=fuser; grid=true; gridValues=true; export=pdf-landscape)
