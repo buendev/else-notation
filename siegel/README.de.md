@@ -13,7 +13,7 @@ auf dunklem Grund ab (zum Beispiel im Dark Mode); auf weißem Grund fällt er ni
 | Kapsel Mitte | 1.3 | 1.3 |
 | Punktschrift | e (Punkte 1-5), n (Punkte 1-3-4-5) | dieselben |
 
-Die Kapsel nennt die Fassung, wie GOVERNANCE.de.md es für das Konformitätszeichen verlangt. Der Alt-Text (`aria-label`) sagt es ausgeschrieben: „kompatibel mit ELSE-Notation 1.3“ (englisch „compatible with ELSE notation 1.3“).
+Die Kapsel nennt die Fassung. Der Alt-Text (`aria-label`) sagt es ausgeschrieben: „kompatibel mit ELSE-Notation 1.3“ (englisch „compatible with ELSE notation 1.3“).
 Für eine neue Fassung im Ordner `siegel/` so neu erzeugen: `python source/build_siegel.py <Schriftordner> svg 1.4 --alle` (der Schriftordner enthält Luciole-Bold.ttf und Luciole-Bold-Italic.ttf; mit `--alle` auch PNG, WebP, PDF und EPS; braucht fonttools, cairosvg und Pillow). Die Dateien heißen `elsenotation_siegel_<de|en>…`.
 
 | Ordner | Inhalt |

@@ -2,6 +2,14 @@
 
 English | [Deutsch](CHANGELOG.de.md)
 
+## 24 December 2026: simpler and shorter (notation and component stay at 1.3.0)
+
+- **Tone:** ELSE notation is meant as a suggestion and an attempt, not as a set of rules. The texts now say so.
+- **Comparison with LaTeX** comes first; long paragraphs of details have become short hints.
+- **Overview:** the image that did not load is gone. The LaTeX column shows every backslash again.
+- **Ideas and criticism** are welcome by email to info@buen.dev instead of as issues.
+- **Vector arrow:** smaller gap between letter and bracket, for example in vec(r)(t).
+
 ## 15 December 2026: overview page
 
 - **Try it yourself:** the overview https://buendev.github.io/else-notation/ links to the input example right below

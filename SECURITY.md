@@ -5,12 +5,12 @@ English | [Deutsch](SECURITY.de.md)
 ## Scope
 
 This policy covers the component `dist/else-notation.min.js`: the parser together with the embedded Temml and marked.
-The specification (`dist/SPEC.md`, `dist/SPEC.de.md`) and the conformance tests (`dist/conformance.json`) are documents;
-please report errors in them as a normal issue ("Error in the specification").
+Please report errors in the overview (`dist/SPEC.md`, `dist/SPEC.de.md`) or the test cases (`dist/conformance.json`) simply by
+email to [info@buen.dev](mailto:info@buen.dev).
 
 ## Reporting a vulnerability
 
-Please **do not** report a security vulnerability as a public issue. Report it privately through GitHub instead:
+Please report a security vulnerability privately through GitHub:
 tab "Security", then "Report a vulnerability"
 (https://github.com/buendev/else-notation/security/advisories/new). Only the publisher sees the report.
 

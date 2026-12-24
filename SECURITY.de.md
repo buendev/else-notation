@@ -5,12 +5,12 @@
 ## Geltungsbereich
 
 Diese Richtlinie gilt für den Baustein `dist/else-notation.min.js`: den Parser mit dem eingebetteten Temml und marked.
-Die Spezifikation (`dist/SPEC.md`, `dist/SPEC.de.md`) und die Konformitätstests (`dist/conformance.json`) sind Texte;
-Fehler darin bitte als normales Issue melden („Fehler in der Spezifikation“).
+Fehler in der Übersicht (`dist/SPEC.md`, `dist/SPEC.de.md`) oder den Testfällen (`dist/conformance.json`) bitte einfach per Mail
+an [info@buen.dev](mailto:info@buen.dev) melden.
 
 ## Sicherheitslücke melden
 
-Eine Sicherheitslücke bitte **nicht** als öffentliches Issue melden, sondern vertraulich über GitHub:
+Eine Sicherheitslücke bitte vertraulich über GitHub melden:
 Reiter „Security“, dann „Report a vulnerability“
 (https://github.com/buendev/else-notation/security/advisories/new). Die Meldung sieht nur der Herausgeber.
 

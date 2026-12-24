@@ -121,6 +121,7 @@
     math * {
       math-depth: 0 !important;
     }
+    math mo.tml-vec { font-size: 0.7em; }
     msup > *:last-child,
     msub > *:last-child,
     msubsup > *:nth-child(2),
@@ -329,24 +330,62 @@
     <ul>
       <li><a href="de/" hreflang="de" lang="de">Deutsch</a></li>
       <li><a href="https://github.com/buendev/else-notation">Repository on GitHub</a></li>
-      <li><a href="https://github.com/buendev/else-notation/tree/main/dist">Specification, tests and component</a></li>
+      <li><a href="https://github.com/buendev/else-notation/tree/main/dist">Files for developers</a></li>
     </ul>
   </nav>
 </header>
 <main>
 <h1 id="else-notation-130">ELSE notation 1.3.0</h1>
 <p class="else-probieren">Try it yourself: <a href="examples/input.html">type a formula and see it rendered</a></p>
-<p>Normative description of ELSE notation, a standard for maths input as text. As of: reference implementation, commit be891bf7906b.</p>
-<ul>
-<li><strong>Target format:</strong> MathML Core (W3C). The route is via LaTeX as an intermediate form: the column &quot;LaTeX&quot; is normative, the MathML in <code translate="no">conformance.json</code> is generated from it with temml.</li>
-<li><strong>Basis:</strong> extended AsciiMath profile with the German decimal comma; the semicolon separates fields.</li>
-<li><strong>Conformance:</strong> An implementation conforms if, for every case in <code translate="no">conformance.json</code>, it produces from <math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="input" data-latex-source="input" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi mathvariant="normal">i</mi><mi>n</mi><mi>p</mi><mi>u</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">input</annotation><annotation encoding="application/x-else-notation">input</annotation><annotation encoding="text/plain">input</annotation></semantics></math> the same <math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="latex" data-latex-source="latex" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>l</mi><mi>a</mi><mi>t</mi><mi mathvariant="normal">e</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">latex</annotation><annotation encoding="application/x-else-notation">latex</annotation><annotation encoding="text/plain">latex</annotation></semantics></math> (white space does not count) or the same MathML.</li>
-<li><strong>Languages:</strong> This English version is a translation of the German master (SPEC.de.md). Both are generated from the same source and checked row by row: input and LaTeX are the same, only text in quotation marks is translated, and words that the parser writes in the language of the page (&quot;for&quot; in case distinctions, &quot;für&quot; on German pages) appear in English. <code translate="no">conformance.json</code> takes input, LaTeX and MathML from the German master.</li>
-<li><strong>Publisher:</strong> Knut Büttner. Changes only through releases of ELSE notation, proposals through issues (GOVERNANCE.md).</li>
-<li><strong>Licence of this file:</strong> CC BY-ND 4.0. Conformance tests: CC BY 4.0. Component: LicenseRef-else-notation.</li>
-</ul>
-<p>The examples are written with the <strong>decimal comma</strong> (3,5), as in the German master; the function arguments are separated by semicolons. With the <strong>decimal point</strong> number format, write the point instead (3.5) and separate with the comma, as is usual internationally: B(25, 0.2), [0.5, 1.5]; the semicolon is still accepted. The words in quotation marks inside formulas are output as text unchanged.</p>
-<p>Arguments of functions and distributions, elements of a set and the bounds of an interval are separated by the semicolon, in the input and in the typeset formula: B(25; 0,2), min(0,5; 1,5), {1; 2; 3,5}, [1; 2,3]. The comma is the decimal sign. An input such as [1,2,3] is ambiguous; it is not typeset, the parser reports the error. With the decimal point number format the typeset formula shows the comma: B(25, 0.2).</p>
+<p>ELSE notation is a suggestion for typing maths as plain text: simple to write, easy to read, also with a screen reader and a braille display. It builds on AsciiMath. It is an attempt, not a set of rules; use whatever helps you.</p>
+<h2 id="compared-with-latex">Compared with LaTeX</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Input</th>
+<th>Output</th>
+<th>LaTeX</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fraction notation</td>
+<td>(a+b)/(a-b)</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="(a+b)/(a-b)" data-latex-source="\frac{a + b}{a - b}" translate="no" lang="en" xml:lang="en"><semantics><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{a + b}{a - b}</annotation><annotation encoding="application/x-else-notation">(a+b)/(a-b)</annotation><annotation encoding="text/plain">(a+b)/(a-b)</annotation></semantics></math></td>
+<td>\frac{a + b}{a - b}</td>
+</tr>
+<tr>
+<td>n-th root</td>
+<td>root(3)(x)</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="root(3)(x)" data-latex-source="\sqrt[3]{x}" translate="no" lang="en" xml:lang="en"><semantics><mroot><mrow><mi>x</mi><mspace width="0pt" height="0.5em"/></mrow><mn>3</mn></mroot><annotation encoding="application/x-tex">\sqrt[3]{x}</annotation><annotation encoding="application/x-else-notation">root(3)(x)</annotation><annotation encoding="text/plain">root(3)(x)</annotation></semantics></math></td>
+<td>\sqrt[3]{x}</td>
+</tr>
+<tr>
+<td>Integral, with numbers</td>
+<td>int_0^1 (x^2) dx</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="int_0^1 (x^2) dx" data-latex-source="\int_{0}^{1} (x^{2})\,dx" translate="no" lang="en" xml:lang="en"><semantics><mrow><msubsup><mo movablelimits="false">∫</mo><mn>0</mn><mn>1</mn></msubsup><mo form="prefix" stretchy="false">(</mo><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo form="postfix" stretchy="false">)</mo><mspace width="0.1667em"/><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_{0}^{1} (x^{2})\,dx</annotation><annotation encoding="application/x-else-notation">int_0^1 (x^2) dx</annotation><annotation encoding="text/plain">int_0^1 (x^2) dx</annotation></semantics></math></td>
+<td>\int_{0}^{1} (x^{2})\,dx</td>
+</tr>
+<tr>
+<td>Column vector</td>
+<td>vec(1;2;3)</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="vec(1;2;3)" data-latex-source="\begin{pmatrix}1\\2\\3\end{pmatrix}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo fence="true" form="prefix">(</mo><mtable><mtr><mtd style="padding-left:0em;padding-right:0em;"><mn>1</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:0em;"><mn>2</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:0em;"><mn>3</mn></mtd></mtr></mtable><mo fence="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\begin{pmatrix}1\\2\\3\end{pmatrix}</annotation><annotation encoding="application/x-else-notation">vec(1;2;3)</annotation><annotation encoding="text/plain">vec(1;2;3)</annotation></semantics></math></td>
+<td>\begin{pmatrix}1\\2\\3\end{pmatrix}</td>
+</tr>
+<tr>
+<td>Matrix</td>
+<td>mat((a;b)(c;d))</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="mat((a;b)(c;d))" data-latex-source="\begin{pmatrix}a &amp; b\\ c &amp; d\end{pmatrix}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo fence="true" form="prefix">(</mo><mtable><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mi>a</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mi>b</mi></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mi>c</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mi>d</mi></mtd></mtr></mtable><mo fence="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\begin{pmatrix}a &amp; b\\ c &amp; d\end{pmatrix}</annotation><annotation encoding="application/x-else-notation">mat((a;b)(c;d))</annotation><annotation encoding="text/plain">mat((a;b)(c;d))</annotation></semantics></math></td>
+<td>\begin{pmatrix}a &amp; b\\ c &amp; d\end{pmatrix}</td>
+</tr>
+<tr>
+<td>System of equations</td>
+<td>cases((x+y=2)(x-y=0))</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="cases((x+y=2)(x-y=0))" data-latex-source="\begin{cases}x + y = 2\\ x - y = 0\end{cases}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo fence="true" form="prefix">{</mo><mtable><mtr><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mn>2</mn></mrow></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mi>x</mi><mo>−</mo><mi>y</mi><mo>=</mo><mn>0</mn></mrow></mtd></mtr></mtable><mo fence="true" form="postfix"/></mrow><annotation encoding="application/x-tex">\begin{cases}x + y = 2\\ x - y = 0\end{cases}</annotation><annotation encoding="application/x-else-notation">cases((x+y=2)(x-y=0))</annotation><annotation encoding="text/plain">cases((x+y=2)(x-y=0))</annotation></semantics></math></td>
+<td>\begin{cases}x + y = 2\\ x - y = 0\end{cases}</td>
+</tr>
+</tbody></table>
+<p>The examples use the decimal comma, so a semicolon separates values: vec(0,5; 2). With a decimal point a comma works too.</p>
 <h2 id="mathematics">Mathematics</h2>
 <h3 id="basic-elements">Basic elements</h3>
 <table>
@@ -475,7 +514,7 @@
 <td>Approximately (continuation line)</td>
 <td>~~ 45 [mg]</td>
 <td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="~~ 45 [mg]" data-latex-source="{} \approx 45\,[\text{mg}]" translate="no" lang="en" xml:lang="en"><semantics><mrow><mrow/><mo>≈</mo><mn>45</mn><mspace width="0.1667em"/><mo form="prefix" stretchy="false">[</mo><mtext>mg</mtext><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">{} \approx 45\,[\text{mg}]</annotation><annotation encoding="application/x-else-notation">~~ 45 [mg]</annotation><annotation encoding="text/plain">~~ 45 [mg]</annotation></semantics></math></td>
-<td>{} \approx 45,[\text{mg}]</td>
+<td>{} \approx 45\,[\text{mg}]</td>
 </tr>
 <tr>
 <td>Towards +∞</td>
@@ -491,6 +530,7 @@
 </tr>
 </tbody></table>
 <h3 id="arithmetic">Arithmetic</h3>
+<p>If a subscript or exponent has several parts, round brackets help: a_(n-1), x^(2n).</p>
 <table>
 <thead>
 <tr>
@@ -551,7 +591,7 @@
 <tr>
 <td>Power</td>
 <td>x^2</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="x^2" data-latex-source="x^{2}" translate="no" lang="en" xml:lang="en"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^{2}</annotation><annotation encoding="application/x-else-notation">x^2</annotation><annotation encoding="text/plain">x^2</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="x^2" data-latex-source="x^{2}" translate="no" lang="en" xml:lang="en"><semantics><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><annotation encoding="application/x-tex">x^{2}</annotation><annotation encoding="application/x-else-notation">x^2</annotation><annotation encoding="text/plain">x^2</annotation></semantics></math></td>
 <td>x^{2}</td>
 </tr>
 <tr>
@@ -587,13 +627,13 @@
 <tr>
 <td>Square root</td>
 <td>sqrt(x)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="sqrt(x)" data-latex-source="\sqrt{x}" translate="no" lang="en" xml:lang="en"><semantics><msqrt><mi>x</mi></msqrt><annotation encoding="application/x-tex">\sqrt{x}</annotation><annotation encoding="application/x-else-notation">sqrt(x)</annotation><annotation encoding="text/plain">sqrt(x)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="sqrt(x)" data-latex-source="\sqrt{x}" translate="no" lang="en" xml:lang="en"><semantics><msqrt><mrow><mi>x</mi><mspace width="0pt" height="0.5em"/></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{x}</annotation><annotation encoding="application/x-else-notation">sqrt(x)</annotation><annotation encoding="text/plain">sqrt(x)</annotation></semantics></math></td>
 <td>\sqrt{x}</td>
 </tr>
 <tr>
 <td>n-th root</td>
 <td>root(3)(x)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="root(3)(x)" data-latex-source="\sqrt[3]{x}" translate="no" lang="en" xml:lang="en"><semantics><mroot><mi>x</mi><mn>3</mn></mroot><annotation encoding="application/x-tex">\sqrt[3]{x}</annotation><annotation encoding="application/x-else-notation">root(3)(x)</annotation><annotation encoding="text/plain">root(3)(x)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="root(3)(x)" data-latex-source="\sqrt[3]{x}" translate="no" lang="en" xml:lang="en"><semantics><mroot><mrow><mi>x</mi><mspace width="0pt" height="0.5em"/></mrow><mn>3</mn></mroot><annotation encoding="application/x-tex">\sqrt[3]{x}</annotation><annotation encoding="application/x-else-notation">root(3)(x)</annotation><annotation encoding="text/plain">root(3)(x)</annotation></semantics></math></td>
 <td>\sqrt[3]{x}</td>
 </tr>
 <tr>
@@ -660,12 +700,11 @@
 <td>Percent</td>
 <td>100%</td>
 <td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="100%" data-latex-source="100\%" translate="no" lang="en" xml:lang="en"><semantics><mrow><mn>100</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">100\%</annotation><annotation encoding="application/x-else-notation">100%</annotation><annotation encoding="text/plain">100%</annotation></semantics></math></td>
-<td>100%</td>
+<td>100\%</td>
 </tr>
 </tbody></table>
-<p>A subscript without brackets runs over the letters and digits that follow without a gap: a_mn, a_m1 and a_1n are one subscript each. After a digit this holds only for the index letters i to n; a_1x stays the product of a_1 and x. In a bracketed subscript, two single digits from 1 to 9 with a comma are a double subscript: x_(1,2). Any other number with a comma stays a decimal number, for example 0,5 or 1,25. With a space after the comma it is always a double subscript: a_(1, 5).</p>
-<p>Superscripts and subscripts are grouped with round brackets: x^(2), a_(n-1). Curly brackets without a semicolon directly after ^ or _, as in LaTeX, are replaced with round ones as you type, and you are told so; in older documents they are read the same way. Everywhere else curly brackets stand for a set.</p>
 <h3 id="functions">Functions</h3>
+<p>The base of the logarithm goes in brackets: log_(a)(x).</p>
 <table>
 <thead>
 <tr>
@@ -750,7 +789,7 @@
 <tr>
 <td>Inverse function</td>
 <td>f^(-1)(x)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="f^(-1)(x)" data-latex-source="f^{-1}(x)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msup><mi>f</mi><mrow><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msup><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f^{-1}(x)</annotation><annotation encoding="application/x-else-notation">f^(-1)(x)</annotation><annotation encoding="text/plain">f^(-1)(x)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="f^(-1)(x)" data-latex-source="f^{-1}(x)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msup><mi>f</mi><mrow class="tml-lrg-pad"><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msup><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f^{-1}(x)</annotation><annotation encoding="application/x-else-notation">f^(-1)(x)</annotation><annotation encoding="text/plain">f^(-1)(x)</annotation></semantics></math></td>
 <td>f^{-1}(x)</td>
 </tr>
 <tr>
@@ -766,9 +805,8 @@
 <td>(f \circ g)(x)</td>
 </tr>
 </tbody></table>
-<p>The base of the logarithm belongs in brackets: log_(a)(x). Without brackets the subscript pulls in everything that follows; the line is set wrongly without an error message.</p>
-<p>The exponent (-1) directly before the argument is the inverse function: f^(-1)(x). Any other bracketed exponent before the argument is the derivative of that order, f^(2)(x) (see Calculus).</p>
 <h3 id="calculus">Calculus</h3>
+<p>In integrals with bounds the integrand goes in brackets. Infinity is written oo.</p>
 <table>
 <thead>
 <tr>
@@ -799,25 +837,25 @@
 <tr>
 <td>Derivative, 1st order</td>
 <td>f&#39;(x)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="f'(x)" data-latex-source="f'(x)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msup><mi>f</mi><mo lspace="0em" rspace="0em" class="tml-prime prime-pad">′</mo></msup><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(x)</annotation><annotation encoding="application/x-else-notation">f'(x)</annotation><annotation encoding="text/plain">f'(x)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="f'(x)" data-latex-source="f'(x)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msup><mi>f</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-lrg-pad">′</mo></msup><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(x)</annotation><annotation encoding="application/x-else-notation">f'(x)</annotation><annotation encoding="text/plain">f'(x)</annotation></semantics></math></td>
 <td>f&#39;(x)</td>
 </tr>
 <tr>
 <td>Derivative, 2nd order</td>
 <td>f&#39;&#39;(x)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="f''(x)" data-latex-source="f''(x)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msup><mi>f</mi><mrow><mo lspace="0em" rspace="0em" class="tml-prime prime-pad">′</mo><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></mrow></msup><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f''(x)</annotation><annotation encoding="application/x-else-notation">f''(x)</annotation><annotation encoding="text/plain">f''(x)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="f''(x)" data-latex-source="f''(x)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msup><mi>f</mi><mrow class="tml-lrg-pad"><mo lspace="0em" rspace="0em" class="tml-prime">′</mo><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></mrow></msup><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f''(x)</annotation><annotation encoding="application/x-else-notation">f''(x)</annotation><annotation encoding="text/plain">f''(x)</annotation></semantics></math></td>
 <td>f&#39;&#39;(x)</td>
 </tr>
 <tr>
 <td>Derivative, 3rd order</td>
 <td>f&#39;&#39;&#39;(x)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="f'''(x)" data-latex-source="f'''(x)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msup><mi>f</mi><mrow><mo lspace="0em" rspace="0em" class="tml-prime prime-pad">′</mo><mo class="tml-prime">′</mo><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></mrow></msup><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'''(x)</annotation><annotation encoding="application/x-else-notation">f'''(x)</annotation><annotation encoding="text/plain">f'''(x)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="f'''(x)" data-latex-source="f'''(x)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msup><mi>f</mi><mrow class="tml-lrg-pad"><mo lspace="0em" rspace="0em" class="tml-prime">′</mo><mo class="tml-prime">′</mo><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></mrow></msup><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'''(x)</annotation><annotation encoding="application/x-else-notation">f'''(x)</annotation><annotation encoding="text/plain">f'''(x)</annotation></semantics></math></td>
 <td>f&#39;&#39;&#39;(x)</td>
 </tr>
 <tr>
 <td>Derivative, n-th order (exponent notation)</td>
 <td>f^(2)(x)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="f^(2)(x)" data-latex-source="f^{(2)}(x)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msup><mi>f</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">(</mo><mn>2</mn><mo form="postfix" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></msup><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f^{(2)}(x)</annotation><annotation encoding="application/x-else-notation">f^(2)(x)</annotation><annotation encoding="text/plain">f^(2)(x)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="f^(2)(x)" data-latex-source="f^{(2)}(x)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msup><mi>f</mi><mrow class="tml-lrg-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">(</mo><mn>2</mn><mo form="postfix" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></msup><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f^{(2)}(x)</annotation><annotation encoding="application/x-else-notation">f^(2)(x)</annotation><annotation encoding="text/plain">f^(2)(x)</annotation></semantics></math></td>
 <td>f^{(2)}(x)</td>
 </tr>
 <tr>
@@ -842,25 +880,25 @@
 <td>Integral, definite</td>
 <td>int_a^b (f(x)) dx</td>
 <td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="int_a^b (f(x)) dx" data-latex-source="\int_{a}^{b} (f(x))\,dx" translate="no" lang="en" xml:lang="en"><semantics><mrow><msubsup><mo movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mo form="prefix" stretchy="false">(</mo><mi>f</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mspace width="0.1667em"/><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_{a}^{b} (f(x))\,dx</annotation><annotation encoding="application/x-else-notation">int_a^b (f(x)) dx</annotation><annotation encoding="text/plain">int_a^b (f(x)) dx</annotation></semantics></math></td>
-<td>\int_{a}^{b} (f(x)),dx</td>
+<td>\int_{a}^{b} (f(x))\,dx</td>
 </tr>
 <tr>
 <td>Integral, with numbers</td>
 <td>int_0^1 (x^2) dx</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="int_0^1 (x^2) dx" data-latex-source="\int_{0}^{1} (x^{2})\,dx" translate="no" lang="en" xml:lang="en"><semantics><mrow><msubsup><mo movablelimits="false">∫</mo><mn>0</mn><mn>1</mn></msubsup><mo form="prefix" stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo form="postfix" stretchy="false">)</mo><mspace width="0.1667em"/><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_{0}^{1} (x^{2})\,dx</annotation><annotation encoding="application/x-else-notation">int_0^1 (x^2) dx</annotation><annotation encoding="text/plain">int_0^1 (x^2) dx</annotation></semantics></math></td>
-<td>\int_{0}^{1} (x^{2}),dx</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="int_0^1 (x^2) dx" data-latex-source="\int_{0}^{1} (x^{2})\,dx" translate="no" lang="en" xml:lang="en"><semantics><mrow><msubsup><mo movablelimits="false">∫</mo><mn>0</mn><mn>1</mn></msubsup><mo form="prefix" stretchy="false">(</mo><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo form="postfix" stretchy="false">)</mo><mspace width="0.1667em"/><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_{0}^{1} (x^{2})\,dx</annotation><annotation encoding="application/x-else-notation">int_0^1 (x^2) dx</annotation><annotation encoding="text/plain">int_0^1 (x^2) dx</annotation></semantics></math></td>
+<td>\int_{0}^{1} (x^{2})\,dx</td>
 </tr>
 <tr>
 <td>Integral, indefinite</td>
 <td>int(f(x);x)</td>
 <td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="int(f(x);x)" data-latex-source="\int f(x)\,dx" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo movablelimits="false">∫</mo><mi>f</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.1667em"/><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int f(x)\,dx</annotation><annotation encoding="application/x-else-notation">int(f(x);x)</annotation><annotation encoding="text/plain">int(f(x);x)</annotation></semantics></math></td>
-<td>\int f(x),dx</td>
+<td>\int f(x)\,dx</td>
 </tr>
 <tr>
 <td>Integral, indefinite (alt.)</td>
 <td>int f(x) dx</td>
 <td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="int f(x) dx" data-latex-source="\int f(x)\,dx" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo movablelimits="false">∫</mo><mi>f</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.1667em"/><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int f(x)\,dx</annotation><annotation encoding="application/x-else-notation">int f(x) dx</annotation><annotation encoding="text/plain">int f(x) dx</annotation></semantics></math></td>
-<td>\int f(x),dx</td>
+<td>\int f(x)\,dx</td>
 </tr>
 <tr>
 <td>Evaluation bracket (fundamental theorem)</td>
@@ -871,19 +909,19 @@
 <tr>
 <td>Case distinction</td>
 <td>cases((x^2::x&gt;=0)(-x::x&lt;0))</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="cases((x^2::x&gt;=0)(-x::x&lt;0))" data-latex-source="\begin{cases}x^{2} &amp; \text{for } x \ge  0\\ -x &amp; \text{for } x &lt; 0\end{cases}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo fence="true" form="prefix">{</mo><mtable><mtr><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><msup><mi>x</mi><mn>2</mn></msup></mtd><mtd class="tml-left" style="padding-left:1em;padding-right:0em;"><mrow><mtext>for </mtext><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>−</mo><mi>x</mi></mrow></mtd><mtd class="tml-left" style="padding-left:1em;padding-right:0em;"><mrow><mtext>for </mtext><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow></mtd></mtr></mtable><mo fence="true" form="postfix"/></mrow><annotation encoding="application/x-tex">\begin{cases}x^{2} &amp; \text{for } x \ge  0\\ -x &amp; \text{for } x &lt; 0\end{cases}</annotation><annotation encoding="application/x-else-notation">cases((x^2::x&gt;=0)(-x::x&lt;0))</annotation><annotation encoding="text/plain">cases((x^2::x&gt;=0)(-x::x&lt;0))</annotation></semantics></math></td>
-<td>\begin{cases}x^{2} &amp; \text{for } x \ge 0\ -x &amp; \text{for } x &lt; 0\end{cases}</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="cases((x^2::x&gt;=0)(-x::x&lt;0))" data-latex-source="\begin{cases}x^{2} &amp; \text{for } x \ge  0\\ -x &amp; \text{for } x &lt; 0\end{cases}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo fence="true" form="prefix">{</mo><mtable><mtr><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup></mtd><mtd class="tml-left" style="padding-left:1em;padding-right:0em;"><mrow><mtext>for </mtext><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>−</mo><mi>x</mi></mrow></mtd><mtd class="tml-left" style="padding-left:1em;padding-right:0em;"><mrow><mtext>for </mtext><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow></mtd></mtr></mtable><mo fence="true" form="postfix"/></mrow><annotation encoding="application/x-tex">\begin{cases}x^{2} &amp; \text{for } x \ge  0\\ -x &amp; \text{for } x &lt; 0\end{cases}</annotation><annotation encoding="application/x-else-notation">cases((x^2::x&gt;=0)(-x::x&lt;0))</annotation><annotation encoding="text/plain">cases((x^2::x&gt;=0)(-x::x&lt;0))</annotation></semantics></math></td>
+<td>\begin{cases}x^{2} &amp; \text{for } x \ge 0\\ -x &amp; \text{for } x &lt; 0\end{cases}</td>
 </tr>
 <tr>
 <td>System of equations</td>
 <td>cases((x+y=2)(x-y=0))</td>
 <td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="cases((x+y=2)(x-y=0))" data-latex-source="\begin{cases}x + y = 2\\ x - y = 0\end{cases}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo fence="true" form="prefix">{</mo><mtable><mtr><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mn>2</mn></mrow></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mi>x</mi><mo>−</mo><mi>y</mi><mo>=</mo><mn>0</mn></mrow></mtd></mtr></mtable><mo fence="true" form="postfix"/></mrow><annotation encoding="application/x-tex">\begin{cases}x + y = 2\\ x - y = 0\end{cases}</annotation><annotation encoding="application/x-else-notation">cases((x+y=2)(x-y=0))</annotation><annotation encoding="text/plain">cases((x+y=2)(x-y=0))</annotation></semantics></math></td>
-<td>\begin{cases}x + y = 2\ x - y = 0\end{cases}</td>
+<td>\begin{cases}x + y = 2\\ x - y = 0\end{cases}</td>
 </tr>
 <tr>
 <td>Lambda / mapping</td>
 <td>lambda(x;x^2)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="lambda(x;x^2)" data-latex-source="x\mapsto x^{2}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>x</mi><mo>↦</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x\mapsto x^{2}</annotation><annotation encoding="application/x-else-notation">lambda(x;x^2)</annotation><annotation encoding="text/plain">lambda(x;x^2)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="lambda(x;x^2)" data-latex-source="x\mapsto x^{2}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>x</mi><mo>↦</mo><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup></mrow><annotation encoding="application/x-tex">x\mapsto x^{2}</annotation><annotation encoding="application/x-else-notation">lambda(x;x^2)</annotation><annotation encoding="text/plain">lambda(x;x^2)</annotation></semantics></math></td>
 <td>x\mapsto x^{2}</td>
 </tr>
 <tr>
@@ -919,38 +957,38 @@
 <tr>
 <td>Divergence</td>
 <td>div(vec(F))</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="div(vec(F))" data-latex-source="\operatorname{div}(\vec{F})" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>div</mi><mo>⁡</mo><mo form="prefix" stretchy="false">(</mo><mover><mi>F</mi><mo stretchy="false" style="transform:scale(0.75) translate(10%, 30%);">→</mo></mover><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{div}(\vec{F})</annotation><annotation encoding="application/x-else-notation">div(vec(F))</annotation><annotation encoding="text/plain">div(vec(F))</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="div(vec(F))" data-latex-source="\operatorname{div}(\vec{F})" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>div</mi><mo>⁡</mo><mo form="prefix" stretchy="false">(</mo><mover><mi>F</mi><mo stretchy="false" class="tml-vec chr-lrg wbk-lrg-vec">→</mo></mover><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{div}(\vec{F})</annotation><annotation encoding="application/x-else-notation">div(vec(F))</annotation><annotation encoding="text/plain">div(vec(F))</annotation></semantics></math></td>
 <td>\operatorname{div}(\vec{F})</td>
 </tr>
 <tr>
 <td>Curl (rot)</td>
 <td>rot(vec(F))</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="rot(vec(F))" data-latex-source="\operatorname{rot}(\vec{F})" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>rot</mi><mo>⁡</mo><mo form="prefix" stretchy="false">(</mo><mover><mi>F</mi><mo stretchy="false" style="transform:scale(0.75) translate(10%, 30%);">→</mo></mover><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{rot}(\vec{F})</annotation><annotation encoding="application/x-else-notation">rot(vec(F))</annotation><annotation encoding="text/plain">rot(vec(F))</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="rot(vec(F))" data-latex-source="\operatorname{rot}(\vec{F})" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>rot</mi><mo>⁡</mo><mo form="prefix" stretchy="false">(</mo><mover><mi>F</mi><mo stretchy="false" class="tml-vec chr-lrg wbk-lrg-vec">→</mo></mover><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{rot}(\vec{F})</annotation><annotation encoding="application/x-else-notation">rot(vec(F))</annotation><annotation encoding="text/plain">rot(vec(F))</annotation></semantics></math></td>
 <td>\operatorname{rot}(\vec{F})</td>
 </tr>
 <tr>
 <td>Curl (English name curl)</td>
 <td>curl(vec(F))</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="curl(vec(F))" data-latex-source="\operatorname{rot}(\vec{F})" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>rot</mi><mo>⁡</mo><mo form="prefix" stretchy="false">(</mo><mover><mi>F</mi><mo stretchy="false" style="transform:scale(0.75) translate(10%, 30%);">→</mo></mover><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{rot}(\vec{F})</annotation><annotation encoding="application/x-else-notation">curl(vec(F))</annotation><annotation encoding="text/plain">curl(vec(F))</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="curl(vec(F))" data-latex-source="\operatorname{rot}(\vec{F})" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>rot</mi><mo>⁡</mo><mo form="prefix" stretchy="false">(</mo><mover><mi>F</mi><mo stretchy="false" class="tml-vec chr-lrg wbk-lrg-vec">→</mo></mover><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{rot}(\vec{F})</annotation><annotation encoding="application/x-else-notation">curl(vec(F))</annotation><annotation encoding="text/plain">curl(vec(F))</annotation></semantics></math></td>
 <td>\operatorname{rot}(\vec{F})</td>
 </tr>
 <tr>
 <td>Double integral</td>
 <td>iint_D (f(x;y)) dA</td>
 <td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="iint_D (f(x;y)) dA" data-latex-source="\iint_{D} (f(x; y))\,dA" translate="no" lang="en" xml:lang="en"><semantics><mrow><msub><mo movablelimits="false">∬</mo><mi>D</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>f</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">;</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mspace width="0.1667em"/><mi>d</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">\iint_{D} (f(x; y))\,dA</annotation><annotation encoding="application/x-else-notation">iint_D (f(x;y)) dA</annotation><annotation encoding="text/plain">iint_D (f(x;y)) dA</annotation></semantics></math></td>
-<td>\iint_{D} (f(x; y)),dA</td>
+<td>\iint_{D} (f(x; y))\,dA</td>
 </tr>
 <tr>
 <td>Triple integral</td>
 <td>iiint_V (f) dV</td>
 <td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="iiint_V (f) dV" data-latex-source="\iiint_{V} (f)\,dV" translate="no" lang="en" xml:lang="en"><semantics><mrow><msub><mo movablelimits="false">∭</mo><mi>V</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>f</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.1667em"/><mi>d</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">\iiint_{V} (f)\,dV</annotation><annotation encoding="application/x-else-notation">iiint_V (f) dV</annotation><annotation encoding="text/plain">iiint_V (f) dV</annotation></semantics></math></td>
-<td>\iiint_{V} (f),dV</td>
+<td>\iiint_{V} (f)\,dV</td>
 </tr>
 <tr>
 <td>Line integral, closed</td>
 <td>oint_C (f) ds</td>
 <td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="oint_C (f) ds" data-latex-source="\oint_{C} (f)\,ds" translate="no" lang="en" xml:lang="en"><semantics><mrow><msub><mo movablelimits="false">∮</mo><mi>C</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>f</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.1667em"/><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">\oint_{C} (f)\,ds</annotation><annotation encoding="application/x-else-notation">oint_C (f) ds</annotation><annotation encoding="text/plain">oint_C (f) ds</annotation></semantics></math></td>
-<td>\oint_{C} (f),ds</td>
+<td>\oint_{C} (f)\,ds</td>
 </tr>
 <tr>
 <td>Convolution (star operator)</td>
@@ -961,32 +999,28 @@
 <tr>
 <td>Vector-valued function</td>
 <td>vec(r)(t)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="vec(r)(t)" data-latex-source="\vec{r}(t)" translate="no" lang="en" xml:lang="en"><semantics><mrow><mover><mi>r</mi><mo stretchy="false" style="transform:scale(0.75) translate(10%, 30%);">→</mo></mover><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\vec{r}(t)</annotation><annotation encoding="application/x-else-notation">vec(r)(t)</annotation><annotation encoding="text/plain">vec(r)(t)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="vec(r)(t)" data-latex-source="\vec{r}(t)" translate="no" lang="en" xml:lang="en"><semantics><mrow><mover><mi>r</mi><mo stretchy="false" class="tml-vec chr-sml wbk-sml-vec">→</mo></mover><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\vec{r}(t)</annotation><annotation encoding="application/x-else-notation">vec(r)(t)</annotation><annotation encoding="text/plain">vec(r)(t)</annotation></semantics></math></td>
 <td>\vec{r}(t)</td>
 </tr>
 <tr>
 <td>Function with a hat</td>
 <td>hat(N)(t)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="hat(N)(t)" data-latex-source="\hat{N}(t)" translate="no" lang="en" xml:lang="en"><semantics><mrow><mover><mi>N</mi><mo stretchy="false" class="tml-capshift" style="math-style:normal;math-depth:0;">^</mo></mover><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat{N}(t)</annotation><annotation encoding="application/x-else-notation">hat(N)(t)</annotation><annotation encoding="text/plain">hat(N)(t)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="hat(N)(t)" data-latex-source="\hat{N}(t)" translate="no" lang="en" xml:lang="en"><semantics><mrow><mover><mi>N</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">^</mo></mover><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat{N}(t)</annotation><annotation encoding="application/x-else-notation">hat(N)(t)</annotation><annotation encoding="text/plain">hat(N)(t)</annotation></semantics></math></td>
 <td>\hat{N}(t)</td>
 </tr>
 <tr>
 <td>Line integral with vector differential</td>
 <td>int_C vec(F)*d vec(r)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="int_C vec(F)*d vec(r)" data-latex-source="\int_{C} \vec{F} \cdot d\vec{r}" translate="no" lang="en" xml:lang="en"><semantics><mrow><msub><mo movablelimits="false">∫</mo><mi>C</mi></msub><mover><mi>F</mi><mo stretchy="false" style="transform:scale(0.75) translate(10%, 30%);">→</mo></mover><mo>⋅</mo><mi>d</mi><mover><mi>r</mi><mo stretchy="false" style="transform:scale(0.75) translate(10%, 30%);">→</mo></mover></mrow><annotation encoding="application/x-tex">\int_{C} \vec{F} \cdot d\vec{r}</annotation><annotation encoding="application/x-else-notation">int_C vec(F)*d vec(r)</annotation><annotation encoding="text/plain">int_C vec(F)*d vec(r)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="int_C vec(F)*d vec(r)" data-latex-source="\int_{C} \vec{F} \cdot d\vec{r}" translate="no" lang="en" xml:lang="en"><semantics><mrow><msub><mo movablelimits="false">∫</mo><mi>C</mi></msub><mover><mi>F</mi><mo stretchy="false" class="tml-vec chr-lrg wbk-lrg-vec">→</mo></mover><mo>⋅</mo><mi>d</mi><mover><mi>r</mi><mo stretchy="false" class="tml-vec chr-sml wbk-sml-vec">→</mo></mover></mrow><annotation encoding="application/x-tex">\int_{C} \vec{F} \cdot d\vec{r}</annotation><annotation encoding="application/x-else-notation">int_C vec(F)*d vec(r)</annotation><annotation encoding="text/plain">int_C vec(F)*d vec(r)</annotation></semantics></math></td>
 <td>\int_{C} \vec{F} \cdot d\vec{r}</td>
 </tr>
 <tr>
 <td>Double integral without bounds</td>
 <td>iint f dA</td>
 <td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="iint f dA" data-latex-source="\iint f\,dA" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo movablelimits="false">∬</mo><mi>f</mi><mspace width="0.1667em"/><mi>d</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">\iint f\,dA</annotation><annotation encoding="application/x-else-notation">iint f dA</annotation><annotation encoding="text/plain">iint f dA</annotation></semantics></math></td>
-<td>\iint f,dA</td>
+<td>\iint f\,dA</td>
 </tr>
 </tbody></table>
-<p>In the definite integral the integrand belongs in brackets: int_a^b (f(x)) dx. Without brackets the line breaks off as soon as something follows on the right. Infinity is written oo or -oo.</p>
-<p>iint, iiint and oint are written like int: bounds with _ and ^, the integrand in brackets, the differential after it. del is the curly d of the partial derivative, nabla the nabla operator. grad, div and rot (also curl) are set upright; curl appears as rot. Two stars ** are the star operator, for example for convolution; a power is written with ^. If a number follows ** (x**2), the preview asks whether x^2 is meant. The calculation field calculates neither ** nor grad, div and rot.</p>
-<p>Without bounds, iint, iiint and oint are followed by the integrand and then the differential, as with int: iint f dA, iint f dx dy. The differential may be a vector, d vec(r); with a multiplication dot before it, it is a factor of the scalar product: int_C vec(F)*d vec(r). A vector arrow over a single name may take an argument: vec(r)(t) is the vector-valued function r at t; several arguments are separated by a semicolon, vec(r)(u;v). A name with a hat may take an argument in the same way: hat(N)(t) is the unit normal at t. vec(1;2;3) stays the column vector, and two brackets directly after each other such as (x-1)(x+2) remain an error; the multiplication dot is missing there.</p>
-<p>cases without :: is a system of equations: the equations one below the other with the curly bracket on the left, without &quot;for&quot;. If a cases contains rows with and without ::, only a row with :: carries its condition with &quot;for&quot; (on German pages &quot;für&quot;); a row without :: stands alone, for example the last case with text: cases((x::x&gt;0)(0 &quot;otherwise&quot;)).</p>
 <h3 id="linear-algebra">Linear algebra</h3>
 <table>
 <thead>
@@ -1000,13 +1034,13 @@
 <tbody><tr>
 <td>Scalar product</td>
 <td>vec(a)*vec(b)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="vec(a)*vec(b)" data-latex-source="\vec{a} \cdot \vec{b}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mover><mi>a</mi><mo stretchy="false" style="transform:scale(0.75) translate(10%, 30%);">→</mo></mover><mo>⋅</mo><mover><mi>b</mi><mo stretchy="false" style="transform:scale(0.75) translate(10%, 30%);">→</mo></mover></mrow><annotation encoding="application/x-tex">\vec{a} \cdot \vec{b}</annotation><annotation encoding="application/x-else-notation">vec(a)*vec(b)</annotation><annotation encoding="text/plain">vec(a)*vec(b)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="vec(a)*vec(b)" data-latex-source="\vec{a} \cdot \vec{b}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mover><mi>a</mi><mo stretchy="false" class="tml-vec wbk-vec">→</mo></mover><mo>⋅</mo><mover><mi>b</mi><mo stretchy="false" class="tml-vec wbk-vec">→</mo></mover></mrow><annotation encoding="application/x-tex">\vec{a} \cdot \vec{b}</annotation><annotation encoding="application/x-else-notation">vec(a)*vec(b)</annotation><annotation encoding="text/plain">vec(a)*vec(b)</annotation></semantics></math></td>
 <td>\vec{a} \cdot \vec{b}</td>
 </tr>
 <tr>
 <td>Absolute value (vector length)</td>
 <td>abs(vec(a))</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="abs(vec(a))" data-latex-source="\lvert \vec{a}\rvert" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo form="prefix" stretchy="false">|</mo><mover><mi>a</mi><mo stretchy="false" style="transform:scale(0.75) translate(10%, 30%);">→</mo></mover><mo form="postfix" stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">\lvert \vec{a}\rvert</annotation><annotation encoding="application/x-else-notation">abs(vec(a))</annotation><annotation encoding="text/plain">abs(vec(a))</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="abs(vec(a))" data-latex-source="\lvert \vec{a}\rvert" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo form="prefix" stretchy="false">|</mo><mover><mi>a</mi><mo stretchy="false" class="tml-vec wbk-vec">→</mo></mover><mo form="postfix" stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">\lvert \vec{a}\rvert</annotation><annotation encoding="application/x-else-notation">abs(vec(a))</annotation><annotation encoding="text/plain">abs(vec(a))</annotation></semantics></math></td>
 <td>\lvert \vec{a}\rvert</td>
 </tr>
 <tr>
@@ -1018,38 +1052,38 @@
 <tr>
 <td>Norm (vector)</td>
 <td>norm(vec(a))</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="norm(vec(a))" data-latex-source="\lVert \vec{a}\rVert" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo form="prefix" stretchy="false">‖</mo><mover><mi>a</mi><mo stretchy="false" style="transform:scale(0.75) translate(10%, 30%);">→</mo></mover><mo form="postfix" stretchy="false">‖</mo></mrow><annotation encoding="application/x-tex">\lVert \vec{a}\rVert</annotation><annotation encoding="application/x-else-notation">norm(vec(a))</annotation><annotation encoding="text/plain">norm(vec(a))</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="norm(vec(a))" data-latex-source="\lVert \vec{a}\rVert" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo form="prefix" stretchy="false">‖</mo><mover><mi>a</mi><mo stretchy="false" class="tml-vec wbk-vec">→</mo></mover><mo form="postfix" stretchy="false">‖</mo></mrow><annotation encoding="application/x-tex">\lVert \vec{a}\rVert</annotation><annotation encoding="application/x-else-notation">norm(vec(a))</annotation><annotation encoding="text/plain">norm(vec(a))</annotation></semantics></math></td>
 <td>\lVert \vec{a}\rVert</td>
 </tr>
 <tr>
 <td>Column vector</td>
 <td>vec(1;2;3)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="vec(1;2;3)" data-latex-source="\begin{pmatrix}1\\2\\3\end{pmatrix}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo fence="true" form="prefix">(</mo><mtable columnalign="center"><mtr><mtd style="padding-left:0em;padding-right:0em;"><mn>1</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:0em;"><mn>2</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:0em;"><mn>3</mn></mtd></mtr></mtable><mo fence="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\begin{pmatrix}1\\2\\3\end{pmatrix}</annotation><annotation encoding="application/x-else-notation">vec(1;2;3)</annotation><annotation encoding="text/plain">vec(1;2;3)</annotation></semantics></math></td>
-<td>\begin{pmatrix}1\2\3\end{pmatrix}</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="vec(1;2;3)" data-latex-source="\begin{pmatrix}1\\2\\3\end{pmatrix}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo fence="true" form="prefix">(</mo><mtable><mtr><mtd style="padding-left:0em;padding-right:0em;"><mn>1</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:0em;"><mn>2</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:0em;"><mn>3</mn></mtd></mtr></mtable><mo fence="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\begin{pmatrix}1\\2\\3\end{pmatrix}</annotation><annotation encoding="application/x-else-notation">vec(1;2;3)</annotation><annotation encoding="text/plain">vec(1;2;3)</annotation></semantics></math></td>
+<td>\begin{pmatrix}1\\2\\3\end{pmatrix}</td>
 </tr>
 <tr>
 <td>Named vector</td>
 <td>vec(p)=vec(x;y;z-3)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="vec(p)=vec(x;y;z-3)" data-latex-source="\vec{p} = \begin{pmatrix}x\\y\\z - 3\end{pmatrix}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mover><mi>p</mi><mo stretchy="false" style="transform:scale(0.75) translate(10%, 30%);">→</mo></mover><mo>=</mo><mrow><mo fence="true" form="prefix">(</mo><mtable columnalign="center"><mtr><mtd style="padding-left:0em;padding-right:0em;"><mi>x</mi></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:0em;"><mi>y</mi></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:0em;"><mrow><mi>z</mi><mo>−</mo><mn>3</mn></mrow></mtd></mtr></mtable><mo fence="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\vec{p} = \begin{pmatrix}x\\y\\z - 3\end{pmatrix}</annotation><annotation encoding="application/x-else-notation">vec(p)=vec(x;y;z-3)</annotation><annotation encoding="text/plain">vec(p)=vec(x;y;z-3)</annotation></semantics></math></td>
-<td>\vec{p} = \begin{pmatrix}x\y\z - 3\end{pmatrix}</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="vec(p)=vec(x;y;z-3)" data-latex-source="\vec{p} = \begin{pmatrix}x\\y\\z - 3\end{pmatrix}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mover><mi>p</mi><mo stretchy="false" class="tml-vec chr-med wbk-med-vec">→</mo></mover><mo>=</mo><mrow><mo fence="true" form="prefix">(</mo><mtable><mtr><mtd style="padding-left:0em;padding-right:0em;"><mi>x</mi></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:0em;"><mi>y</mi></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:0em;"><mrow><mi>z</mi><mo>−</mo><mn>3</mn></mrow></mtd></mtr></mtable><mo fence="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\vec{p} = \begin{pmatrix}x\\y\\z - 3\end{pmatrix}</annotation><annotation encoding="application/x-else-notation">vec(p)=vec(x;y;z-3)</annotation><annotation encoding="text/plain">vec(p)=vec(x;y;z-3)</annotation></semantics></math></td>
+<td>\vec{p} = \begin{pmatrix}x\\y\\z - 3\end{pmatrix}</td>
 </tr>
 <tr>
 <td>Matrix</td>
 <td>mat((a;b)(c;d))</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="mat((a;b)(c;d))" data-latex-source="\begin{pmatrix}a &amp; b\\ c &amp; d\end{pmatrix}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo fence="true" form="prefix">(</mo><mtable columnalign="center center"><mtr><mtd style="padding-left:0em;"><mi>a</mi></mtd><mtd style="padding-right:0em;"><mi>b</mi></mtd></mtr><mtr><mtd style="padding-left:0em;"><mi>c</mi></mtd><mtd style="padding-right:0em;"><mi>d</mi></mtd></mtr></mtable><mo fence="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\begin{pmatrix}a &amp; b\\ c &amp; d\end{pmatrix}</annotation><annotation encoding="application/x-else-notation">mat((a;b)(c;d))</annotation><annotation encoding="text/plain">mat((a;b)(c;d))</annotation></semantics></math></td>
-<td>\begin{pmatrix}a &amp; b\ c &amp; d\end{pmatrix}</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="mat((a;b)(c;d))" data-latex-source="\begin{pmatrix}a &amp; b\\ c &amp; d\end{pmatrix}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo fence="true" form="prefix">(</mo><mtable><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mi>a</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mi>b</mi></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mi>c</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mi>d</mi></mtd></mtr></mtable><mo fence="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\begin{pmatrix}a &amp; b\\ c &amp; d\end{pmatrix}</annotation><annotation encoding="application/x-else-notation">mat((a;b)(c;d))</annotation><annotation encoding="text/plain">mat((a;b)(c;d))</annotation></semantics></math></td>
+<td>\begin{pmatrix}a &amp; b\\ c &amp; d\end{pmatrix}</td>
 </tr>
 <tr>
 <td>Augmented matrix</td>
 <td>mat((a;b::c)(d;e::f))</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="mat((a;b::c)(d;e::f))" data-latex-source="\left(\begin{array}{cc|c}a &amp; b &amp; c\\ d &amp; e &amp; f\end{array}\right)" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo fence="true" form="prefix">(</mo><mtable columnalign="center center center"><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;"><mi>a</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mi>b</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:0pt;"><mi>c</mi></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;"><mi>d</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mi mathvariant="normal">e</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:0pt;"><mi>f</mi></mtd></mtr></mtable><mo fence="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\left(\begin{array}{cc|c}a &amp; b &amp; c\\ d &amp; e &amp; f\end{array}\right)</annotation><annotation encoding="application/x-else-notation">mat((a;b::c)(d;e::f))</annotation><annotation encoding="text/plain">mat((a;b::c)(d;e::f))</annotation></semantics></math></td>
-<td>\left(\begin{array}{cc|c}a &amp; b &amp; c\ d &amp; e &amp; f\end{array}\right)</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="mat((a;b::c)(d;e::f))" data-latex-source="\left(\begin{array}{cc|c}a &amp; b &amp; c\\ d &amp; e &amp; f\end{array}\right)" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo fence="true" form="prefix">(</mo><mtable><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;"><mi>a</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mi>b</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:0pt;"><mi>c</mi></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;"><mi>d</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mi mathvariant="normal">e</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:0pt;"><mi>f</mi></mtd></mtr></mtable><mo fence="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\left(\begin{array}{cc|c}a &amp; b &amp; c\\ d &amp; e &amp; f\end{array}\right)</annotation><annotation encoding="application/x-else-notation">mat((a;b::c)(d;e::f))</annotation><annotation encoding="text/plain">mat((a;b::c)(d;e::f))</annotation></semantics></math></td>
+<td>\left(\begin{array}{cc|c}a &amp; b &amp; c\\ d &amp; e &amp; f\end{array}\right)</td>
 </tr>
 <tr>
 <td>Matrix with dots</td>
 <td>mat((a_11;...;a_1n)(vdots;ddots;vdots)(a_m1;...;a_mn))</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="mat((a_11;...;a_1n)(vdots;ddots;vdots)(a_m1;...;a_mn))" data-latex-source="\begin{pmatrix}a_{11} &amp; \ldots &amp; a_{1n}\\ \vdots &amp; \ddots &amp; \vdots\\ a_{m1} &amp; \ldots &amp; a_{mn}\end{pmatrix}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo fence="true" form="prefix">(</mo><mtable columnalign="center center center"><mtr><mtd style="padding-left:0em;"><msub><mi>a</mi><mn>11</mn></msub></mtd><mtd><mo>…</mo></mtd><mtd style="padding-right:0em;"><msub><mi>a</mi><mrow><mn>1</mn><mi>n</mi></mrow></msub></mtd></mtr><mtr><mtd style="padding-left:0em;"><mrow><mi>⋮</mi><mspace width="0pt" height="14.944pt"/></mrow></mtd><mtd><mo>⋱</mo></mtd><mtd style="padding-right:0em;"><mrow><mi>⋮</mi><mspace width="0pt" height="14.944pt"/></mrow></mtd></mtr><mtr><mtd style="padding-left:0em;"><msub><mi>a</mi><mrow><mi>m</mi><mn>1</mn></mrow></msub></mtd><mtd><mo>…</mo></mtd><mtd style="padding-right:0em;"><msub><mi>a</mi><mrow><mi>m</mi><mi>n</mi></mrow></msub></mtd></mtr></mtable><mo fence="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\begin{pmatrix}a_{11} &amp; \ldots &amp; a_{1n}\\ \vdots &amp; \ddots &amp; \vdots\\ a_{m1} &amp; \ldots &amp; a_{mn}\end{pmatrix}</annotation><annotation encoding="application/x-else-notation">mat((a_11;...;a_1n)(vdots;ddots;vdots)(a_m1;...;a_mn))</annotation><annotation encoding="text/plain">mat((a_11;...;a_1n)(vdots;ddots;vdots)(a_m1;...;a_mn))</annotation></semantics></math></td>
-<td>\begin{pmatrix}a_{11} &amp; \ldots &amp; a_{1n}\ \vdots &amp; \ddots &amp; \vdots\ a_{m1} &amp; \ldots &amp; a_{mn}\end{pmatrix}</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="mat((a_11;...;a_1n)(vdots;ddots;vdots)(a_m1;...;a_mn))" data-latex-source="\begin{pmatrix}a_{11} &amp; \ldots &amp; a_{1n}\\ \vdots &amp; \ddots &amp; \vdots\\ a_{m1} &amp; \ldots &amp; a_{mn}\end{pmatrix}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo fence="true" form="prefix">(</mo><mtable><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><msub><mi>a</mi><mn>11</mn></msub></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mo>…</mo></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><msub><mi>a</mi><mrow><mn>1</mn><mi>n</mi></mrow></msub></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow><mi>⋮</mi><mspace width="0pt" height="14.944pt"/></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mo>⋱</mo></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mrow><mi>⋮</mi><mspace width="0pt" height="14.944pt"/></mrow></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><msub><mi>a</mi><mrow><mi>m</mi><mn>1</mn></mrow></msub></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mo>…</mo></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><msub><mi>a</mi><mrow><mi>m</mi><mi>n</mi></mrow></msub></mtd></mtr></mtable><mo fence="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\begin{pmatrix}a_{11} &amp; \ldots &amp; a_{1n}\\ \vdots &amp; \ddots &amp; \vdots\\ a_{m1} &amp; \ldots &amp; a_{mn}\end{pmatrix}</annotation><annotation encoding="application/x-else-notation">mat((a_11;...;a_1n)(vdots;ddots;vdots)(a_m1;...;a_mn))</annotation><annotation encoding="text/plain">mat((a_11;...;a_1n)(vdots;ddots;vdots)(a_m1;...;a_mn))</annotation></semantics></math></td>
+<td>\begin{pmatrix}a_{11} &amp; \ldots &amp; a_{1n}\\ \vdots &amp; \ddots &amp; \vdots\\ a_{m1} &amp; \ldots &amp; a_{mn}\end{pmatrix}</td>
 </tr>
 <tr>
 <td>Determinant</td>
@@ -1060,17 +1094,18 @@
 <tr>
 <td>Vector arrow</td>
 <td>vec(a)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="vec(a)" data-latex-source="\vec{a}" translate="no" lang="en" xml:lang="en"><semantics><mover><mi>a</mi><mo stretchy="false" style="transform:scale(0.75) translate(10%, 30%);">→</mo></mover><annotation encoding="application/x-tex">\vec{a}</annotation><annotation encoding="application/x-else-notation">vec(a)</annotation><annotation encoding="text/plain">vec(a)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="vec(a)" data-latex-source="\vec{a}" translate="no" lang="en" xml:lang="en"><semantics><mover><mi>a</mi><mo stretchy="false" class="tml-vec wbk-vec">→</mo></mover><annotation encoding="application/x-tex">\vec{a}</annotation><annotation encoding="application/x-else-notation">vec(a)</annotation><annotation encoding="text/plain">vec(a)</annotation></semantics></math></td>
 <td>\vec{a}</td>
 </tr>
 <tr>
 <td>Vector product</td>
 <td>vec(a) xx vec(b)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="vec(a) xx vec(b)" data-latex-source="\vec{a} \times \vec{b}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mover><mi>a</mi><mo stretchy="false" style="transform:scale(0.75) translate(10%, 30%);">→</mo></mover><mo>×</mo><mover><mi>b</mi><mo stretchy="false" style="transform:scale(0.75) translate(10%, 30%);">→</mo></mover></mrow><annotation encoding="application/x-tex">\vec{a} \times \vec{b}</annotation><annotation encoding="application/x-else-notation">vec(a) xx vec(b)</annotation><annotation encoding="text/plain">vec(a) xx vec(b)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="vec(a) xx vec(b)" data-latex-source="\vec{a} \times \vec{b}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mover><mi>a</mi><mo stretchy="false" class="tml-vec wbk-vec">→</mo></mover><mo>×</mo><mover><mi>b</mi><mo stretchy="false" class="tml-vec wbk-vec">→</mo></mover></mrow><annotation encoding="application/x-tex">\vec{a} \times \vec{b}</annotation><annotation encoding="application/x-else-notation">vec(a) xx vec(b)</annotation><annotation encoding="text/plain">vec(a) xx vec(b)</annotation></semantics></math></td>
 <td>\vec{a} \times \vec{b}</td>
 </tr>
 </tbody></table>
 <h3 id="stochastics">Stochastics</h3>
+<p>In the distributions d stands for single probability or density, c for cumulative, q for quantile. λ is written ~l for short, because lambda denotes the mapping.</p>
 <table>
 <thead>
 <tr>
@@ -1101,25 +1136,25 @@
 <tr>
 <td>Probability</td>
 <td>P(X &lt;= k)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="P(X &lt;= k)" data-latex-source="\mathrm{P}(X \le  k)" translate="no" lang="en" xml:lang="en"><semantics><mrow><mrow><mi mathvariant="normal">P</mi></mrow><mo form="prefix" stretchy="false">(</mo><mi>X</mi><mo>≤</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{P}(X \le  k)</annotation><annotation encoding="application/x-else-notation">P(X &lt;= k)</annotation><annotation encoding="text/plain">P(X &lt;= k)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="P(X &lt;= k)" data-latex-source="\mathrm{P}(X \le  k)" translate="no" lang="en" xml:lang="en"><semantics><mrow><mpadded lspace="0"><mi mathvariant="normal">P</mi></mpadded><mo form="prefix" stretchy="false">(</mo><mi>X</mi><mo>≤</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{P}(X \le  k)</annotation><annotation encoding="application/x-else-notation">P(X &lt;= k)</annotation><annotation encoding="text/plain">P(X &lt;= k)</annotation></semantics></math></td>
 <td>\mathrm{P}(X \le k)</td>
 </tr>
 <tr>
 <td>Conditional probability</td>
 <td>P(A | B)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="P(A \| B)" data-latex-source="\mathrm{P}(A \mid B)" translate="no" lang="en" xml:lang="en"><semantics><mrow><mrow><mi mathvariant="normal">P</mi></mrow><mo form="prefix" stretchy="false">(</mo><mi>A</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>B</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{P}(A \mid B)</annotation><annotation encoding="application/x-else-notation">P(A \| B)</annotation><annotation encoding="text/plain">P(A \| B)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="P(A | B)" data-latex-source="\mathrm{P}(A \mid B)" translate="no" lang="en" xml:lang="en"><semantics><mrow><mpadded lspace="0"><mi mathvariant="normal">P</mi></mpadded><mo form="prefix" stretchy="false">(</mo><mi>A</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>B</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{P}(A \mid B)</annotation><annotation encoding="application/x-else-notation">P(A | B)</annotation><annotation encoding="text/plain">P(A | B)</annotation></semantics></math></td>
 <td>\mathrm{P}(A \mid B)</td>
 </tr>
 <tr>
 <td>Conditional probability (IQB form)</td>
 <td>P_A(B)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="P_A(B)" data-latex-source="\mathrm{P}_{A}(B)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msub><mrow><mi mathvariant="normal">P</mi></mrow><mi>A</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>B</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{P}_{A}(B)</annotation><annotation encoding="application/x-else-notation">P_A(B)</annotation><annotation encoding="text/plain">P_A(B)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="P_A(B)" data-latex-source="\mathrm{P}_{A}(B)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msub><mpadded lspace="0"><mi mathvariant="normal">P</mi></mpadded><mi>A</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>B</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{P}_{A}(B)</annotation><annotation encoding="application/x-else-notation">P_A(B)</annotation><annotation encoding="text/plain">P_A(B)</annotation></semantics></math></td>
 <td>\mathrm{P}_{A}(B)</td>
 </tr>
 <tr>
 <td>Binomial distribution (IQB form)</td>
 <td>P_p^n(X = k)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="P_p^n(X = k)" data-latex-source="\mathrm{P}_{p}^{n}(X = k)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msubsup><mrow><mi mathvariant="normal">P</mi></mrow><mi>p</mi><mi>n</mi></msubsup><mo form="prefix" stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{P}_{p}^{n}(X = k)</annotation><annotation encoding="application/x-else-notation">P_p^n(X = k)</annotation><annotation encoding="text/plain">P_p^n(X = k)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="P_p^n(X = k)" data-latex-source="\mathrm{P}_{p}^{n}(X = k)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msubsup><mpadded lspace="0"><mi mathvariant="normal">P</mi></mpadded><mi>p</mi><mi>n</mi></msubsup><mo form="prefix" stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{P}_{p}^{n}(X = k)</annotation><annotation encoding="application/x-else-notation">P_p^n(X = k)</annotation><annotation encoding="text/plain">P_p^n(X = k)</annotation></semantics></math></td>
 <td>\mathrm{P}_{p}^{n}(X = k)</td>
 </tr>
 <tr>
@@ -1225,8 +1260,6 @@
 <td>\operatorname{frequency}(\operatorname{rand}(n; k); w)</td>
 </tr>
 </tbody></table>
-<p>binom(n;k) is exclusively the binomial coefficient (alias: binco). The distributions carry a prefix: d = single probability or density, c = cumulative, q = quantile. For λ use the short form ~l, because lambda denotes the mapping.</p>
-<p>The P of probability is upright, also with a subscript. It stays italic where no probability operator is meant: for point names with coordinates, P(1|2), and for functions with a small argument, P(t).</p>
 <h3 id="sets-logic">Sets &amp; logic</h3>
 <table>
 <thead>
@@ -1241,19 +1274,19 @@
 <td>Set</td>
 <td>set(1;2;3;4)</td>
 <td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="set(1;2;3;4)" data-latex-source="\{1; 2; 3; 4\}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo form="prefix" stretchy="false">{</mo><mn>1</mn><mo separator="true">;</mo><mn>2</mn><mo separator="true">;</mo><mn>3</mn><mo separator="true">;</mo><mn>4</mn><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{1; 2; 3; 4\}</annotation><annotation encoding="application/x-else-notation">set(1;2;3;4)</annotation><annotation encoding="text/plain">set(1;2;3;4)</annotation></semantics></math></td>
-<td>{1; 2; 3; 4}</td>
+<td>\{1; 2; 3; 4\}</td>
 </tr>
 <tr>
 <td>Set (short notation)</td>
 <td>{1;2;3}</td>
 <td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="{1;2;3}" data-latex-source="\{1; 2; 3\}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo form="prefix" stretchy="false">{</mo><mn>1</mn><mo separator="true">;</mo><mn>2</mn><mo separator="true">;</mo><mn>3</mn><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{1; 2; 3\}</annotation><annotation encoding="application/x-else-notation">{1;2;3}</annotation><annotation encoding="text/plain">{1;2;3}</annotation></semantics></math></td>
-<td>{1; 2; 3}</td>
+<td>\{1; 2; 3\}</td>
 </tr>
 <tr>
 <td>Set with condition</td>
 <td>set(x::&quot;x is prime&quot;)</td>
 <td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="set(x::&quot;x is prime&quot;)" data-latex-source="\{x\mid \text{x is prime}\}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo form="prefix" stretchy="false">{</mo><mi>x</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mtext>x is prime</mtext><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{x\mid \text{x is prime}\}</annotation><annotation encoding="application/x-else-notation">set(x::"x is prime")</annotation><annotation encoding="text/plain">set(x::"x is prime")</annotation></semantics></math></td>
-<td>{x\mid \text{x is prime}}</td>
+<td>\{x\mid \text{x is prime}\}</td>
 </tr>
 <tr>
 <td>Element of</td>
@@ -1370,7 +1403,6 @@
 <td>p \Rightarrow \neg q</td>
 </tr>
 </tbody></table>
-<p>cc(L) sets a Latin letter in script, as in ASCIIMath, for example for the Laplace transform cc(L)(f). In German Marburg maths braille it is preceded by dot 5, the announcement of a special typographic distinction (BSKDL Mathematikschrift 2015, 3.4); in braille print a transcriber&#39;s note before the first formula with a script letter explains it. If an ordinary letter stands directly next to it (a cc(L)) or the script letter is in a subscript or exponent, the formula is not transcribed, because the rules name no sign for that. not may follow every arrow and every relation: p =&gt; not q, p &lt;=&gt; not q, p and not q.</p>
 <h3 id="number-sets">Number sets</h3>
 <table>
 <thead>
@@ -1489,9 +1521,8 @@
 <td>[0; \infty[</td>
 </tr>
 </tbody></table>
-<p>The semicolon stands between the bounds, in the input and in the typeset formula. The comma is the decimal sign here, so it does not separate bounds: [0,5; 1,5].</p>
-<p>With the decimal point number format the comma separates the bounds, as is usual internationally: [0.5, 1.5].</p>
 <h3 id="geometry">Geometry</h3>
+<p>After a function the prime is the derivative, f&#39;(x); after a point or line it is the image of a mapping, A&#39;(3|4).</p>
 <table>
 <thead>
 <tr>
@@ -1517,24 +1548,24 @@
 <td>Angle</td>
 <td>angle(BAC)</td>
 <td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="angle(BAC)" data-latex-source="\angle\,BAC" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>∠</mi><mspace width="0.1667em"/><mi>B</mi><mi>A</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">\angle\,BAC</annotation><annotation encoding="application/x-else-notation">angle(BAC)</annotation><annotation encoding="text/plain">angle(BAC)</annotation></semantics></math></td>
-<td>\angle,BAC</td>
+<td>\angle\,BAC</td>
 </tr>
 <tr>
 <td>Parallel</td>
 <td>g || h</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="g \|\| h" data-latex-source="g \parallel  h" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>g</mi><mo>∥</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">g \parallel  h</annotation><annotation encoding="application/x-else-notation">g \|\| h</annotation><annotation encoding="text/plain">g \|\| h</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="g || h" data-latex-source="g \parallel  h" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>g</mi><mo>∥</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">g \parallel  h</annotation><annotation encoding="application/x-else-notation">g || h</annotation><annotation encoding="text/plain">g || h</annotation></semantics></math></td>
 <td>g \parallel h</td>
 </tr>
 <tr>
 <td>Not parallel</td>
 <td>g !|| h</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="g !\|\| h" data-latex-source="g \nparallel  h" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>g</mi><mo>∦</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">g \nparallel  h</annotation><annotation encoding="application/x-else-notation">g !\|\| h</annotation><annotation encoding="text/plain">g !\|\| h</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="g !|| h" data-latex-source="g \nparallel  h" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>g</mi><mo>∦</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">g \nparallel  h</annotation><annotation encoding="application/x-else-notation">g !|| h</annotation><annotation encoding="text/plain">g !|| h</annotation></semantics></math></td>
 <td>g \nparallel h</td>
 </tr>
 <tr>
 <td>Perpendicular</td>
-<td>g <em>|</em> h</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="g _\|_ h" data-latex-source="g \perp  h" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>g</mi><mo>⟂</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">g \perp  h</annotation><annotation encoding="application/x-else-notation">g _\|_ h</annotation><annotation encoding="text/plain">g _\|_ h</annotation></semantics></math></td>
+<td>g _|_ h</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="g _|_ h" data-latex-source="g \perp  h" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>g</mi><mo>⟂</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">g \perp  h</annotation><annotation encoding="application/x-else-notation">g _|_ h</annotation><annotation encoding="text/plain">g _|_ h</annotation></semantics></math></td>
 <td>g \perp h</td>
 </tr>
 <tr>
@@ -1546,71 +1577,70 @@
 <tr>
 <td>Point (2D)</td>
 <td>P(1|2)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="P(1\|2)" data-latex-source="P(1 \mid 2)" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>P</mi><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>2</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(1 \mid 2)</annotation><annotation encoding="application/x-else-notation">P(1\|2)</annotation><annotation encoding="text/plain">P(1\|2)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="P(1|2)" data-latex-source="P(1 \mid 2)" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>P</mi><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>2</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(1 \mid 2)</annotation><annotation encoding="application/x-else-notation">P(1|2)</annotation><annotation encoding="text/plain">P(1|2)</annotation></semantics></math></td>
 <td>P(1 \mid 2)</td>
 </tr>
 <tr>
 <td>Point (3D)</td>
 <td>P(1|2|3)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="P(1\|2\|3)" data-latex-source="P(1 \mid 2 \mid 3)" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>P</mi><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>2</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(1 \mid 2 \mid 3)</annotation><annotation encoding="application/x-else-notation">P(1\|2\|3)</annotation><annotation encoding="text/plain">P(1\|2\|3)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="P(1|2|3)" data-latex-source="P(1 \mid 2 \mid 3)" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>P</mi><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>2</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(1 \mid 2 \mid 3)</annotation><annotation encoding="application/x-else-notation">P(1|2|3)</annotation><annotation encoding="text/plain">P(1|2|3)</annotation></semantics></math></td>
 <td>P(1 \mid 2 \mid 3)</td>
 </tr>
 <tr>
 <td>Unnamed point (3D)</td>
 <td>(1|2|3)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="(1\|2\|3)" data-latex-source="(1 \mid 2 \mid 3)" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>2</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1 \mid 2 \mid 3)</annotation><annotation encoding="application/x-else-notation">(1\|2\|3)</annotation><annotation encoding="text/plain">(1\|2\|3)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="(1|2|3)" data-latex-source="(1 \mid 2 \mid 3)" translate="no" lang="en" xml:lang="en"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>2</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1 \mid 2 \mid 3)</annotation><annotation encoding="application/x-else-notation">(1|2|3)</annotation><annotation encoding="text/plain">(1|2|3)</annotation></semantics></math></td>
 <td>(1 \mid 2 \mid 3)</td>
 </tr>
 <tr>
 <td>Point with subscript</td>
 <td>S_(12)(0|-3|0)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="S_(12)(0\|-3\|0)" data-latex-source="S_{12}(0 \mid -3 \mid 0)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msub><mi>S</mi><mn>12</mn></msub><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mo form="prefix" stretchy="false">−</mo><mn>3</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S_{12}(0 \mid -3 \mid 0)</annotation><annotation encoding="application/x-else-notation">S_(12)(0\|-3\|0)</annotation><annotation encoding="text/plain">S_(12)(0\|-3\|0)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="S_(12)(0|-3|0)" data-latex-source="S_{12}(0 \mid -3 \mid 0)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msub><mi>S</mi><mn>12</mn></msub><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mo form="prefix" stretchy="false">−</mo><mn>3</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S_{12}(0 \mid -3 \mid 0)</annotation><annotation encoding="application/x-else-notation">S_(12)(0|-3|0)</annotation><annotation encoding="text/plain">S_(12)(0|-3|0)</annotation></semantics></math></td>
 <td>S_{12}(0 \mid -3 \mid 0)</td>
 </tr>
 <tr>
 <td>Image point (reflection, projection)</td>
 <td>A&#39;</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="A'" data-latex-source="A'" translate="no" lang="en" xml:lang="en"><semantics><msup><mi>A</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><annotation encoding="application/x-tex">A'</annotation><annotation encoding="application/x-else-notation">A'</annotation><annotation encoding="text/plain">A'</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="A'" data-latex-source="A'" translate="no" lang="en" xml:lang="en"><semantics><msup><mi>A</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-lrg-pad">′</mo></msup><annotation encoding="application/x-tex">A'</annotation><annotation encoding="application/x-else-notation">A'</annotation><annotation encoding="text/plain">A'</annotation></semantics></math></td>
 <td>A&#39;</td>
 </tr>
 <tr>
 <td>Second image</td>
 <td>A&#39;&#39;</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="A''" data-latex-source="A''" translate="no" lang="en" xml:lang="en"><semantics><msup><mi>A</mi><mrow><mo lspace="0em" rspace="0em" class="tml-prime">′</mo><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></mrow></msup><annotation encoding="application/x-tex">A''</annotation><annotation encoding="application/x-else-notation">A''</annotation><annotation encoding="text/plain">A''</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="A''" data-latex-source="A''" translate="no" lang="en" xml:lang="en"><semantics><msup><mi>A</mi><mrow class="tml-lrg-pad"><mo lspace="0em" rspace="0em" class="tml-prime">′</mo><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></mrow></msup><annotation encoding="application/x-tex">A''</annotation><annotation encoding="application/x-else-notation">A''</annotation><annotation encoding="text/plain">A''</annotation></semantics></math></td>
 <td>A&#39;&#39;</td>
 </tr>
 <tr>
 <td>Image point with coordinates</td>
 <td>A&#39;(3|4|5)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="A'(3\|4\|5)" data-latex-source="A'(3 \mid 4 \mid 5)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msup><mi>A</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>4</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>5</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A'(3 \mid 4 \mid 5)</annotation><annotation encoding="application/x-else-notation">A'(3\|4\|5)</annotation><annotation encoding="text/plain">A'(3\|4\|5)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="A'(3|4|5)" data-latex-source="A'(3 \mid 4 \mid 5)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msup><mi>A</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-lrg-pad">′</mo></msup><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>4</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>5</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A'(3 \mid 4 \mid 5)</annotation><annotation encoding="application/x-else-notation">A'(3|4|5)</annotation><annotation encoding="text/plain">A'(3|4|5)</annotation></semantics></math></td>
 <td>A&#39;(3 \mid 4 \mid 5)</td>
 </tr>
 <tr>
 <td>Image point with subscript</td>
 <td>A_1&#39;(3|4)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="A_1'(3\|4)" data-latex-source="A_{1}'(3 \mid 4)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msubsup><mi>A</mi><mn>1</mn><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msubsup><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>4</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A_{1}'(3 \mid 4)</annotation><annotation encoding="application/x-else-notation">A_1'(3\|4)</annotation><annotation encoding="text/plain">A_1'(3\|4)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="A_1'(3|4)" data-latex-source="A_{1}'(3 \mid 4)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msubsup><mi>A</mi><mn>1</mn><mo lspace="0em" rspace="0em" class="tml-prime tml-lrg-pad">′</mo></msubsup><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mn>4</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A_{1}'(3 \mid 4)</annotation><annotation encoding="application/x-else-notation">A_1'(3|4)</annotation><annotation encoding="text/plain">A_1'(3|4)</annotation></semantics></math></td>
 <td>A_{1}&#39;(3 \mid 4)</td>
 </tr>
 <tr>
 <td>Image triangle</td>
 <td>A&#39;B&#39;C&#39;</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="A'B'C'" data-latex-source="A'B'C'" translate="no" lang="en" xml:lang="en"><semantics><mrow><msup><mi>A</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><msup><mi>B</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><msup><mi>C</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></mrow><annotation encoding="application/x-tex">A'B'C'</annotation><annotation encoding="application/x-else-notation">A'B'C'</annotation><annotation encoding="text/plain">A'B'C'</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="A'B'C'" data-latex-source="A'B'C'" translate="no" lang="en" xml:lang="en"><semantics><mrow><msup><mi>A</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-lrg-pad">′</mo></msup><msup><mi>B</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><msup><mi>C</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></mrow><annotation encoding="application/x-tex">A'B'C'</annotation><annotation encoding="application/x-else-notation">A'B'C'</annotation><annotation encoding="text/plain">A'B'C'</annotation></semantics></math></td>
 <td>A&#39;B&#39;C&#39;</td>
 </tr>
 <tr>
 <td>Image line</td>
 <td>g&#39;</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="g'" data-latex-source="g'" translate="no" lang="en" xml:lang="en"><semantics><msup><mi>g</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><annotation encoding="application/x-tex">g'</annotation><annotation encoding="application/x-else-notation">g'</annotation><annotation encoding="text/plain">g'</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="g'" data-latex-source="g'" translate="no" lang="en" xml:lang="en"><semantics><msup><mi>g</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><annotation encoding="application/x-tex">g'</annotation><annotation encoding="application/x-else-notation">g'</annotation><annotation encoding="text/plain">g'</annotation></semantics></math></td>
 <td>g&#39;</td>
 </tr>
 <tr>
 <td>Parametric line</td>
 <td>L=set(vec(0,8+0,4*t;0,2+0,6*t;t)::t in RR)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="L=set(vec(0,8+0,4*t;0,2+0,6*t;t)::t in RR)" data-latex-source="L = \{\begin{pmatrix}0{,}8 + 0{,}4 \cdot t\\0{,}2 + 0{,}6 \cdot t\\t\end{pmatrix}\mid t \in \mathbb{R}\}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>L</mi><mo>=</mo><mo form="prefix" stretchy="false">{</mo><mrow><mo fence="true" form="prefix">(</mo><mtable columnalign="center"><mtr><mtd style="padding-left:0em;padding-right:0em;"><mrow><mn>0,8</mn><mo>+</mo><mn>0,4</mn><mo>⋅</mo><mi>t</mi></mrow></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:0em;"><mrow><mn>0,2</mn><mo>+</mo><mn>0,6</mn><mo>⋅</mo><mi>t</mi></mrow></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:0em;"><mi>t</mi></mtd></mtr></mtable><mo fence="true" form="postfix">)</mo></mrow><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>t</mi><mo>∈</mo><mi>ℝ</mi><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">L = \{\begin{pmatrix}0{,}8 + 0{,}4 \cdot t\\0{,}2 + 0{,}6 \cdot t\\t\end{pmatrix}\mid t \in \mathbb{R}\}</annotation><annotation encoding="application/x-else-notation">L=set(vec(0,8+0,4*t;0,2+0,6*t;t)::t in RR)</annotation><annotation encoding="text/plain">L=set(vec(0,8+0,4*t;0,2+0,6*t;t)::t in RR)</annotation></semantics></math></td>
-<td>L = {\begin{pmatrix}0{,}8 + 0{,}4 \cdot t\0{,}2 + 0{,}6 \cdot t\t\end{pmatrix}\mid t \in \mathbb{R}}</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="L=set(vec(0,8+0,4*t;0,2+0,6*t;t)::t in RR)" data-latex-source="L = \{\begin{pmatrix}0{,}8 + 0{,}4 \cdot t\\0{,}2 + 0{,}6 \cdot t\\t\end{pmatrix}\mid t \in \mathbb{R}\}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>L</mi><mo>=</mo><mo form="prefix" stretchy="false">{</mo><mrow><mo fence="true" form="prefix">(</mo><mtable><mtr><mtd style="padding-left:0em;padding-right:0em;"><mrow><mn>0,8</mn><mo>+</mo><mn>0,4</mn><mo>⋅</mo><mi>t</mi></mrow></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:0em;"><mrow><mn>0,2</mn><mo>+</mo><mn>0,6</mn><mo>⋅</mo><mi>t</mi></mrow></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:0em;"><mi>t</mi></mtd></mtr></mtable><mo fence="true" form="postfix">)</mo></mrow><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>t</mi><mo>∈</mo><mi>ℝ</mi><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">L = \{\begin{pmatrix}0{,}8 + 0{,}4 \cdot t\\0{,}2 + 0{,}6 \cdot t\\t\end{pmatrix}\mid t \in \mathbb{R}\}</annotation><annotation encoding="application/x-else-notation">L=set(vec(0,8+0,4*t;0,2+0,6*t;t)::t in RR)</annotation><annotation encoding="text/plain">L=set(vec(0,8+0,4*t;0,2+0,6*t;t)::t in RR)</annotation></semantics></math></td>
+<td>L = \{\begin{pmatrix}0{,}8 + 0{,}4 \cdot t\\0{,}2 + 0{,}6 \cdot t\\t\end{pmatrix}\mid t \in \mathbb{R}\}</td>
 </tr>
 </tbody></table>
-<p>The prime after a function name is the derivative; after a point, line or plane name it is the image of a mapping: f&#39;(x) as opposed to A&#39;(3|4). Typographic apostrophes from Word and the prime character are read like the straight apostrophe.</p>
 <h3 id="complex-numbers">Complex numbers</h3>
 <table>
 <thead>
@@ -1624,17 +1654,18 @@
 <tbody><tr>
 <td>Complex conjugate</td>
 <td>conj(z)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="conj(z)" data-latex-source="\bar{z}" translate="no" lang="en" xml:lang="en"><semantics><mover><mi>z</mi><mo stretchy="false" class="tml-xshift" style="math-style:normal;math-depth:0;">‾</mo></mover><annotation encoding="application/x-tex">\bar{z}</annotation><annotation encoding="application/x-else-notation">conj(z)</annotation><annotation encoding="text/plain">conj(z)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="conj(z)" data-latex-source="\bar{z}" translate="no" lang="en" xml:lang="en"><semantics><mover><mi>z</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">‾</mo></mover><annotation encoding="application/x-tex">\bar{z}</annotation><annotation encoding="application/x-else-notation">conj(z)</annotation><annotation encoding="text/plain">conj(z)</annotation></semantics></math></td>
 <td>\bar{z}</td>
 </tr>
 <tr>
 <td>Complex conjugate (star)</td>
 <td>z^*</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="z^*" data-latex-source="z^{\ast}" translate="no" lang="en" xml:lang="en"><semantics><msup><mi>z</mi><mo lspace="0em" rspace="0em">∗</mo></msup><annotation encoding="application/x-tex">z^{\ast}</annotation><annotation encoding="application/x-else-notation">z^*</annotation><annotation encoding="text/plain">z^*</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="z^*" data-latex-source="z^{\ast}" translate="no" lang="en" xml:lang="en"><semantics><msup><mi>z</mi><mo lspace="0em" rspace="0em" class="tml-sml-pad">∗</mo></msup><annotation encoding="application/x-tex">z^{\ast}</annotation><annotation encoding="application/x-else-notation">z^*</annotation><annotation encoding="text/plain">z^*</annotation></semantics></math></td>
 <td>z^{\ast}</td>
 </tr>
 </tbody></table>
 <h3 id="text-in-formulas">Text in formulas</h3>
+<p>A question mark in a formula is a gap to fill in.</p>
 <table>
 <thead>
 <tr>
@@ -1654,7 +1685,7 @@
 <td>Text inserted in a formula</td>
 <td>x in RR &quot;with&quot; x &gt; 0</td>
 <td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="x in RR &quot;with&quot; x &gt; 0" data-latex-source="x \in \mathbb{R}\;\text{with}\;x &gt; 0" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>ℝ</mi><mspace width="0.2778em"/><mtext>with</mtext><mspace width="0.2778em"/><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \in \mathbb{R}\;\text{with}\;x &gt; 0</annotation><annotation encoding="application/x-else-notation">x in RR "with" x &gt; 0</annotation><annotation encoding="text/plain">x in RR "with" x &gt; 0</annotation></semantics></math></td>
-<td>x \in \mathbb{R};\text{with};x &gt; 0</td>
+<td>x \in \mathbb{R}\;\text{with}\;x &gt; 0</td>
 </tr>
 <tr>
 <td>Gap (set in red)</td>
@@ -1665,11 +1696,10 @@
 <tr>
 <td>Gap in an exponent</td>
 <td>x^(5*?)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="x^(5*?)" data-latex-source="x^{5 \cdot \class{else-gap}{\text{?}}}" translate="no" lang="en" xml:lang="en"><semantics><msup><mi>x</mi><mrow><mn>5</mn><mo>⋅</mo><mtext class="else-gap">?</mtext></mrow></msup><annotation encoding="application/x-tex">x^{5 \cdot \class{else-gap}{\text{?}}}</annotation><annotation encoding="application/x-else-notation">x^(5*?)</annotation><annotation encoding="text/plain">x^(5*?)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="x^(5*?)" data-latex-source="x^{5 \cdot \class{else-gap}{\text{?}}}" translate="no" lang="en" xml:lang="en"><semantics><msup><mi>x</mi><mrow class="tml-sml-pad"><mn>5</mn><mo>⋅</mo><mtext class="else-gap">?</mtext></mrow></msup><annotation encoding="application/x-tex">x^{5 \cdot \class{else-gap}{\text{?}}}</annotation><annotation encoding="application/x-else-notation">x^(5*?)</annotation><annotation encoding="text/plain">x^(5*?)</annotation></semantics></math></td>
 <td>x^{5 \cdot \class{else-gap}{\text{?}}}</td>
 </tr>
 </tbody></table>
-<p>In a formula the question mark is always a gap. Speech output says &quot;question mark&quot;, the braille print uses the full cell and explains it in a transcriber&#39;s note. In running text ? is a punctuation mark; there you write the gap in italics: _?_. The former spellings _xxx_ and _..._ and boxes such as □ are no longer gaps in formulas and are rejected with a hint.</p>
 <h3 id="greek-letters">Greek letters</h3>
 <table>
 <thead>
@@ -1701,7 +1731,7 @@
 <tr>
 <td>Greek Ω</td>
 <td>Omega</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="Omega" data-latex-source="\Omega" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">\Omega</annotation><annotation encoding="application/x-else-notation">Omega</annotation><annotation encoding="text/plain">Omega</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="Omega" data-latex-source="\Omega" translate="no" lang="en" xml:lang="en"><semantics><mpadded lspace="0"><mi mathvariant="normal">Ω</mi></mpadded><annotation encoding="application/x-tex">\Omega</annotation><annotation encoding="application/x-else-notation">Omega</annotation><annotation encoding="text/plain">Omega</annotation></semantics></math></td>
 <td>\Omega</td>
 </tr>
 <tr>
@@ -1749,11 +1779,12 @@
 <tr>
 <td>Lambda (short form, upper case)</td>
 <td>~L</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="~L" data-latex-source="\Lambda" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi mathvariant="normal">Λ</mi></mrow><annotation encoding="application/x-tex">\Lambda</annotation><annotation encoding="application/x-else-notation">~L</annotation><annotation encoding="text/plain">~L</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="~L" data-latex-source="\Lambda" translate="no" lang="en" xml:lang="en"><semantics><mpadded lspace="0"><mi mathvariant="normal">Λ</mi></mpadded><annotation encoding="application/x-tex">\Lambda</annotation><annotation encoding="application/x-else-notation">~L</annotation><annotation encoding="text/plain">~L</annotation></semantics></math></td>
 <td>\Lambda</td>
 </tr>
 </tbody></table>
 <h2 id="chemistry">Chemistry</h2>
+<p>Charges with a number go in brackets, charges with a letter in quotation marks.</p>
 <table>
 <thead>
 <tr>
@@ -1778,7 +1809,7 @@
 <tr>
 <td>Chemical ion</td>
 <td>Cl^-</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="Cl^-" data-latex-source="Cl^{-}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>C</mi><msup><mrow><mi>l</mi><mspace width="0.08em"/></mrow><mo lspace="0em" rspace="0em">−</mo></msup></mrow><annotation encoding="application/x-tex">Cl^{-}</annotation><annotation encoding="application/x-else-notation">Cl^-</annotation><annotation encoding="text/plain">Cl^-</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="Cl^-" data-latex-source="Cl^{-}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>C</mi><msup><mrow><mi>l</mi><mspace width="0.08em"/></mrow><mo lspace="0em" rspace="0em" class="tml-med-pad">−</mo></msup></mrow><annotation encoding="application/x-tex">Cl^{-}</annotation><annotation encoding="application/x-else-notation">Cl^-</annotation><annotation encoding="text/plain">Cl^-</annotation></semantics></math></td>
 <td>Cl^{-}</td>
 </tr>
 <tr>
@@ -1790,25 +1821,25 @@
 <tr>
 <td>Chemical ion (complex)</td>
 <td>SO_4^(2-)</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="SO_4^(2-)" data-latex-source="SO_{4}^{2-}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>S</mi><msubsup><mi>O</mi><mn>4</mn><mrow><mn>2</mn><mo lspace="0em" rspace="0em">−</mo></mrow></msubsup></mrow><annotation encoding="application/x-tex">SO_{4}^{2-}</annotation><annotation encoding="application/x-else-notation">SO_4^(2-)</annotation><annotation encoding="text/plain">SO_4^(2-)</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="SO_4^(2-)" data-latex-source="SO_{4}^{2-}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>S</mi><msubsup><mi>O</mi><mn>4</mn><mrow class="tml-med-pad"><mn>2</mn><mo lspace="0em" rspace="0em">−</mo></mrow></msubsup></mrow><annotation encoding="application/x-tex">SO_{4}^{2-}</annotation><annotation encoding="application/x-else-notation">SO_4^(2-)</annotation><annotation encoding="text/plain">SO_4^(2-)</annotation></semantics></math></td>
 <td>SO_{4}^{2-}</td>
 </tr>
 <tr>
 <td>Chemical ion</td>
 <td>H_3O^+</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="H_3O^+" data-latex-source="H_{3}O^{+}" translate="no" lang="en" xml:lang="en"><semantics><mrow><msub><mi>H</mi><mn>3</mn></msub><msup><mi>O</mi><mo lspace="0em" rspace="0em">+</mo></msup></mrow><annotation encoding="application/x-tex">H_{3}O^{+}</annotation><annotation encoding="application/x-else-notation">H_3O^+</annotation><annotation encoding="text/plain">H_3O^+</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="H_3O^+" data-latex-source="H_{3}O^{+}" translate="no" lang="en" xml:lang="en"><semantics><mrow><msub><mi>H</mi><mn>3</mn></msub><msup><mi>O</mi><mo lspace="0em" rspace="0em" class="tml-med-pad">+</mo></msup></mrow><annotation encoding="application/x-tex">H_{3}O^{+}</annotation><annotation encoding="application/x-else-notation">H_3O^+</annotation><annotation encoding="text/plain">H_3O^+</annotation></semantics></math></td>
 <td>H_{3}O^{+}</td>
 </tr>
 <tr>
 <td>Chemical ion</td>
 <td>OH^-</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="OH^-" data-latex-source="OH^{-}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>O</mi><msup><mi>H</mi><mo lspace="0em" rspace="0em">−</mo></msup></mrow><annotation encoding="application/x-tex">OH^{-}</annotation><annotation encoding="application/x-else-notation">OH^-</annotation><annotation encoding="text/plain">OH^-</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="OH^-" data-latex-source="OH^{-}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>O</mi><msup><mi>H</mi><mo lspace="0em" rspace="0em" class="tml-sml-pad">−</mo></msup></mrow><annotation encoding="application/x-tex">OH^{-}</annotation><annotation encoding="application/x-else-notation">OH^-</annotation><annotation encoding="text/plain">OH^-</annotation></semantics></math></td>
 <td>OH^{-}</td>
 </tr>
 <tr>
 <td>Ion with variable charge</td>
 <td>A^&quot;n+&quot;</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="A^&quot;n+&quot;" data-latex-source="A^{\text{n+}}" translate="no" lang="en" xml:lang="en"><semantics><msup><mi>A</mi><mtext>n+</mtext></msup><annotation encoding="application/x-tex">A^{\text{n+}}</annotation><annotation encoding="application/x-else-notation">A^"n+"</annotation><annotation encoding="text/plain">A^"n+"</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="A^&quot;n+&quot;" data-latex-source="A^{\text{n+}}" translate="no" lang="en" xml:lang="en"><semantics><msup><mi>A</mi><mtext class="tml-lrg-pad">n+</mtext></msup><annotation encoding="application/x-tex">A^{\text{n+}}</annotation><annotation encoding="application/x-else-notation">A^"n+"</annotation><annotation encoding="text/plain">A^"n+"</annotation></semantics></math></td>
 <td>A^{\text{n+}}</td>
 </tr>
 <tr>
@@ -1824,10 +1855,9 @@
 <td>a \cdot A + b \cdot B \rightleftharpoons c \cdot C + d \cdot D</td>
 </tr>
 </tbody></table>
-<p>Fixed charge numbers are bracketed, Ca^(2+); variable charge numbers belong in quotation marks, A^&quot;n+&quot; — bracketed they would be a parser error.</p>
 <h2 id="special-cases-advanced-notations">Special cases &amp; advanced notations</h2>
 <h3 id="equivalence-transformations-step-notation">Equivalence transformations (step notation)</h3>
-<p>After an equation a calculation step can be appended with a vertical bar, showing what is applied to both sides – usual when working through rearrangements.</p>
+<p>The calculation step follows a vertical bar, also for example |-3 or |:5.</p>
 <table>
 <thead>
 <tr>
@@ -1840,13 +1870,12 @@
 <tbody><tr>
 <td>Step: take the root</td>
 <td>x=8 |^(1/3)</td>
-<td><code translate="no">x=8 \|^(1/3)</code></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="x=8 |^(1/3)" data-latex-source="x = 8 \quad \mid {}^{\frac{1}{3}}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>x</mi><mo>=</mo><mn>8</mn><mspace width="1em"/><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><msup><mrow/><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><annotation encoding="application/x-tex">x = 8 \quad \mid {}^{\frac{1}{3}}</annotation><annotation encoding="application/x-else-notation">x=8 |^(1/3)</annotation><annotation encoding="text/plain">x=8 |^(1/3)</annotation></semantics></math></td>
 <td>x = 8 \quad \mid {}^{\frac{1}{3}}</td>
 </tr>
 </tbody></table>
-<p>Further operators after the bar are possible in the same way, for example *2, -3, :5, according to the operation in question.</p>
 <h3 id="line-continuation">Line continuation</h3>
-<p>If a line begins directly with a comparison operator, it is read as a continuation of the previous equation – the left-hand side does not have to be repeated:</p>
+<p>A line may begin with the relation sign; there is no need to repeat the left-hand side.</p>
 <table>
 <thead>
 <tr>
@@ -1869,9 +1898,8 @@
 <td>{} \le 5</td>
 </tr>
 </tbody></table>
-<p>Works in the same way with &gt;=, !=, =&gt; and ~~ at the start of a line.</p>
 <h3 id="punctuation-at-the-end-of-a-formula">Punctuation at the end of a formula</h3>
-<p>A single full stop or a single comma at the end of a formula is a punctuation mark of the sentence, attached directly or after a space. It is set after the formula and is not part of the calculation. 3,5 stays a decimal number, three dots stay the ellipsis, the question mark stays the gap.</p>
+<p>A full stop or comma at the end belongs to the sentence, not to the calculation.</p>
 <table>
 <thead>
 <tr>
@@ -1884,7 +1912,7 @@
 <tbody><tr>
 <td>Full stop at the end of a sentence</td>
 <td>f(x) = x^2.</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="f(x) = x^2." data-latex-source="f(x) = x^{2}\mathpunct{.}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>f</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo lspace="0em" rspace="0.1667em">.</mo></mrow><annotation encoding="application/x-tex">f(x) = x^{2}\mathpunct{.}</annotation><annotation encoding="application/x-else-notation">f(x) = x^2.</annotation><annotation encoding="text/plain">f(x) = x^2.</annotation></semantics></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="f(x) = x^2." data-latex-source="f(x) = x^{2}\mathpunct{.}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>f</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo lspace="0em" rspace="0.1667em">.</mo></mrow><annotation encoding="application/x-tex">f(x) = x^{2}\mathpunct{.}</annotation><annotation encoding="application/x-else-notation">f(x) = x^2.</annotation><annotation encoding="text/plain">f(x) = x^2.</annotation></semantics></math></td>
 <td>f(x) = x^{2}\mathpunct{.}</td>
 </tr>
 <tr>
@@ -1895,7 +1923,7 @@
 </tr>
 </tbody></table>
 <h3 id="unit-and-label-suffix">Unit and label suffix</h3>
-<p>An expression in square brackets at the end of a formula attaches a unit or a label:</p>
+<p>Units and numbers go in square brackets at the end.</p>
 <table>
 <thead>
 <tr>
@@ -1908,43 +1936,26 @@
 <tbody><tr>
 <td>Unit (fraction)</td>
 <td>x [kg/m]</td>
-<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="x [kg/m]" data-latex-source="x\,\class{else-unit}{[\mathrm{kg}/\mathrm{m}]}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>x</mi><mspace width="0.1667em"/><mrow class="else-unit"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em" aria-hidden="true">[</mo><mrow><mtext/><mi>kg</mi></mrow><mi>/</mi><mrow><mi mathvariant="normal">m</mi></mrow><mo form="postfix" stretchy="false" lspace="0em" rspace="0em" aria-hidden="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">x\,\class{else-unit}{[\mathrm{kg}/\mathrm{m}]}</annotation><annotation encoding="application/x-else-notation">x [kg/m]</annotation><annotation encoding="text/plain">x [kg/m]</annotation></semantics></math></td>
-<td>x,\class{else-unit}{[\mathrm{kg}/\mathrm{m}]}</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="x [kg/m]" data-latex-source="x\,\class{else-unit}{[\mathrm{kg}/\mathrm{m}]}" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>x</mi><mspace width="0.1667em"/><mrow class="else-unit"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em" aria-hidden="true">[</mo><mpadded lspace="0"><mi>kg</mi></mpadded><mi>/</mi><mpadded lspace="0"><mi mathvariant="normal">m</mi></mpadded><mo form="postfix" stretchy="false" lspace="0em" rspace="0em" aria-hidden="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">x\,\class{else-unit}{[\mathrm{kg}/\mathrm{m}]}</annotation><annotation encoding="application/x-else-notation">x [kg/m]</annotation><annotation encoding="text/plain">x [kg/m]</annotation></semantics></math></td>
+<td>x\,\class{else-unit}{[\mathrm{kg}/\mathrm{m}]}</td>
 </tr>
 <tr>
 <td>Numbering / label</td>
 <td>x [1]</td>
 <td><math xmlns="http://www.w3.org/1998/Math/MathML" data-linear-source="x [1]" data-latex-source="x\,[1]" translate="no" lang="en" xml:lang="en"><semantics><mrow><mi>x</mi><mspace width="0.1667em"/><mo form="prefix" stretchy="false">[</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">x\,[1]</annotation><annotation encoding="application/x-else-notation">x [1]</annotation><annotation encoding="text/plain">x [1]</annotation></semantics></math></td>
-<td>x,[1]</td>
+<td>x\,[1]</td>
 </tr>
 </tbody></table>
-<p>In the calculation field, outside square brackets every letter is a variable and never a unit. So 2a, 3t and 5m are a number times a variable. A unit is written only in square brackets at the end of the formula and is attached unchanged to the result: 3*4 [m] gives 12 [m]. The calculation field does not convert the unit and does not calculate with mixed units. The result is written behind the arrow =&gt; as a formula in backticks, several solutions joined with or (x = 2 or x = -2), the solutions of solve and nsolve as set(...), vectors as vec(...) and matrices as mat(...).</p>
 <h3 id="formula-block-title-and-sub-tasks">Formula-block title and sub-tasks</h3>
-<p>A multi-line formula block of its own can get a title, which appears as a caption. The title goes in the first line of the block, directly after the word math, for example &quot;math Task 3&quot;. Lines within the block that begin with &quot;a) &quot;, &quot;b) &quot; and so on get sub-task marks of their own – practical for multi-part tasks in which each sub-task is to remain individually referable.</p>
-<p>The marks &quot;a) &quot;, &quot;1) &quot;, &quot;1. &quot;, &quot;(1) &quot; and &quot;(a) &quot; at the start of a line count, each followed by one space. The mark stays as it is in the original and is never read as part of the formula. Two exceptions protect real terms: &quot;(1) + 2&quot; (a number in brackets followed by an operator) is a term, and decimal numbers such as 1.5 or 3,5 have no gap and are numbers.</p>
-<p>Example: the block below has the title &quot;Task 3&quot; and three sub-tasks.</p>
+<p>A formula block can have a title and sub-tasks:</p>
 <div class="math-block" role="group" aria-labelledby="math-block-1"><div class="math-block-label" id="math-block-1">Task 3</div>
 <div class="display-math-item"><span class="display-math-item-label">a)</span><div class="display-math"><math tabindex="0" xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="tml-display" style="display:block math;" data-linear-source="log_(2)(8)" data-latex-source="\log_{2}(8)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msub><mi>log</mi><mn>2</mn></msub><mo>⁡</mo><mo form="prefix" stretchy="false">(</mo><mn>8</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\log_{2}(8)</annotation><annotation encoding="application/x-else-notation">log_(2)(8)</annotation><annotation encoding="text/plain">log_(2)(8)</annotation></semantics></math></div></div>
 <div class="display-math-item"><span class="display-math-item-label">b)</span><div class="display-math"><math tabindex="0" xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="tml-display" style="display:block math;" data-linear-source="log_(3)(27)" data-latex-source="\log_{3}(27)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msub><mi>log</mi><mn>3</mn></msub><mo>⁡</mo><mo form="prefix" stretchy="false">(</mo><mn>27</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\log_{3}(27)</annotation><annotation encoding="application/x-else-notation">log_(3)(27)</annotation><annotation encoding="text/plain">log_(3)(27)</annotation></semantics></math></div></div>
 <div class="display-math-item"><span class="display-math-item-label">c)</span><div class="display-math"><math tabindex="0" xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="tml-display" style="display:block math;" data-linear-source="log_(10)(1000)" data-latex-source="\log_{10}(1000)" translate="no" lang="en" xml:lang="en"><semantics><mrow><msub><mi>log</mi><mn>10</mn></msub><mo>⁡</mo><mo form="prefix" stretchy="false">(</mo><mn>1000</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\log_{10}(1000)</annotation><annotation encoding="application/x-else-notation">log_(10)(1000)</annotation><annotation encoding="text/plain">log_(10)(1000)</annotation></semantics></math></div></div>
 </div>
-<h3 id="line-sample-for-function-graphs">Line sample for function graphs</h3>
-<p>A sample of the three line styles of tactile function graphs, in their order: f dashed, g dotted, h dash-dot-dot (in the SpotDot export: f solid, g dashed, h dotted). Put the line into the input and create the graph with Alt + Shift + B:</p>
-<div class="board-md-grafik" role="group" aria-labelledby="plot-grafik-1-titel"><style data-grafikblock>.board-md-grafik { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.8rem 1.2rem; margin: 1.2rem 0; padding: 0.35rem 0 0.35rem 0.7rem; border-left: 0.35em double var(--accent, #B84A47); } .board-md-grafik-vorschau { flex: 0 0 auto; display: block; max-width: 100%; border: 1px solid var(--border, #b8b8b8); border-radius: 0.45rem; background: #ffffff; line-height: 0; } .board-md-grafik-vorschau:hover { border-color: var(--accent, #B84A47); } .board-md-grafik-vorschau svg, .board-md-grafik-vorschau img { display: block; height: min(8cm, 50vh); width: auto; max-width: 100%; } .board-md-grafik-text { flex: 1 1 16rem; min-width: 0; } .board-md-grafik-titel { margin: 0 0 0.6rem; } .board-md-grafik-gruppe { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.6rem; } .board-md-grafik-knopf { font-family: var(--font, inherit); font-size: 0.9rem; color: var(--text, #111111); background: var(--paper, #ffffff); border: 1px solid var(--border, #b8b8b8); border-radius: 0.45rem; padding: 0.4rem 0.9rem; text-decoration: none; } .board-md-grafik-knopf:hover { border-color: var(--accent, #B84A47); } .board-md-grafik-knopf:focus-visible { outline: 3px solid var(--focus, #004f9e); outline-offset: 2px; } .board-md-grafik-beschreibung { margin: 0 0 0.6rem; } .board-md-grafik-beschreibung summary { cursor: pointer; width: fit-content; } .board-md-grafik-beschreibung summary:focus-visible { outline: 3px solid var(--focus, #004f9e); outline-offset: 2px; } .board-md-grafik-beschreibung p { margin: 0.4rem 0 0; } .board-md-grafik-nurvorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .board-md-grafik-bild { margin: 1.2rem 0; } .board-md-grafik-bild svg, .board-md-grafik-bild img { display: block; max-width: 100%; height: auto; } @media print { .board-md-grafik { display: block; border-left: 0; padding: 0; } .board-md-grafik-vorschau { border: 0; } .board-md-grafik-vorschau svg, .board-md-grafik-vorschau img { height: auto; width: 100%; } .board-md-grafik-gruppe { display: none; } }</style>
-  <a class="board-md-grafik-vorschau" href="/grafik-vollansicht.html?f=f%28x%29+%3D+x%5E2&amp;f=g%28x%29+%3D+%281%2F4%29*x%5E2&amp;f=h%28x%29+%3D+-x%5E2+%2B+1&amp;xMin=-3&amp;xMax=3&amp;yMin=-3&amp;yMax=10&amp;title=Line+sample&amp;labelMode=braille&amp;output=fuser&amp;numberFormat=comma&amp;grid=true&amp;gridValues=true&amp;orientation=landscape&amp;locale=gb&amp;alt=Line%20sample&amp;lang=en" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" title="Vollansicht in neuem Tab"><img src="/api/tactile-graph/render.svg?f=f%28x%29+%3D+x%5E2&amp;f=g%28x%29+%3D+%281%2F4%29*x%5E2&amp;f=h%28x%29+%3D+-x%5E2+%2B+1&amp;xMin=-3&amp;xMax=3&amp;yMin=-3&amp;yMax=10&amp;title=Line+sample&amp;labelMode=braille&amp;output=fuser&amp;numberFormat=comma&amp;grid=true&amp;gridValues=true&amp;orientation=landscape&amp;locale=gb" alt=""></a>
-  <div class="board-md-grafik-text">
-    <div class="board-md-grafik-titel" id="plot-grafik-1-titel">Line sample</div>
-    <div class="board-md-grafik-gruppe" role="group" aria-label="Grafik für Low Vision">
-      <a class="board-md-grafik-knopf" href="/tactile-function-graph.html?f=f%28x%29+%3D+x%5E2&amp;f=g%28x%29+%3D+%281%2F4%29*x%5E2&amp;f=h%28x%29+%3D+-x%5E2+%2B+1&amp;xMin=-3&amp;xMax=3&amp;yMin=-3&amp;yMax=10&amp;title=Line+sample&amp;output=lowVision&amp;numberFormat=comma&amp;grid=true&amp;gridValues=true&amp;orientation=landscape&amp;locale=gb" aria-describedby="plot-grafik-1-titel" target="_blank" rel="noopener">Low Vision<span class="board-md-grafik-nurvorlesen"> (neuer Tab)</span></a>
-      <a class="board-md-grafik-knopf" href="/grafik-vollansicht.html?f=f%28x%29+%3D+x%5E2&amp;f=g%28x%29+%3D+%281%2F4%29*x%5E2&amp;f=h%28x%29+%3D+-x%5E2+%2B+1&amp;xMin=-3&amp;xMax=3&amp;yMin=-3&amp;yMax=10&amp;title=Line+sample&amp;labelMode=braille&amp;output=fuser&amp;numberFormat=comma&amp;grid=true&amp;gridValues=true&amp;orientation=landscape&amp;locale=gb&amp;alt=Line%20sample&amp;lang=en" aria-describedby="plot-grafik-1-titel" target="_blank" rel="noopener">Vollansicht<span class="board-md-grafik-nurvorlesen"> (neuer Tab)</span></a>
-    </div>
-    <div class="board-md-grafik-gruppe" role="group" aria-label="Taktile Grafik">
-      <a class="board-md-grafik-knopf" href="/tactile-function-graph.html?f=f%28x%29+%3D+x%5E2&amp;f=g%28x%29+%3D+%281%2F4%29*x%5E2&amp;f=h%28x%29+%3D+-x%5E2+%2B+1&amp;xMin=-3&amp;xMax=3&amp;yMin=-3&amp;yMax=10&amp;title=Line+sample&amp;labelMode=braille&amp;output=fuser&amp;numberFormat=comma&amp;grid=true&amp;gridValues=true&amp;orientation=landscape&amp;locale=gb&amp;view=description" aria-describedby="plot-grafik-1-titel" target="_blank" rel="noopener">Braille<span class="board-md-grafik-nurvorlesen"> (neuer Tab)</span></a>
-      <a class="board-md-grafik-knopf" href="/api/tactile-graph/export?f=f%28x%29+%3D+x%5E2&amp;f=g%28x%29+%3D+%281%2F4%29*x%5E2&amp;f=h%28x%29+%3D+-x%5E2+%2B+1&amp;xMin=-3&amp;xMax=3&amp;yMin=-3&amp;yMax=10&amp;title=Line+sample&amp;labelMode=braille&amp;output=fuser&amp;numberFormat=comma&amp;grid=true&amp;gridValues=true&amp;orientation=landscape&amp;locale=gb" aria-describedby="plot-grafik-1-titel">Taktile Grafik exportieren</a>
-    </div>
-  </div>
-</div>
+<h2 id="about-this-page">About this page</h2>
+<p>Ideas and criticism are welcome by email to <a href="mailto:info@buen.dev" target="_blank" rel="noopener noreferrer">info@buen.dev</a>. For developers: the examples are also available as test cases with LaTeX and MathML in <a href="https://static.buen.dev/conformance.json" target="_blank" rel="noopener noreferrer">conformance.json</a>. As of commit 6f6a8798a0f4. Publisher: Knut Büttner. Licence of this text: CC BY-ND 4.0.</p>
 </main>
-<footer class="else-fuss"><p>ELSE notation, publisher Knut Büttner (github@buen.dev). This page: CC BY-ND 4.0. Font Luciole: CC BY 4.0, Luciole Math: SIL OFL 1.1.</p></footer>
+<footer class="else-fuss"><p>ELSE notation, publisher Knut Büttner (info@buen.dev). This page: CC BY-ND 4.0. Font Luciole: CC BY 4.0, Luciole Math: SIL OFL 1.1.</p></footer>
 </body>
 </html>

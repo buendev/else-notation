@@ -19,7 +19,7 @@ path = ["dist/else-notation.min.js", "dist/release.json", "docs/dist/else-notati
 SPDX-FileCopyrightText = "2026 Knut Büttner"
 SPDX-License-Identifier = "LicenseRef-else-notation"
 
-# Texts, each in English and German (*.de.*), examples, issue templates and repository settings
+# Texts, each in English and German (*.de.*), examples and repository settings
 [[annotations]]
 path = [
   "README.md", "README.de.md",
@@ -28,7 +28,6 @@ path = [
   "SECURITY.md", "SECURITY.de.md",
   "LICENSE.md", "KONFORMITAET.md",
   "examples/**",
-  ".github/**",
   "REUSE.toml", ".gitattributes",
 ]
 SPDX-FileCopyrightText = "2026 Knut Büttner"

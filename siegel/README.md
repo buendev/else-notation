@@ -13,7 +13,7 @@ out on dark backgrounds (for example in dark mode); on a white background it doe
 | capsule in the middle | 1.3 | 1.3 |
 | braille | e (dots 1-5), n (dots 1-3-4-5) | the same |
 
-The capsule states the version, as GOVERNANCE.md requires for the conformance mark. The alt text (`aria-label`) says it in full: "compatible with ELSE notation 1.3" (German "kompatibel mit ELSE-Notation 1.3").
+The capsule states the version. The alt text (`aria-label`) says it in full: "compatible with ELSE notation 1.3" (German "kompatibel mit ELSE-Notation 1.3").
 To generate the seal for a new version, run this in the folder `siegel/`: `python source/build_siegel.py <fonts-folder> svg 1.4 --alle` (the fonts folder contains Luciole-Bold.ttf and Luciole-Bold-Italic.ttf; with `--alle` also PNG, WebP, PDF and EPS; needs fonttools, cairosvg and Pillow). The files are called `elsenotation_siegel_<de|en>…`.
 
 | Folder | Content |

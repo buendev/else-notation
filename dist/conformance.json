@@ -1,5 +1,5 @@
 {
- "release": "else-notation/1.3.0+be891bf7906b",
+ "release": "else-notation/1.3.0+6f6a8798a0f4",
  "cases": [
   {
    "section": "Basic elements",
@@ -71,7 +71,7 @@
    "topic_de": "Gleich",
    "input": "a=b",
    "latex": "a = b",
-   "mathml": "<math><mrow><mi>a</mi><mo>=</mo></mrow><mrow><mi>b</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow></math>"
   },
   {
    "section": "Comparisons & relations",
@@ -80,7 +80,7 @@
    "topic_de": "Offenes Ergebnis (Aufgabe)",
    "input": "3+5=",
    "latex": "3 + 5 =",
-   "mathml": "<math><mrow><mn>3</mn><mo>+</mo></mrow><mrow><mn>5</mn><mo>=</mo></mrow></math>"
+   "mathml": "<math><mrow><mn>3</mn><mo>+</mo><mn>5</mn><mo>=</mo></mrow></math>"
   },
   {
    "section": "Comparisons & relations",
@@ -89,7 +89,7 @@
    "topic_de": "Ungleich",
    "input": "a!=b",
    "latex": "a \\neq b",
-   "mathml": "<math><mrow><mi>a</mi><mo>≠</mo></mrow><mrow><mi>b</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>a</mi><mo>≠</mo><mi>b</mi></mrow></math>"
   },
   {
    "section": "Comparisons & relations",
@@ -98,7 +98,7 @@
    "topic_de": "Kleiner / größer",
    "input": "x<y",
    "latex": "x < y",
-   "mathml": "<math><mrow><mi>x</mi><mo>&lt;</mo></mrow><mrow><mi>y</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>x</mi><mo>&lt;</mo><mi>y</mi></mrow></math>"
   },
   {
    "section": "Comparisons & relations",
@@ -107,7 +107,7 @@
    "topic_de": "Kleiner oder gleich",
    "input": "x<=y",
    "latex": "x \\le y",
-   "mathml": "<math><mrow><mi>x</mi><mo>≤</mo></mrow><mrow><mi>y</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>x</mi><mo>≤</mo><mi>y</mi></mrow></math>"
   },
   {
    "section": "Comparisons & relations",
@@ -116,7 +116,7 @@
    "topic_de": "Größer oder gleich",
    "input": "x>=y",
    "latex": "x \\ge y",
-   "mathml": "<math><mrow><mi>x</mi><mo>≥</mo></mrow><mrow><mi>y</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>x</mi><mo>≥</mo><mi>y</mi></mrow></math>"
   },
   {
    "section": "Comparisons & relations",
@@ -125,7 +125,7 @@
    "topic_de": "Plus-Minus",
    "input": "x +- 3",
    "latex": "x \\pm 3",
-   "mathml": "<math><mrow><mi>x</mi><mo>±</mo></mrow><mrow><mn>3</mn></mrow></math>"
+   "mathml": "<math><mrow><mi>x</mi><mo>±</mo><mn>3</mn></mrow></math>"
   },
   {
    "section": "Comparisons & relations",
@@ -134,7 +134,7 @@
    "topic_de": "Verteilt wie (Stochastik)",
    "input": "X sim B(n;0,3)",
    "latex": "X \\sim B(n; 0{,}3)",
-   "mathml": "<math><mrow><mi>X</mi><mo>∼</mo></mrow><mrow><mi>B</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">;</mo><mn>0,3</mn><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>X</mi><mo>∼</mo><mi>B</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">;</mo><mn>0,3</mn><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Comparisons & relations",
@@ -143,7 +143,7 @@
    "topic_de": "Ungefähr gleich",
    "input": "pi ~~ 3,14",
    "latex": "\\pi \\approx 3{,}14",
-   "mathml": "<math><mrow><mi>π</mi><mo>≈</mo></mrow><mrow><mn>3,14</mn></mrow></math>"
+   "mathml": "<math><mrow><mi>π</mi><mo>≈</mo><mn>3,14</mn></mrow></math>"
   },
   {
    "section": "Comparisons & relations",
@@ -152,7 +152,7 @@
    "topic_de": "Identisch gleich, kongruent modulo",
    "input": "a -= b",
    "latex": "a \\equiv b",
-   "mathml": "<math><mrow><mi>a</mi><mo>≡</mo></mrow><mrow><mi>b</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>a</mi><mo>≡</mo><mi>b</mi></mrow></math>"
   },
   {
    "section": "Comparisons & relations",
@@ -161,7 +161,7 @@
    "topic_de": "Ungefähr (Fortsetzungszeile)",
    "input": "~~ 45 [mg]",
    "latex": "{} \\approx 45\\,[\\text{mg}]",
-   "mathml": "<math><mrow><mrow></mrow><mo>≈</mo></mrow><mrow><mn>45</mn><mspace width=\"0.1667em\"></mspace><mo form=\"prefix\" stretchy=\"false\">[</mo><mtext>mg</mtext><mo form=\"postfix\" stretchy=\"false\">]</mo></mrow></math>"
+   "mathml": "<math><mrow><mrow></mrow><mo>≈</mo><mn>45</mn><mspace width=\"0.1667em\"></mspace><mo form=\"prefix\" stretchy=\"false\">[</mo><mtext>mg</mtext><mo form=\"postfix\" stretchy=\"false\">]</mo></mrow></math>"
   },
   {
    "section": "Comparisons & relations",
@@ -170,7 +170,7 @@
    "topic_de": "Gegen +∞",
    "input": "x -> oo",
    "latex": "x \\to \\infty",
-   "mathml": "<math><mrow><mi>x</mi><mo>→</mo></mrow><mrow><mi>∞</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>x</mi><mo>→</mo><mi>∞</mi></mrow></math>"
   },
   {
    "section": "Comparisons & relations",
@@ -179,7 +179,7 @@
    "topic_de": "Gegen -∞",
    "input": "x -> -oo",
    "latex": "x \\to -\\infty",
-   "mathml": "<math><mrow><mi>x</mi><mo>→</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">−</mo></mrow><mrow><mi>∞</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>x</mi><mo>→</mo><mo form=\"prefix\" stretchy=\"false\">−</mo><mi>∞</mi></mrow></math>"
   },
   {
    "section": "Arithmetic",
@@ -188,7 +188,7 @@
    "topic_de": "Addition",
    "input": "a+b",
    "latex": "a + b",
-   "mathml": "<math><mrow><mi>a</mi><mo>+</mo></mrow><mrow><mi>b</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></math>"
   },
   {
    "section": "Arithmetic",
@@ -197,7 +197,7 @@
    "topic_de": "Subtraktion",
    "input": "a-b",
    "latex": "a - b",
-   "mathml": "<math><mrow><mi>a</mi><mo>−</mo></mrow><mrow><mi>b</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow></math>"
   },
   {
    "section": "Arithmetic",
@@ -206,7 +206,7 @@
    "topic_de": "Multiplikation",
    "input": "a*b",
    "latex": "a \\cdot b",
-   "mathml": "<math><mrow><mi>a</mi><mo>⋅</mo></mrow><mrow><mi>b</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>a</mi><mo>⋅</mo><mi>b</mi></mrow></math>"
   },
   {
    "section": "Arithmetic",
@@ -242,7 +242,7 @@
    "topic_de": "Teilt",
    "input": "3 mid 12",
    "latex": "3 \\mid 12",
-   "mathml": "<math><mrow><mn>3</mn><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo></mrow><mrow><mn>12</mn></mrow></math>"
+   "mathml": "<math><mrow><mn>3</mn><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo><mn>12</mn></mrow></math>"
   },
   {
    "section": "Arithmetic",
@@ -251,7 +251,7 @@
    "topic_de": "Teilt nicht",
    "input": "5 !mid 12",
    "latex": "5 \\nmid 12",
-   "mathml": "<math><mrow><mn>5</mn><mo>∤</mo></mrow><mrow><mn>12</mn></mrow></math>"
+   "mathml": "<math><mrow><mn>5</mn><mo>∤</mo><mn>12</mn></mrow></math>"
   },
   {
    "section": "Arithmetic",
@@ -260,7 +260,7 @@
    "topic_de": "Potenz",
    "input": "x^2",
    "latex": "x^{2}",
-   "mathml": "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+   "mathml": "<math><msup><mi>x</mi><mn class=\"tml-sml-pad\">2</mn></msup></math>"
   },
   {
    "section": "Arithmetic",
@@ -314,7 +314,7 @@
    "topic_de": "Quadratwurzel",
    "input": "sqrt(x)",
    "latex": "\\sqrt{x}",
-   "mathml": "<math><msqrt><mi>x</mi></msqrt></math>"
+   "mathml": "<math><msqrt><mrow><mi>x</mi><mspace width=\"0pt\" height=\"0.5em\"></mspace></mrow></msqrt></math>"
   },
   {
    "section": "Arithmetic",
@@ -323,7 +323,7 @@
    "topic_de": "n-te Wurzel",
    "input": "root(3)(x)",
    "latex": "\\sqrt[3]{x}",
-   "mathml": "<math><mroot><mi>x</mi><mn>3</mn></mroot></math>"
+   "mathml": "<math><mroot><mrow><mi>x</mi><mspace width=\"0pt\" height=\"0.5em\"></mspace></mrow><mn>3</mn></mroot></math>"
   },
   {
    "section": "Arithmetic",
@@ -332,7 +332,7 @@
    "topic_de": "Betrag",
    "input": "abs(x)",
    "latex": "\\lvert x\\rvert",
-   "mathml": "<math><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo></mrow><mrow><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">|</mo></mrow></math>"
+   "mathml": "<math><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">|</mo></mrow></math>"
   },
   {
    "section": "Arithmetic",
@@ -359,7 +359,7 @@
    "topic_de": "Rest / Modulo",
    "input": "mod(a;b)",
    "latex": "a\\bmod b",
-   "mathml": "<math><mrow><mi>a</mi><mo lspace=\"0.2222em\" rspace=\"0.2222em\">mod</mo></mrow><mrow><mi>b</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>a</mi><mo lspace=\"0.2222em\" rspace=\"0.2222em\">mod</mo><mi>b</mi></mrow></math>"
   },
   {
    "section": "Arithmetic",
@@ -395,7 +395,7 @@
    "topic_de": "kgV",
    "input": "lcm(a;b)",
    "latex": "\\operatorname{lcm}(a; b)",
-   "mathml": "<math><mrow><mi>lcm</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>a</mi><mo separator=\"true\">;</mo><mi>b</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>lcm</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>a</mi><mo separator=\"true\">;</mo><mi>b</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Arithmetic",
@@ -404,7 +404,7 @@
    "topic_de": "Ganzzahldivision",
    "input": "8:4",
    "latex": "8 \\mathbin{:} 4",
-   "mathml": "<math><mrow><mn>8</mn><mo lspace=\"0.2222em\" rspace=\"0.2222em\">:</mo></mrow><mrow><mn>4</mn></mrow></math>"
+   "mathml": "<math><mrow><mn>8</mn><mo lspace=\"0.2222em\" rspace=\"0.2222em\">:</mo><mn>4</mn></mrow></math>"
   },
   {
    "section": "Arithmetic",
@@ -413,7 +413,7 @@
    "topic_de": "Runden",
    "input": "round(x)",
    "latex": "\\operatorname{round}(x)",
-   "mathml": "<math><mrow><mi>round</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>round</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Arithmetic",
@@ -530,7 +530,7 @@
    "topic_de": "Logarithmus zur Basis a",
    "input": "log_(a)(x)",
    "latex": "\\log_{a}(x)",
-   "mathml": "<math><mrow><msub><mi>log</mi><mi>a</mi></msub><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><msub><mi>log</mi><mi>a</mi></msub><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Functions",
@@ -539,7 +539,7 @@
    "topic_de": "Umkehrfunktion",
    "input": "f^(-1)(x)",
    "latex": "f^{-1}(x)",
-   "mathml": "<math><mrow><msup><mi>f</mi><mrow><mo lspace=\"0em\" rspace=\"0em\">−</mo><mn>1</mn></mrow></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><msup><mi>f</mi><mrow class=\"tml-lrg-pad\"><mo lspace=\"0em\" rspace=\"0em\">−</mo><mn>1</mn></mrow></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Functions",
@@ -548,7 +548,7 @@
    "topic_de": "Verkettung",
    "input": "f @ g",
    "latex": "f \\circ g",
-   "mathml": "<math><mrow><mi>f</mi><mo>∘</mo></mrow><mrow><mi>g</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>f</mi><mo>∘</mo><mi>g</mi></mrow></math>"
   },
   {
    "section": "Functions",
@@ -566,7 +566,7 @@
    "topic_de": "Grenzwert",
    "input": "lim_(x->a) f(x)",
    "latex": "\\lim_{x \\to a} f(x)",
-   "mathml": "<math><mrow><msub><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></msub><mo>⁡</mo><mspace width=\"0.1667em\"></mspace></mrow><mrow><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><msub><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></msub><mo>⁡</mo><mspace width=\"0.1667em\"></mspace><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Calculus",
@@ -575,7 +575,7 @@
    "topic_de": "Grenzwert, rechtsseitig",
    "input": "lim_(x->0^+) f(x)",
    "latex": "\\lim_{x \\to 0^{+}} f(x)",
-   "mathml": "<math><mrow><msub><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo lspace=\"0em\" rspace=\"0em\">+</mo></msup></mrow></msub><mo>⁡</mo><mspace width=\"0.1667em\"></mspace></mrow><mrow><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><msub><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo lspace=\"0em\" rspace=\"0em\">+</mo></msup></mrow></msub><mo>⁡</mo><mspace width=\"0.1667em\"></mspace><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Calculus",
@@ -584,7 +584,7 @@
    "topic_de": "Grenzwert, linksseitig",
    "input": "lim_(x->a^-) f(x)",
    "latex": "\\lim_{x \\to a^{-}} f(x)",
-   "mathml": "<math><mrow><msub><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><msup><mi>a</mi><mo lspace=\"0em\" rspace=\"0em\">−</mo></msup></mrow></msub><mo>⁡</mo><mspace width=\"0.1667em\"></mspace></mrow><mrow><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><msub><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><msup><mi>a</mi><mo lspace=\"0em\" rspace=\"0em\">−</mo></msup></mrow></msub><mo>⁡</mo><mspace width=\"0.1667em\"></mspace><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Calculus",
@@ -593,7 +593,7 @@
    "topic_de": "Ableitung 1. Ordnung",
    "input": "f'(x)",
    "latex": "f'(x)",
-   "mathml": "<math><mrow><msup><mi>f</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime prime-pad\">′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><msup><mi>f</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-lrg-pad\">′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Calculus",
@@ -602,7 +602,7 @@
    "topic_de": "Ableitung 2. Ordnung",
    "input": "f''(x)",
    "latex": "f''(x)",
-   "mathml": "<math><mrow><msup><mi>f</mi><mrow><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime prime-pad\">′</mo><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></mrow></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><msup><mi>f</mi><mrow class=\"tml-lrg-pad\"><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></mrow></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Calculus",
@@ -611,7 +611,7 @@
    "topic_de": "Ableitung 3. Ordnung",
    "input": "f'''(x)",
    "latex": "f'''(x)",
-   "mathml": "<math><mrow><msup><mi>f</mi><mrow><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime prime-pad\">′</mo><mo class=\"tml-prime\">′</mo><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></mrow></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><msup><mi>f</mi><mrow class=\"tml-lrg-pad\"><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo><mo class=\"tml-prime\">′</mo><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></mrow></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Calculus",
@@ -620,7 +620,7 @@
    "topic_de": "Ableitung n. Ordnung (Expo-Schreibweise)",
    "input": "f^(2)(x)",
    "latex": "f^{(2)}(x)",
-   "mathml": "<math><mrow><msup><mi>f</mi><mrow><mo form=\"prefix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">(</mo><mn>2</mn><mo form=\"postfix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">)</mo></mrow></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><msup><mi>f</mi><mrow class=\"tml-lrg-pad\"><mo form=\"prefix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">(</mo><mn>2</mn><mo form=\"postfix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">)</mo></mrow></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Calculus",
@@ -665,7 +665,7 @@
    "topic_de": "Integral, mit Zahlen",
    "input": "int_0^1 (x^2) dx",
    "latex": "\\int_{0}^{1} (x^{2})\\,dx",
-   "mathml": "<math><mrow><msubsup><mo movablelimits=\"false\">∫</mo><mn>0</mn><mn>1</mn></msubsup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mspace width=\"0.1667em\"></mspace><mi>d</mi><mi>x</mi></mrow></math>"
+   "mathml": "<math><mrow><msubsup><mo movablelimits=\"false\">∫</mo><mn>0</mn><mn>1</mn></msubsup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>x</mi><mn class=\"tml-sml-pad\">2</mn></msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mspace width=\"0.1667em\"></mspace><mi>d</mi><mi>x</mi></mrow></math>"
   },
   {
    "section": "Calculus",
@@ -701,7 +701,7 @@
    "topic_de": "Fallunterscheidung",
    "input": "cases((x^2::x>=0)(-x::x<0))",
    "latex": "\\begin{cases}x^{2} & \\text{für } x \\ge 0\\\\ -x & \\text{für } x < 0\\end{cases}",
-   "mathml": "<math><mrow><mo fence=\"true\" form=\"prefix\">{</mo><mtable><mtr><mtd class=\"tml-left\" style=\"padding-left:0em;padding-right:0em;\"><msup><mi>x</mi><mn>2</mn></msup></mtd><mtd class=\"tml-left\" style=\"padding-left:1em;padding-right:0em;\"><mrow><mtext>für </mtext><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></mtd></mtr><mtr><mtd class=\"tml-left\" style=\"padding-left:0em;padding-right:0em;\"><mrow><mo>−</mo><mi>x</mi></mrow></mtd><mtd class=\"tml-left\" style=\"padding-left:1em;padding-right:0em;\"><mrow><mtext>für </mtext><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow></mtd></mtr></mtable><mo fence=\"true\" form=\"postfix\"></mo></mrow></math>"
+   "mathml": "<math><mrow><mo fence=\"true\" form=\"prefix\">{</mo><mtable><mtr><mtd class=\"tml-left\" style=\"padding-left:0em;padding-right:0em;\"><msup><mi>x</mi><mn class=\"tml-sml-pad\">2</mn></msup></mtd><mtd class=\"tml-left\" style=\"padding-left:1em;padding-right:0em;\"><mrow><mtext>für </mtext><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></mtd></mtr><mtr><mtd class=\"tml-left\" style=\"padding-left:0em;padding-right:0em;\"><mrow><mo>−</mo><mi>x</mi></mrow></mtd><mtd class=\"tml-left\" style=\"padding-left:1em;padding-right:0em;\"><mrow><mtext>für </mtext><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow></mtd></mtr></mtable><mo fence=\"true\" form=\"postfix\"></mo></mrow></math>"
   },
   {
    "section": "Calculus",
@@ -719,7 +719,7 @@
    "topic_de": "Lambda / Abbildung",
    "input": "lambda(x;x^2)",
    "latex": "x\\mapsto x^{2}",
-   "mathml": "<math><mrow><mi>x</mi><mo>↦</mo></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math>"
+   "mathml": "<math><mrow><mi>x</mi><mo>↦</mo><msup><mi>x</mi><mn class=\"tml-sml-pad\">2</mn></msup></mrow></math>"
   },
   {
    "section": "Calculus",
@@ -764,7 +764,7 @@
    "topic_de": "Gradient",
    "input": "grad(f)",
    "latex": "\\operatorname{grad}(f)",
-   "mathml": "<math><mrow><mi>grad</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>f</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>grad</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>f</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Calculus",
@@ -773,7 +773,7 @@
    "topic_de": "Divergenz",
    "input": "div(vec(F))",
    "latex": "\\operatorname{div}(\\vec{F})",
-   "mathml": "<math><mrow><mi>div</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mover><mi>F</mi><mo stretchy=\"false\" style=\"transform:scale(0.75) translate(10%, 30%);\">→</mo></mover><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>div</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mover><mi>F</mi><mo stretchy=\"false\" class=\"tml-vec chr-lrg wbk-lrg-vec\">→</mo></mover><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Calculus",
@@ -782,7 +782,7 @@
    "topic_de": "Rotation",
    "input": "rot(vec(F))",
    "latex": "\\operatorname{rot}(\\vec{F})",
-   "mathml": "<math><mrow><mi>rot</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mover><mi>F</mi><mo stretchy=\"false\" style=\"transform:scale(0.75) translate(10%, 30%);\">→</mo></mover><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>rot</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mover><mi>F</mi><mo stretchy=\"false\" class=\"tml-vec chr-lrg wbk-lrg-vec\">→</mo></mover><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Calculus",
@@ -791,7 +791,7 @@
    "topic_de": "Rotation (englisch curl)",
    "input": "curl(vec(F))",
    "latex": "\\operatorname{rot}(\\vec{F})",
-   "mathml": "<math><mrow><mi>rot</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mover><mi>F</mi><mo stretchy=\"false\" style=\"transform:scale(0.75) translate(10%, 30%);\">→</mo></mover><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>rot</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mover><mi>F</mi><mo stretchy=\"false\" class=\"tml-vec chr-lrg wbk-lrg-vec\">→</mo></mover><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Calculus",
@@ -827,7 +827,7 @@
    "topic_de": "Faltung (Sternoperator)",
    "input": "f ** g",
    "latex": "f \\ast g",
-   "mathml": "<math><mrow><mi>f</mi><mo>∗</mo></mrow><mrow><mi>g</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>f</mi><mo>∗</mo><mi>g</mi></mrow></math>"
   },
   {
    "section": "Calculus",
@@ -836,7 +836,7 @@
    "topic_de": "Vektorwertige Funktion",
    "input": "vec(r)(t)",
    "latex": "\\vec{r}(t)",
-   "mathml": "<math><mrow><mover><mi>r</mi><mo stretchy=\"false\" style=\"transform:scale(0.75) translate(10%, 30%);\">→</mo></mover><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>t</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mover><mi>r</mi><mo stretchy=\"false\" class=\"tml-vec chr-sml wbk-sml-vec\">→</mo></mover><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>t</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Calculus",
@@ -845,7 +845,7 @@
    "topic_de": "Funktion mit Dach",
    "input": "hat(N)(t)",
    "latex": "\\hat{N}(t)",
-   "mathml": "<math><mrow><mover><mi>N</mi><mo stretchy=\"false\" class=\"tml-capshift\" style=\"math-style:normal;math-depth:0;\">^</mo></mover><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>t</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mover><mi>N</mi><mo stretchy=\"false\" class=\"chr-med wbk-med-acc\" style=\"math-depth:0;\">^</mo></mover><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>t</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Calculus",
@@ -854,7 +854,7 @@
    "topic_de": "Kurvenintegral mit Vektordifferential",
    "input": "int_C vec(F)*d vec(r)",
    "latex": "\\int_{C} \\vec{F} \\cdot d\\vec{r}",
-   "mathml": "<math><mrow><msub><mo movablelimits=\"false\">∫</mo><mi>C</mi></msub><mover><mi>F</mi><mo stretchy=\"false\" style=\"transform:scale(0.75) translate(10%, 30%);\">→</mo></mover><mo>⋅</mo></mrow><mrow><mi>d</mi><mover><mi>r</mi><mo stretchy=\"false\" style=\"transform:scale(0.75) translate(10%, 30%);\">→</mo></mover></mrow></math>"
+   "mathml": "<math><mrow><msub><mo movablelimits=\"false\">∫</mo><mi>C</mi></msub><mover><mi>F</mi><mo stretchy=\"false\" class=\"tml-vec chr-lrg wbk-lrg-vec\">→</mo></mover><mo>⋅</mo><mi>d</mi><mover><mi>r</mi><mo stretchy=\"false\" class=\"tml-vec chr-sml wbk-sml-vec\">→</mo></mover></mrow></math>"
   },
   {
    "section": "Calculus",
@@ -872,7 +872,7 @@
    "topic_de": "Skalarprodukt",
    "input": "vec(a)*vec(b)",
    "latex": "\\vec{a} \\cdot \\vec{b}",
-   "mathml": "<math><mrow><mover><mi>a</mi><mo stretchy=\"false\" style=\"transform:scale(0.75) translate(10%, 30%);\">→</mo></mover><mo>⋅</mo></mrow><mrow><mover><mi>b</mi><mo stretchy=\"false\" style=\"transform:scale(0.75) translate(10%, 30%);\">→</mo></mover></mrow></math>"
+   "mathml": "<math><mrow><mover><mi>a</mi><mo stretchy=\"false\" class=\"tml-vec wbk-vec\">→</mo></mover><mo>⋅</mo><mover><mi>b</mi><mo stretchy=\"false\" class=\"tml-vec wbk-vec\">→</mo></mover></mrow></math>"
   },
   {
    "section": "Linear algebra",
@@ -881,7 +881,7 @@
    "topic_de": "Betrag (Vektorlänge)",
    "input": "abs(vec(a))",
    "latex": "\\lvert \\vec{a}\\rvert",
-   "mathml": "<math><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo></mrow><mrow><mover><mi>a</mi><mo stretchy=\"false\" style=\"transform:scale(0.75) translate(10%, 30%);\">→</mo></mover><mo form=\"postfix\" stretchy=\"false\">|</mo></mrow></math>"
+   "mathml": "<math><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><mover><mi>a</mi><mo stretchy=\"false\" class=\"tml-vec wbk-vec\">→</mo></mover><mo form=\"postfix\" stretchy=\"false\">|</mo></mrow></math>"
   },
   {
    "section": "Linear algebra",
@@ -899,7 +899,7 @@
    "topic_de": "Norm (Vektor)",
    "input": "norm(vec(a))",
    "latex": "\\lVert \\vec{a}\\rVert",
-   "mathml": "<math><mrow><mo form=\"prefix\" stretchy=\"false\">‖</mo></mrow><mrow><mover><mi>a</mi><mo stretchy=\"false\" style=\"transform:scale(0.75) translate(10%, 30%);\">→</mo></mover><mo form=\"postfix\" stretchy=\"false\">‖</mo></mrow></math>"
+   "mathml": "<math><mrow><mo form=\"prefix\" stretchy=\"false\">‖</mo><mover><mi>a</mi><mo stretchy=\"false\" class=\"tml-vec wbk-vec\">→</mo></mover><mo form=\"postfix\" stretchy=\"false\">‖</mo></mrow></math>"
   },
   {
    "section": "Linear algebra",
@@ -908,7 +908,7 @@
    "topic_de": "Spaltenvektor",
    "input": "vec(1;2;3)",
    "latex": "\\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix}",
-   "mathml": "<math><mrow><mo fence=\"true\" form=\"prefix\">(</mo><mtable columnalign=\"center\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mn>1</mn></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mn>2</mn></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mn>3</mn></mtd></mtr></mtable><mo fence=\"true\" form=\"postfix\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mo fence=\"true\" form=\"prefix\">(</mo><mtable><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mn>1</mn></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mn>2</mn></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mn>3</mn></mtd></mtr></mtable><mo fence=\"true\" form=\"postfix\">)</mo></mrow></math>"
   },
   {
    "section": "Linear algebra",
@@ -917,7 +917,7 @@
    "topic_de": "Vektor mit Name",
    "input": "vec(p)=vec(x;y;z-3)",
    "latex": "\\vec{p} = \\begin{pmatrix}x\\\\y\\\\z - 3\\end{pmatrix}",
-   "mathml": "<math><mrow><mover><mi>p</mi><mo stretchy=\"false\" style=\"transform:scale(0.75) translate(10%, 30%);\">→</mo></mover><mo>=</mo></mrow><mrow><mrow><mo fence=\"true\" form=\"prefix\">(</mo><mtable columnalign=\"center\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mi>x</mi></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mi>y</mi></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>z</mi><mo>−</mo><mn>3</mn></mrow></mtd></mtr></mtable><mo fence=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>"
+   "mathml": "<math><mrow><mover><mi>p</mi><mo stretchy=\"false\" class=\"tml-vec chr-med wbk-med-vec\">→</mo></mover><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\">(</mo><mtable><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mi>x</mi></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mi>y</mi></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>z</mi><mo>−</mo><mn>3</mn></mrow></mtd></mtr></mtable><mo fence=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>"
   },
   {
    "section": "Linear algebra",
@@ -926,7 +926,7 @@
    "topic_de": "Matrix",
    "input": "mat((a;b)(c;d))",
    "latex": "\\begin{pmatrix}a & b\\\\ c & d\\end{pmatrix}",
-   "mathml": "<math><mrow><mo fence=\"true\" form=\"prefix\">(</mo><mtable columnalign=\"center center\"><mtr><mtd style=\"padding-left:0em;\"><mi>a</mi></mtd><mtd style=\"padding-right:0em;\"><mi>b</mi></mtd></mtr><mtr><mtd style=\"padding-left:0em;\"><mi>c</mi></mtd><mtd style=\"padding-right:0em;\"><mi>d</mi></mtd></mtr></mtable><mo fence=\"true\" form=\"postfix\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mo fence=\"true\" form=\"prefix\">(</mo><mtable><mtr><mtd style=\"padding-left:0em;padding-right:5.9776pt;\"><mi>a</mi></mtd><mtd style=\"padding-left:5.9776pt;padding-right:0em;\"><mi>b</mi></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:5.9776pt;\"><mi>c</mi></mtd><mtd style=\"padding-left:5.9776pt;padding-right:0em;\"><mi>d</mi></mtd></mtr></mtable><mo fence=\"true\" form=\"postfix\">)</mo></mrow></math>"
   },
   {
    "section": "Linear algebra",
@@ -935,7 +935,7 @@
    "topic_de": "Erweiterte Matrix",
    "input": "mat((a;b::c)(d;e::f))",
    "latex": "\\left(\\begin{array}{cc|c}a & b & c\\\\ d & e & f\\end{array}\\right)",
-   "mathml": "<math><mrow><mo fence=\"true\" form=\"prefix\">(</mo><mtable columnalign=\"center center center\"><mtr><mtd style=\"padding-left:0pt;padding-right:5.9776pt;\"><mi>a</mi></mtd><mtd style=\"padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;\"><mi>b</mi></mtd><mtd style=\"padding-left:5.9776pt;padding-right:0pt;\"><mi>c</mi></mtd></mtr><mtr><mtd style=\"padding-left:0pt;padding-right:5.9776pt;\"><mi>d</mi></mtd><mtd style=\"padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;\"><mi>e</mi></mtd><mtd style=\"padding-left:5.9776pt;padding-right:0pt;\"><mi>f</mi></mtd></mtr></mtable><mo fence=\"true\" form=\"postfix\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mo fence=\"true\" form=\"prefix\">(</mo><mtable><mtr><mtd style=\"padding-left:0pt;padding-right:5.9776pt;\"><mi>a</mi></mtd><mtd style=\"padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;\"><mi>b</mi></mtd><mtd style=\"padding-left:5.9776pt;padding-right:0pt;\"><mi>c</mi></mtd></mtr><mtr><mtd style=\"padding-left:0pt;padding-right:5.9776pt;\"><mi>d</mi></mtd><mtd style=\"padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;\"><mi>e</mi></mtd><mtd style=\"padding-left:5.9776pt;padding-right:0pt;\"><mi>f</mi></mtd></mtr></mtable><mo fence=\"true\" form=\"postfix\">)</mo></mrow></math>"
   },
   {
    "section": "Linear algebra",
@@ -944,7 +944,7 @@
    "topic_de": "Matrix mit Punkten",
    "input": "mat((a_11;...;a_1n)(vdots;ddots;vdots)(a_m1;...;a_mn))",
    "latex": "\\begin{pmatrix}a_{11} & \\ldots & a_{1n}\\\\ \\vdots & \\ddots & \\vdots\\\\ a_{m1} & \\ldots & a_{mn}\\end{pmatrix}",
-   "mathml": "<math><mrow><mo fence=\"true\" form=\"prefix\">(</mo><mtable columnalign=\"center center center\"><mtr><mtd style=\"padding-left:0em;\"><msub><mi>a</mi><mn>11</mn></msub></mtd><mtd><mo>…</mo></mtd><mtd style=\"padding-right:0em;\"><msub><mi>a</mi><mrow><mn>1</mn><mi>n</mi></mrow></msub></mtd></mtr><mtr><mtd style=\"padding-left:0em;\"><mrow><mi>⋮</mi><mspace width=\"0pt\" height=\"14.944pt\"></mspace></mrow></mtd><mtd><mo>⋱</mo></mtd><mtd style=\"padding-right:0em;\"><mrow><mi>⋮</mi><mspace width=\"0pt\" height=\"14.944pt\"></mspace></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;\"><msub><mi>a</mi><mrow><mi>m</mi><mn>1</mn></mrow></msub></mtd><mtd><mo>…</mo></mtd><mtd style=\"padding-right:0em;\"><msub><mi>a</mi><mrow><mi>m</mi><mi>n</mi></mrow></msub></mtd></mtr></mtable><mo fence=\"true\" form=\"postfix\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mo fence=\"true\" form=\"prefix\">(</mo><mtable><mtr><mtd style=\"padding-left:0em;padding-right:5.9776pt;\"><msub><mi>a</mi><mn>11</mn></msub></mtd><mtd style=\"padding-left:5.9776pt;padding-right:5.9776pt;\"><mo>…</mo></mtd><mtd style=\"padding-left:5.9776pt;padding-right:0em;\"><msub><mi>a</mi><mrow><mn>1</mn><mi>n</mi></mrow></msub></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:5.9776pt;\"><mrow><mi>⋮</mi><mspace width=\"0pt\" height=\"14.944pt\"></mspace></mrow></mtd><mtd style=\"padding-left:5.9776pt;padding-right:5.9776pt;\"><mo>⋱</mo></mtd><mtd style=\"padding-left:5.9776pt;padding-right:0em;\"><mrow><mi>⋮</mi><mspace width=\"0pt\" height=\"14.944pt\"></mspace></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:5.9776pt;\"><msub><mi>a</mi><mrow><mi>m</mi><mn>1</mn></mrow></msub></mtd><mtd style=\"padding-left:5.9776pt;padding-right:5.9776pt;\"><mo>…</mo></mtd><mtd style=\"padding-left:5.9776pt;padding-right:0em;\"><msub><mi>a</mi><mrow><mi>m</mi><mi>n</mi></mrow></msub></mtd></mtr></mtable><mo fence=\"true\" form=\"postfix\">)</mo></mrow></math>"
   },
   {
    "section": "Linear algebra",
@@ -962,7 +962,7 @@
    "topic_de": "Vektorpfeil",
    "input": "vec(a)",
    "latex": "\\vec{a}",
-   "mathml": "<math><mover><mi>a</mi><mo stretchy=\"false\" style=\"transform:scale(0.75) translate(10%, 30%);\">→</mo></mover></math>"
+   "mathml": "<math><mover><mi>a</mi><mo stretchy=\"false\" class=\"tml-vec wbk-vec\">→</mo></mover></math>"
   },
   {
    "section": "Linear algebra",
@@ -971,7 +971,7 @@
    "topic_de": "Vektorprodukt",
    "input": "vec(a) xx vec(b)",
    "latex": "\\vec{a} \\times \\vec{b}",
-   "mathml": "<math><mrow><mover><mi>a</mi><mo stretchy=\"false\" style=\"transform:scale(0.75) translate(10%, 30%);\">→</mo></mover><mo>×</mo></mrow><mrow><mover><mi>b</mi><mo stretchy=\"false\" style=\"transform:scale(0.75) translate(10%, 30%);\">→</mo></mover></mrow></math>"
+   "mathml": "<math><mrow><mover><mi>a</mi><mo stretchy=\"false\" class=\"tml-vec wbk-vec\">→</mo></mover><mo>×</mo><mover><mi>b</mi><mo stretchy=\"false\" class=\"tml-vec wbk-vec\">→</mo></mover></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1007,7 +1007,7 @@
    "topic_de": "Wahrscheinlichkeit",
    "input": "P(X <= k)",
    "latex": "\\mathrm{P}(X \\le k)",
-   "mathml": "<math><mrow><mrow><mi mathvariant=\"normal\">P</mi></mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>X</mi><mo>≤</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mpadded lspace=\"0\"><mi mathvariant=\"normal\">P</mi></mpadded><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>X</mi><mo>≤</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1016,7 +1016,7 @@
    "topic_de": "Bedingte Wahrscheinlichkeit",
    "input": "P(A | B)",
    "latex": "\\mathrm{P}(A \\mid B)",
-   "mathml": "<math><mrow><mrow><mi mathvariant=\"normal\">P</mi></mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo><mi>B</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mpadded lspace=\"0\"><mi mathvariant=\"normal\">P</mi></mpadded><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo><mi>B</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1025,7 +1025,7 @@
    "topic_de": "Bedingte Wahrscheinlichkeit (IQB-Form)",
    "input": "P_A(B)",
    "latex": "\\mathrm{P}_{A}(B)",
-   "mathml": "<math><mrow><msub><mrow><mi mathvariant=\"normal\">P</mi></mrow><mi>A</mi></msub><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>B</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><msub><mpadded lspace=\"0\"><mi mathvariant=\"normal\">P</mi></mpadded><mi>A</mi></msub><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>B</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1034,7 +1034,7 @@
    "topic_de": "Binomialverteilung (IQB-Form)",
    "input": "P_p^n(X = k)",
    "latex": "\\mathrm{P}_{p}^{n}(X = k)",
-   "mathml": "<math><mrow><msubsup><mrow><mi mathvariant=\"normal\">P</mi></mrow><mi>p</mi><mi>n</mi></msubsup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><msubsup><mpadded lspace=\"0\"><mi mathvariant=\"normal\">P</mi></mpadded><mi>p</mi><mi>n</mi></msubsup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1043,7 +1043,7 @@
    "topic_de": "Varianz",
    "input": "Var(X)",
    "latex": "\\operatorname{Var}(X)",
-   "mathml": "<math><mrow><mi>Var</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>X</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>Var</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>X</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1061,7 +1061,7 @@
    "topic_de": "Verteilungsangabe",
    "input": "X sim B(n;p)",
    "latex": "X \\sim B(n; p)",
-   "mathml": "<math><mrow><mi>X</mi><mo>∼</mo></mrow><mrow><mi>B</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">;</mo><mi>p</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>X</mi><mo>∼</mo><mi>B</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">;</mo><mi>p</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1070,7 +1070,7 @@
    "topic_de": "Binomialverteilung, P(X = k)",
    "input": "dbinom(n;p;k)",
    "latex": "\\operatorname{dbinom}(n; p; k)",
-   "mathml": "<math><mrow><mi>dbinom</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">;</mo><mi>p</mi><mo separator=\"true\">;</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>dbinom</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">;</mo><mi>p</mi><mo separator=\"true\">;</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1079,7 +1079,7 @@
    "topic_de": "Kumulierte Binomialverteilung, P(X <= k)",
    "input": "cbinom(n;p;k)",
    "latex": "\\operatorname{cbinom}(n; p; k)",
-   "mathml": "<math><mrow><mi>cbinom</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">;</mo><mi>p</mi><mo separator=\"true\">;</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>cbinom</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">;</mo><mi>p</mi><mo separator=\"true\">;</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1088,7 +1088,7 @@
    "topic_de": "Quantil der Binomialverteilung",
    "input": "qbinom(q;n;p)",
    "latex": "\\operatorname{qbinom}(q; n; p)",
-   "mathml": "<math><mrow><mi>qbinom</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>q</mi><mo separator=\"true\">;</mo><mi>n</mi><mo separator=\"true\">;</mo><mi>p</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>qbinom</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>q</mi><mo separator=\"true\">;</mo><mi>n</mi><mo separator=\"true\">;</mo><mi>p</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1097,7 +1097,7 @@
    "topic_de": "Hypergeometrisch, P(X = k)",
    "input": "dhyper(N;M;n;k)",
    "latex": "\\operatorname{dhyper}(N; M; n; k)",
-   "mathml": "<math><mrow><mi>dhyper</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>N</mi><mo separator=\"true\">;</mo><mi>M</mi><mo separator=\"true\">;</mo><mi>n</mi><mo separator=\"true\">;</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>dhyper</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>N</mi><mo separator=\"true\">;</mo><mi>M</mi><mo separator=\"true\">;</mo><mi>n</mi><mo separator=\"true\">;</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1106,7 +1106,7 @@
    "topic_de": "Hypergeometrisch kumuliert, P(X <= k)",
    "input": "chyper(N;M;n;k)",
    "latex": "\\operatorname{chyper}(N; M; n; k)",
-   "mathml": "<math><mrow><mi>chyper</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>N</mi><mo separator=\"true\">;</mo><mi>M</mi><mo separator=\"true\">;</mo><mi>n</mi><mo separator=\"true\">;</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>chyper</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>N</mi><mo separator=\"true\">;</mo><mi>M</mi><mo separator=\"true\">;</mo><mi>n</mi><mo separator=\"true\">;</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1115,7 +1115,7 @@
    "topic_de": "Poisson, P(X = k)",
    "input": "dpoisson(~l;k)",
    "latex": "\\operatorname{dpoisson}(\\lambda; k)",
-   "mathml": "<math><mrow><mi>dpoisson</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>λ</mi><mo separator=\"true\">;</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>dpoisson</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>λ</mi><mo separator=\"true\">;</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1124,7 +1124,7 @@
    "topic_de": "Poisson kumuliert, P(X <= k)",
    "input": "cpoisson(~l;k)",
    "latex": "\\operatorname{cpoisson}(\\lambda; k)",
-   "mathml": "<math><mrow><mi>cpoisson</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>λ</mi><mo separator=\"true\">;</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>cpoisson</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>λ</mi><mo separator=\"true\">;</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1133,7 +1133,7 @@
    "topic_de": "Normalverteilung, Dichte",
    "input": "dnormal(x;mu;sigma)",
    "latex": "\\operatorname{dnormal}(x; \\mu; \\sigma)",
-   "mathml": "<math><mrow><mi>dnormal</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">;</mo><mi>μ</mi><mo separator=\"true\">;</mo><mi>σ</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>dnormal</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">;</mo><mi>μ</mi><mo separator=\"true\">;</mo><mi>σ</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1142,7 +1142,7 @@
    "topic_de": "Kumulierte Normalverteilung",
    "input": "cnormal(x;mu;sigma)",
    "latex": "\\operatorname{cnormal}(x; \\mu; \\sigma)",
-   "mathml": "<math><mrow><mi>cnormal</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">;</mo><mi>μ</mi><mo separator=\"true\">;</mo><mi>σ</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>cnormal</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">;</mo><mi>μ</mi><mo separator=\"true\">;</mo><mi>σ</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1151,7 +1151,7 @@
    "topic_de": "Quantil der Normalverteilung",
    "input": "qnormal(q;mu;sigma)",
    "latex": "\\operatorname{qnormal}(q; \\mu; \\sigma)",
-   "mathml": "<math><mrow><mi>qnormal</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>q</mi><mo separator=\"true\">;</mo><mi>μ</mi><mo separator=\"true\">;</mo><mi>σ</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>qnormal</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>q</mi><mo separator=\"true\">;</mo><mi>μ</mi><mo separator=\"true\">;</mo><mi>σ</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1160,7 +1160,7 @@
    "topic_de": "Zufallszahl von 1 bis n",
    "input": "rand(n)",
    "latex": "\\operatorname{rand}(n)",
-   "mathml": "<math><mrow><mi>rand</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>n</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>rand</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>n</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1169,7 +1169,7 @@
    "topic_de": "Zufallsliste, k Zahlen von 1 bis n",
    "input": "rand(n;k)",
    "latex": "\\operatorname{rand}(n; k)",
-   "mathml": "<math><mrow><mi>rand</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">;</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>rand</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">;</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1178,7 +1178,7 @@
    "topic_de": "Häufigkeitstabelle einer Liste",
    "input": "frequency(rand(n;k))",
    "latex": "\\operatorname{frequency}(\\operatorname{rand}(n; k))",
-   "mathml": "<math><mrow><mi>frequency</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>rand</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">;</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>frequency</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>rand</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">;</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Stochastics",
@@ -1187,7 +1187,7 @@
    "topic_de": "Anzahl eines Werts in einer Liste",
    "input": "frequency(rand(n;k);w)",
    "latex": "\\operatorname{frequency}(\\operatorname{rand}(n; k); w)",
-   "mathml": "<math><mrow><mi>frequency</mi><mo>⁡</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>rand</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">;</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo separator=\"true\">;</mo><mi>w</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>frequency</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>rand</mi><mo>⁡</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">;</mo><mi>k</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo separator=\"true\">;</mo><mi>w</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Sets & logic",
@@ -1223,7 +1223,7 @@
    "topic_de": "Element von",
    "input": "3 in P",
    "latex": "3 \\in P",
-   "mathml": "<math><mrow><mn>3</mn><mo>∈</mo></mrow><mrow><mi>P</mi></mrow></math>"
+   "mathml": "<math><mrow><mn>3</mn><mo>∈</mo><mi>P</mi></mrow></math>"
   },
   {
    "section": "Sets & logic",
@@ -1232,7 +1232,7 @@
    "topic_de": "Nicht Element von",
    "input": "4 !in P",
    "latex": "4 \\notin P",
-   "mathml": "<math><mrow><mn>4</mn><mo>∉</mo></mrow><mrow><mi>P</mi></mrow></math>"
+   "mathml": "<math><mrow><mn>4</mn><mo>∉</mo><mi>P</mi></mrow></math>"
   },
   {
    "section": "Sets & logic",
@@ -1241,7 +1241,7 @@
    "topic_de": "Echte Teilmenge",
    "input": "A sub B",
    "latex": "A \\subset B",
-   "mathml": "<math><mrow><mi>A</mi><mo>⊂</mo></mrow><mrow><mi>B</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>A</mi><mo>⊂</mo><mi>B</mi></mrow></math>"
   },
   {
    "section": "Sets & logic",
@@ -1250,7 +1250,7 @@
    "topic_de": "Teilmenge oder gleich",
    "input": "A sube B",
    "latex": "A \\subseteq B",
-   "mathml": "<math><mrow><mi>A</mi><mo>⊆</mo></mrow><mrow><mi>B</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>A</mi><mo>⊆</mo><mi>B</mi></mrow></math>"
   },
   {
    "section": "Sets & logic",
@@ -1259,7 +1259,7 @@
    "topic_de": "Vereinigung",
    "input": "A uu B",
    "latex": "A \\cup B",
-   "mathml": "<math><mrow><mi>A</mi><mo>∪</mo></mrow><mrow><mi>B</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>A</mi><mo>∪</mo><mi>B</mi></mrow></math>"
   },
   {
    "section": "Sets & logic",
@@ -1268,7 +1268,7 @@
    "topic_de": "Durchschnitt",
    "input": "A nn B",
    "latex": "A \\cap B",
-   "mathml": "<math><mrow><mi>A</mi><mo>∩</mo></mrow><mrow><mi>B</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>A</mi><mo>∩</mo><mi>B</mi></mrow></math>"
   },
   {
    "section": "Sets & logic",
@@ -1322,7 +1322,7 @@
    "topic_de": "Negation",
    "input": "not A",
    "latex": "\\neg A",
-   "mathml": "<math><mrow><mo form=\"prefix\" stretchy=\"false\">¬</mo></mrow><mrow><mi>A</mi></mrow></math>"
+   "mathml": "<math><mrow><mo form=\"prefix\" stretchy=\"false\">¬</mo><mi>A</mi></mrow></math>"
   },
   {
    "section": "Sets & logic",
@@ -1331,7 +1331,7 @@
    "topic_de": "Konjunktion",
    "input": "A and B",
    "latex": "A \\land B",
-   "mathml": "<math><mrow><mi>A</mi><mo>∧</mo></mrow><mrow><mi>B</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>A</mi><mo>∧</mo><mi>B</mi></mrow></math>"
   },
   {
    "section": "Sets & logic",
@@ -1340,7 +1340,7 @@
    "topic_de": "Disjunktion",
    "input": "A or B",
    "latex": "A \\lor B",
-   "mathml": "<math><mrow><mi>A</mi><mo>∨</mo></mrow><mrow><mi>B</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>A</mi><mo>∨</mo><mi>B</mi></mrow></math>"
   },
   {
    "section": "Sets & logic",
@@ -1349,7 +1349,7 @@
    "topic_de": "Implikation",
    "input": "A => B",
    "latex": "A \\Rightarrow B",
-   "mathml": "<math><mrow><mi>A</mi><mo stretchy=\"false\">⇒</mo></mrow><mrow><mi>B</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>A</mi><mo stretchy=\"false\">⇒</mo><mi>B</mi></mrow></math>"
   },
   {
    "section": "Sets & logic",
@@ -1358,7 +1358,7 @@
    "topic_de": "Äquivalenz",
    "input": "A <=> B",
    "latex": "A \\Leftrightarrow B",
-   "mathml": "<math><mrow><mi>A</mi><mo stretchy=\"false\">⇔</mo></mrow><mrow><mi>B</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>A</mi><mo stretchy=\"false\">⇔</mo><mi>B</mi></mrow></math>"
   },
   {
    "section": "Sets & logic",
@@ -1385,7 +1385,7 @@
    "topic_de": "Negation nach einem Pfeil",
    "input": "p => not q",
    "latex": "p \\Rightarrow \\neg q",
-   "mathml": "<math><mrow><mi>p</mi><mo stretchy=\"false\">⇒</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">¬</mo></mrow><mrow><mi>q</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>p</mi><mo stretchy=\"false\">⇒</mo><mo form=\"prefix\" stretchy=\"false\">¬</mo><mi>q</mi></mrow></math>"
   },
   {
    "section": "Number sets",
@@ -1565,7 +1565,7 @@
    "topic_de": "Parallel",
    "input": "g || h",
    "latex": "g \\parallel h",
-   "mathml": "<math><mrow><mi>g</mi><mo>∥</mo></mrow><mrow><mi>h</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>g</mi><mo>∥</mo><mi>h</mi></mrow></math>"
   },
   {
    "section": "Geometry",
@@ -1574,7 +1574,7 @@
    "topic_de": "Nicht parallel",
    "input": "g !|| h",
    "latex": "g \\nparallel h",
-   "mathml": "<math><mrow><mi>g</mi><mo>∦</mo></mrow><mrow><mi>h</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>g</mi><mo>∦</mo><mi>h</mi></mrow></math>"
   },
   {
    "section": "Geometry",
@@ -1583,7 +1583,7 @@
    "topic_de": "Senkrecht",
    "input": "g _|_ h",
    "latex": "g \\perp h",
-   "mathml": "<math><mrow><mi>g</mi><mo>⟂</mo></mrow><mrow><mi>h</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>g</mi><mo>⟂</mo><mi>h</mi></mrow></math>"
   },
   {
    "section": "Geometry",
@@ -1592,7 +1592,7 @@
    "topic_de": "Kongruent",
    "input": "triangle(ABC) ~= triangle(DEF)",
    "latex": "\\triangle ABC \\cong \\triangle DEF",
-   "mathml": "<math><mrow><mi>△</mi><mi>A</mi><mi>B</mi><mi>C</mi><mo>≅</mo></mrow><mrow><mi>△</mi><mi>D</mi><mi>E</mi><mi>F</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>△</mi><mi>A</mi><mi>B</mi><mi>C</mi><mo>≅</mo><mi>△</mi><mi>D</mi><mi>E</mi><mi>F</mi></mrow></math>"
   },
   {
    "section": "Geometry",
@@ -1637,7 +1637,7 @@
    "topic_de": "Bildpunkt (Spiegelung, Projektion)",
    "input": "A'",
    "latex": "A'",
-   "mathml": "<math><msup><mi>A</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></msup></math>"
+   "mathml": "<math><msup><mi>A</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-lrg-pad\">′</mo></msup></math>"
   },
   {
    "section": "Geometry",
@@ -1646,7 +1646,7 @@
    "topic_de": "Zweites Bild",
    "input": "A''",
    "latex": "A''",
-   "mathml": "<math><msup><mi>A</mi><mrow><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></mrow></msup></math>"
+   "mathml": "<math><msup><mi>A</mi><mrow class=\"tml-lrg-pad\"><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></mrow></msup></math>"
   },
   {
    "section": "Geometry",
@@ -1655,7 +1655,7 @@
    "topic_de": "Bildpunkt mit Koordinaten",
    "input": "A'(3|4|5)",
    "latex": "A'(3 \\mid 4 \\mid 5)",
-   "mathml": "<math><mrow><msup><mi>A</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mn>3</mn><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo><mn>4</mn><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo><mn>5</mn><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><msup><mi>A</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-lrg-pad\">′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mn>3</mn><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo><mn>4</mn><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo><mn>5</mn><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Geometry",
@@ -1664,7 +1664,7 @@
    "topic_de": "Bildpunkt mit Index",
    "input": "A_1'(3|4)",
    "latex": "A_{1}'(3 \\mid 4)",
-   "mathml": "<math><mrow><msubsup><mi>A</mi><mn>1</mn><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></msubsup><mo form=\"prefix\" stretchy=\"false\">(</mo><mn>3</mn><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo><mn>4</mn><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
+   "mathml": "<math><mrow><msubsup><mi>A</mi><mn>1</mn><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-lrg-pad\">′</mo></msubsup><mo form=\"prefix\" stretchy=\"false\">(</mo><mn>3</mn><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo><mn>4</mn><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>"
   },
   {
    "section": "Geometry",
@@ -1673,7 +1673,7 @@
    "topic_de": "Bilddreieck",
    "input": "A'B'C'",
    "latex": "A'B'C'",
-   "mathml": "<math><mrow><msup><mi>A</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></msup><msup><mi>B</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></msup><msup><mi>C</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></msup></mrow></math>"
+   "mathml": "<math><mrow><msup><mi>A</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-lrg-pad\">′</mo></msup><msup><mi>B</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-med-pad\">′</mo></msup><msup><mi>C</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-med-pad\">′</mo></msup></mrow></math>"
   },
   {
    "section": "Geometry",
@@ -1682,7 +1682,7 @@
    "topic_de": "Bildgerade",
    "input": "g'",
    "latex": "g'",
-   "mathml": "<math><msup><mi>g</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></msup></math>"
+   "mathml": "<math><msup><mi>g</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-sml-pad\">′</mo></msup></math>"
   },
   {
    "section": "Geometry",
@@ -1691,7 +1691,7 @@
    "topic_de": "Parametrische Gerade",
    "input": "L=set(vec(0,8+0,4*t;0,2+0,6*t;t)::t in RR)",
    "latex": "L = \\{\\begin{pmatrix}0{,}8 + 0{,}4 \\cdot t\\\\0{,}2 + 0{,}6 \\cdot t\\\\t\\end{pmatrix}\\mid t \\in \\mathbb{R}\\}",
-   "mathml": "<math><mrow><mi>L</mi><mo>=</mo></mrow><mrow><mo form=\"prefix\" stretchy=\"false\">{</mo><mrow><mo fence=\"true\" form=\"prefix\">(</mo><mtable columnalign=\"center\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mn>0,8</mn><mo>+</mo><mn>0,4</mn><mo>⋅</mo><mi>t</mi></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mn>0,2</mn><mo>+</mo><mn>0,6</mn><mo>⋅</mo><mi>t</mi></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mi>t</mi></mtd></mtr></mtable><mo fence=\"true\" form=\"postfix\">)</mo></mrow><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo><mi>t</mi><mo>∈</mo><mi>ℝ</mi><mo form=\"postfix\" stretchy=\"false\">}</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>L</mi><mo>=</mo><mo form=\"prefix\" stretchy=\"false\">{</mo><mrow><mo fence=\"true\" form=\"prefix\">(</mo><mtable><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mn>0,8</mn><mo>+</mo><mn>0,4</mn><mo>⋅</mo><mi>t</mi></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mn>0,2</mn><mo>+</mo><mn>0,6</mn><mo>⋅</mo><mi>t</mi></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mi>t</mi></mtd></mtr></mtable><mo fence=\"true\" form=\"postfix\">)</mo></mrow><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo><mi>t</mi><mo>∈</mo><mi>ℝ</mi><mo form=\"postfix\" stretchy=\"false\">}</mo></mrow></math>"
   },
   {
    "section": "Complex numbers",
@@ -1700,7 +1700,7 @@
    "topic_de": "Konjugiert komplex",
    "input": "conj(z)",
    "latex": "\\bar{z}",
-   "mathml": "<math><mover><mi>z</mi><mo stretchy=\"false\" class=\"tml-xshift\" style=\"math-style:normal;math-depth:0;\">‾</mo></mover></math>"
+   "mathml": "<math><mover><mi>z</mi><mo stretchy=\"false\" class=\"chr-sml wbk-sml-acc\" style=\"math-depth:0;\">‾</mo></mover></math>"
   },
   {
    "section": "Complex numbers",
@@ -1709,7 +1709,7 @@
    "topic_de": "Konjugiert komplex (Stern)",
    "input": "z^*",
    "latex": "z^{\\ast}",
-   "mathml": "<math><msup><mi>z</mi><mo lspace=\"0em\" rspace=\"0em\">∗</mo></msup></math>"
+   "mathml": "<math><msup><mi>z</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-sml-pad\">∗</mo></msup></math>"
   },
   {
    "section": "Text in formulas",
@@ -1727,7 +1727,7 @@
    "topic_de": "Texteinschub in Formel",
    "input": "x in RR \"mit\" x > 0",
    "latex": "x \\in \\mathbb{R}\\;\\text{mit}\\;x > 0",
-   "mathml": "<math><mrow><mi>x</mi><mo>∈</mo></mrow><mrow><mi>ℝ</mi><mspace width=\"0.2778em\"></mspace><mtext>mit</mtext><mspace width=\"0.2778em\"></mspace><mi>x</mi><mo>&gt;</mo></mrow><mrow><mn>0</mn></mrow></math>"
+   "mathml": "<math><mrow><mi>x</mi><mo>∈</mo><mi>ℝ</mi><mspace width=\"0.2778em\"></mspace><mtext>mit</mtext><mspace width=\"0.2778em\"></mspace><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math>"
   },
   {
    "section": "Text in formulas",
@@ -1736,7 +1736,7 @@
    "topic_de": "Lücke (rot gesetzt)",
    "input": "5 - ?",
    "latex": "5 - \\class{else-gap}{\\text{?}}",
-   "mathml": "<math><mrow><mn>5</mn><mo>−</mo></mrow><mrow><mtext class=\"else-gap\">?</mtext></mrow></math>"
+   "mathml": "<math><mrow><mn>5</mn><mo>−</mo><mtext class=\"else-gap\">?</mtext></mrow></math>"
   },
   {
    "section": "Text in formulas",
@@ -1745,7 +1745,7 @@
    "topic_de": "Lücke im Exponenten",
    "input": "x^(5*?)",
    "latex": "x^{5 \\cdot \\class{else-gap}{\\text{?}}}",
-   "mathml": "<math><msup><mi>x</mi><mrow><mn>5</mn><mo>⋅</mo><mtext class=\"else-gap\">?</mtext></mrow></msup></math>"
+   "mathml": "<math><msup><mi>x</mi><mrow class=\"tml-sml-pad\"><mn>5</mn><mo>⋅</mo><mtext class=\"else-gap\">?</mtext></mrow></msup></math>"
   },
   {
    "section": "Greek letters",
@@ -1781,7 +1781,7 @@
    "topic_de": "Griechisch Ω",
    "input": "Omega",
    "latex": "\\Omega",
-   "mathml": "<math><mrow><mi mathvariant=\"normal\">Ω</mi></mrow></math>"
+   "mathml": "<math><mpadded lspace=\"0\"><mi mathvariant=\"normal\">Ω</mi></mpadded></math>"
   },
   {
    "section": "Greek letters",
@@ -1853,7 +1853,7 @@
    "topic_de": "Lambda (Kurzform groß)",
    "input": "~L",
    "latex": "\\Lambda",
-   "mathml": "<math><mrow><mi mathvariant=\"normal\">Λ</mi></mrow></math>"
+   "mathml": "<math><mpadded lspace=\"0\"><mi mathvariant=\"normal\">Λ</mi></mpadded></math>"
   },
   {
    "section": "Chemistry",
@@ -1880,7 +1880,7 @@
    "topic_de": "Chemisches Ion",
    "input": "Cl^-",
    "latex": "Cl^{-}",
-   "mathml": "<math><mrow><mi>C</mi><msup><mi>l</mi><mo lspace=\"0em\" rspace=\"0em\">−</mo></msup></mrow></math>"
+   "mathml": "<math><mrow><mi>C</mi><msup><mi>l</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-med-pad\">−</mo></msup></mrow></math>"
   },
   {
    "section": "Chemistry",
@@ -1898,7 +1898,7 @@
    "topic_de": "Chemisches Ion (komplex)",
    "input": "SO_4^(2-)",
    "latex": "SO_{4}^{2-}",
-   "mathml": "<math><mrow><mi>S</mi><msubsup><mi>O</mi><mn>4</mn><mrow><mn>2</mn><mo lspace=\"0em\" rspace=\"0em\">−</mo></mrow></msubsup></mrow></math>"
+   "mathml": "<math><mrow><mi>S</mi><msubsup><mi>O</mi><mn>4</mn><mrow class=\"tml-med-pad\"><mn>2</mn><mo lspace=\"0em\" rspace=\"0em\">−</mo></mrow></msubsup></mrow></math>"
   },
   {
    "section": "Chemistry",
@@ -1907,7 +1907,7 @@
    "topic_de": "Chemisches Ion",
    "input": "H_3O^+",
    "latex": "H_{3}O^{+}",
-   "mathml": "<math><mrow><msub><mi>H</mi><mn>3</mn></msub><msup><mi>O</mi><mo lspace=\"0em\" rspace=\"0em\">+</mo></msup></mrow></math>"
+   "mathml": "<math><mrow><msub><mi>H</mi><mn>3</mn></msub><msup><mi>O</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-med-pad\">+</mo></msup></mrow></math>"
   },
   {
    "section": "Chemistry",
@@ -1916,7 +1916,7 @@
    "topic_de": "Chemisches Ion",
    "input": "OH^-",
    "latex": "OH^{-}",
-   "mathml": "<math><mrow><mi>O</mi><msup><mi>H</mi><mo lspace=\"0em\" rspace=\"0em\">−</mo></msup></mrow></math>"
+   "mathml": "<math><mrow><mi>O</mi><msup><mi>H</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-sml-pad\">−</mo></msup></mrow></math>"
   },
   {
    "section": "Chemistry",
@@ -1925,7 +1925,7 @@
    "topic_de": "Ion mit variabler Ladung",
    "input": "A^\"n+\"",
    "latex": "A^{\\text{n+}}",
-   "mathml": "<math><msup><mi>A</mi><mtext>n+</mtext></msup></math>"
+   "mathml": "<math><msup><mi>A</mi><mtext class=\"tml-lrg-pad\">n+</mtext></msup></math>"
   },
   {
    "section": "Chemistry",
@@ -1934,7 +1934,7 @@
    "topic_de": "Reaktionspfeil",
    "input": "A -> B",
    "latex": "A \\to B",
-   "mathml": "<math><mrow><mi>A</mi><mo>→</mo></mrow><mrow><mi>B</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>A</mi><mo>→</mo><mi>B</mi></mrow></math>"
   },
   {
    "section": "Chemistry",
@@ -1943,7 +1943,7 @@
    "topic_de": "Gleichgewichtspfeil",
    "input": "a*A + b*B rlh c*C + d*D",
    "latex": "a \\cdot A + b \\cdot B \\rightleftharpoons c \\cdot C + d \\cdot D",
-   "mathml": "<math><mrow><mi>a</mi><mo>⋅</mo></mrow><mrow><mi>A</mi><mo>+</mo></mrow><mrow><mi>b</mi><mo>⋅</mo></mrow><mrow><mi>B</mi><mo stretchy=\"false\">⇌</mo></mrow><mrow><mi>c</mi><mo>⋅</mo></mrow><mrow><mi>C</mi><mo>+</mo></mrow><mrow><mi>d</mi><mo>⋅</mo></mrow><mrow><mi>D</mi></mrow></math>"
+   "mathml": "<math><mrow><mi>a</mi><mo>⋅</mo><mi>A</mi><mo>+</mo><mi>b</mi><mo>⋅</mo><mi>B</mi><mo stretchy=\"false\">⇌</mo><mi>c</mi><mo>⋅</mo><mi>C</mi><mo>+</mo><mi>d</mi><mo>⋅</mo><mi>D</mi></mrow></math>"
   },
   {
    "section": "Equivalence transformations (step notation)",
@@ -1952,7 +1952,7 @@
    "topic_de": "Schritt: Wurzel ziehen",
    "input": "x=8 |^(1/3)",
    "latex": "x = 8 \\quad \\mid {}^{\\frac{1}{3}}",
-   "mathml": "<math><mrow><mi>x</mi><mo>=</mo></mrow><mrow><mn>8</mn><mspace width=\"1em\"></mspace><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo></mrow><mrow><msup><mrow></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow></math>"
+   "mathml": "<math><mrow><mi>x</mi><mo>=</mo><mn>8</mn><mspace width=\"1em\"></mspace><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo><msup><mrow></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow></math>"
   },
   {
    "section": "Line continuation",
@@ -1961,7 +1961,7 @@
    "topic_de": "Fortsetzung mit =",
    "input": "=2*8",
    "latex": "{} = 2 \\cdot 8",
-   "mathml": "<math><mrow><mrow></mrow><mo>=</mo></mrow><mrow><mn>2</mn><mo>⋅</mo></mrow><mrow><mn>8</mn></mrow></math>"
+   "mathml": "<math><mrow><mrow></mrow><mo>=</mo><mn>2</mn><mo>⋅</mo><mn>8</mn></mrow></math>"
   },
   {
    "section": "Line continuation",
@@ -1970,7 +1970,7 @@
    "topic_de": "Fortsetzung mit <=",
    "input": "<= 5",
    "latex": "{} \\le 5",
-   "mathml": "<math><mrow><mrow></mrow><mo>≤</mo></mrow><mrow><mn>5</mn></mrow></math>"
+   "mathml": "<math><mrow><mrow></mrow><mo>≤</mo><mn>5</mn></mrow></math>"
   },
   {
    "section": "Punctuation at the end of a formula",
@@ -1979,7 +1979,7 @@
    "topic_de": "Punkt am Satzende",
    "input": "f(x) = x^2.",
    "latex": "f(x) = x^{2}\\mathpunct{.}",
-   "mathml": "<math><mrow><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>=</mo></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo lspace=\"0em\" rspace=\"0.1667em\">.</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>=</mo><msup><mi>x</mi><mn class=\"tml-sml-pad\">2</mn></msup><mo lspace=\"0em\" rspace=\"0.1667em\">.</mo></mrow></math>"
   },
   {
    "section": "Punctuation at the end of a formula",
@@ -1988,7 +1988,7 @@
    "topic_de": "Komma im Satz",
    "input": "x = 3,",
    "latex": "x = 3\\mathpunct{,}",
-   "mathml": "<math><mrow><mi>x</mi><mo>=</mo></mrow><mrow><mn>3</mn><mo lspace=\"0em\" rspace=\"0.1667em\">,</mo></mrow></math>"
+   "mathml": "<math><mrow><mi>x</mi><mo>=</mo><mn>3</mn><mo lspace=\"0em\" rspace=\"0.1667em\">,</mo></mrow></math>"
   },
   {
    "section": "Unit and label suffix",
@@ -1997,7 +1997,7 @@
    "topic_de": "Einheit (Bruch)",
    "input": "x [kg/m]",
    "latex": "x\\,\\class{else-unit}{[\\mathrm{kg}/\\mathrm{m}]}",
-   "mathml": "<math><mrow><mi>x</mi><mspace width=\"0.1667em\"></mspace><mrow class=\"else-unit\"><mo form=\"prefix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">[</mo><mrow><mtext></mtext><mi>kg</mi></mrow><mi>/</mi><mrow><mi mathvariant=\"normal\">m</mi></mrow><mo form=\"postfix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">]</mo></mrow></mrow></math>"
+   "mathml": "<math><mrow><mi>x</mi><mspace width=\"0.1667em\"></mspace><mrow class=\"else-unit\"><mo form=\"prefix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">[</mo><mpadded lspace=\"0\"><mi>kg</mi></mpadded><mi>/</mi><mpadded lspace=\"0\"><mi mathvariant=\"normal\">m</mi></mpadded><mo form=\"postfix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">]</mo></mrow></mrow></math>"
   },
   {
    "section": "Unit and label suffix",

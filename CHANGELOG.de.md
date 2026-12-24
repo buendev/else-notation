@@ -2,6 +2,14 @@
 
 [English](CHANGELOG.md) | Deutsch
 
+## 24. Dezember 2026: einfacher und kürzer (Notation und Baustein bleiben bei 1.3.0)
+
+- **Ton:** Die ELSE-Notation versteht sich als Vorschlag und Versuch, nicht als Regelwerk. Die Texte sagen das jetzt auch so.
+- **Vergleich mit LaTeX** steht am Anfang; lange Absätze mit Einzelheiten sind kurzen Hinweisen gewichen.
+- **Übersicht:** Das Bild, das nicht angezeigt wurde, ist entfernt. Die LaTeX-Spalte zeigt wieder jeden Backslash.
+- **Ideen und Kritik** gern per Mail an info@buen.dev statt als Issue.
+- **Vektorpfeil:** kleinere Lücke zwischen Buchstabe und Klammer, zum Beispiel bei vec(r)(t).
+
 ## 15. Dezember 2026: Übersichtsseite
 
 - **Selbst ausprobieren:** Die Übersicht https://buendev.github.io/else-notation/ verweist gleich unter der Überschrift
