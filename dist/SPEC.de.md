@@ -375,5 +375,5 @@ c) log_(10)(1000)
 ## Zu dieser Seite
 
 Ideen und Kritik gern per Mail an [info@buen.dev](mailto:info@buen.dev). Für Entwickler: Die Beispiele
-gibt es auch als Testfälle mit LaTeX und MathML in [conformance.json](conformance.json). Stand: Commit 9a6969d2e6cd.
+gibt es auch als Testfälle mit LaTeX und MathML in [conformance.json](conformance.json). Stand: Commit 32e54fe9c0d6.
 Herausgeber: Knut Büttner. Lizenz dieses Textes: CC BY-ND 4.0.
