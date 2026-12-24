@@ -10,9 +10,7 @@ email to [info@buen.dev](mailto:info@buen.dev).
 
 ## Reporting a vulnerability
 
-Please report a security vulnerability privately through GitHub:
-tab "Security", then "Report a vulnerability"
-(https://github.com/buendev/else-notation/security/advisories/new). Only the publisher sees the report.
+Please report a security vulnerability by email to [info@buen.dev](mailto:info@buen.dev), subject "ELSE notation vulnerability".
 
 Please include:
 
@@ -24,8 +22,8 @@ Please include:
 ## What happens next
 
 The publisher confirms receipt, examines the report and fixes the vulnerability in the source of the component. The fix
-appears with the next release in this repository. After that release the vulnerability is described in a security
-advisory of this repository and in CHANGELOG.md, naming the reporter if they wish.
+appears with the next release in this repository. After that release the vulnerability is described in
+CHANGELOG.md, naming the reporter if they wish.
 
 Only the latest release is supported; fixes are not applied to older releases.
 

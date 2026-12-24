@@ -15,7 +15,7 @@ with reasons for what becomes of it.
 - Ideas, questions and errors are welcome by email to [info@buen.dev](mailto:info@buen.dev).
 - It helps to state the input, the expected result and the reason, for example a school textbook or a braille display.
 - Please no pull requests: the files here are generated anew with every release.
-- Please report vulnerabilities privately, see SECURITY.md.
+- Please report vulnerabilities by email too, see SECURITY.md.
 
 ## 3. What matters
 

@@ -10,9 +10,7 @@ an [info@buen.dev](mailto:info@buen.dev) melden.
 
 ## Sicherheitslücke melden
 
-Eine Sicherheitslücke bitte vertraulich über GitHub melden:
-Reiter „Security“, dann „Report a vulnerability“
-(https://github.com/buendev/else-notation/security/advisories/new). Die Meldung sieht nur der Herausgeber.
+Eine Sicherheitslücke bitte per Mail an [info@buen.dev](mailto:info@buen.dev) melden, Betreff „Sicherheitslücke ELSE-Notation“.
 
 Bitte angeben:
 
@@ -24,8 +22,8 @@ Bitte angeben:
 ## Wie es weitergeht
 
 Der Herausgeber bestätigt den Eingang, prüft die Meldung und behebt die Lücke in der Quelle des Bausteins. Die
-Behebung erscheint mit dem nächsten Release in diesem Repo. Danach beschreibt ein Sicherheitshinweis (Security
-Advisory) dieses Repos die Lücke, ebenso CHANGELOG.de.md, auf Wunsch mit dem Namen der meldenden Person.
+Behebung erscheint mit dem nächsten Release in diesem Repo. Danach beschreibt CHANGELOG.de.md die Lücke,
+auf Wunsch mit dem Namen der meldenden Person.
 
 Unterstützt wird nur das jeweils neueste Release; ältere Releases bekommen keine Korrekturen.
 

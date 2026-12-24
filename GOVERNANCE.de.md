@@ -14,7 +14,7 @@ und begründet, was daraus wird.
 - Ideen, Fragen und Fehler gern per Mail an [info@buen.dev](mailto:info@buen.dev).
 - Hilfreich sind die Eingabe, das erwartete Ergebnis und der Anlass, zum Beispiel ein Schulbuch oder eine Braillezeile.
 - Bitte keine Pull Requests: Die Dateien hier werden bei jedem Release neu erzeugt.
-- Sicherheitslücken bitte vertraulich melden, siehe SECURITY.de.md.
+- Sicherheitslücken bitte ebenfalls per Mail melden, siehe SECURITY.de.md.
 
 ## 3. Worauf es ankommt
 
