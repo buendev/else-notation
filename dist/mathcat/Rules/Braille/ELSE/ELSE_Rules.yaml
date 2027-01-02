@@ -259,6 +259,15 @@
   - t: "°"
 
 -
+  name: else-degree-punctuation
+  # 22°. in one mn: MathCAT splits off "°." as a unit; it is the degree sign and the end of the sentence, not text
+  tag: mi
+  match: "string-length(.)=2 and starts-with(., '°') and contains('.,;:', substring(., 2))"
+  replace:
+  - t: "°"
+  - x: "substring(., 2)"
+
+-
   # z^∗ (conjugate, adjoint) is z^*; elsewhere ∗ is the star operator f ** g
   name: else-star
   tag: mo
@@ -430,6 +439,14 @@
   replace:
   - t: "𝐖not𝐖"
   - x: "*[2]"
+
+-
+  # the same in a longer row, without an mrow of its own: ∼(p∨q) ≡ ...
+  name: else-tilde-not-prefix
+  tag: mo
+  match: "(.='∼' or .='~') and parent::m:mrow and not(preceding-sibling::*) and following-sibling::*[1][not(self::m:mo[.=',' or .=';' or .='.'])]"
+  replace:
+  - t: "𝐖not𝐖"
 
 -
   # ∇f, ∇·F, ∇×F are grad(f), div(F), rot(F)

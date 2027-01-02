@@ -1370,3 +1370,42 @@ fn else_en_empty_set_braces() -> Result<()> {
     test_braille(CODE, expr, r##"set(O/) = set(O/)"##)?;
     return Ok(());
 }
+
+#[test]
+fn else_en_hyphen() -> Result<()> {
+    // MathML as in English textbooks (hyphen): a hyphen in an mtext is the minus sign of ELSE
+    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mtext>-</mtext><mi>y</mi></mrow></math>"##;
+    test_braille(CODE, expr, r##"x-y"##)?;
+    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>40</mn><mo>∘</mo></msup><mtext>-</mtext><msup><mn>50</mn><mo>∘</mo></msup><mtext>-</mtext><msup><mn>90</mn><mo>∘</mo></msup></mrow></math>"##;
+    test_braille(CODE, expr, r##"40°-50°-90°"##)?;
+    return Ok(());
+}
+
+#[test]
+fn else_en_degree_units() -> Result<()> {
+    // MathML as in English textbooks (degree-units): °C and °F, also where MathCAT makes them one character
+    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>25°F</mn></math>"##;
+    test_braille(CODE, expr, r##"25°F"##)?;
+    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>21</mn><mtext>°C</mtext></mrow></math>"##;
+    test_braille(CODE, expr, r##"21°C"##)?;
+    return Ok(());
+}
+
+#[test]
+fn else_en_degree_final_punctuation() -> Result<()> {
+    // MathML as in English textbooks (degree-final-punctuation): the punctuation after the degree sign in one mn is not text
+    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi><mo>=</mo><mn>35°.</mn></mrow></math>"##;
+    test_braille(CODE, expr, r##"B = 35°."##)?;
+    return Ok(());
+}
+
+#[test]
+fn else_en_tilde_not_in_row() -> Result<()> {
+    // MathML as in English textbooks (tilde-not-in-row): a tilde in front of a group is the negation, also in a longer row
+    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext>~</mtext><mo stretchy="false">(</mo><mi>p</mi><mo>∧</mo><mi>q</mi><mo stretchy="false">)</mo><mo>≡</mo><mi>r</mi></mrow></math>"##;
+    test_braille(CODE, expr, r##"not(p and q) -= r"##)?;
+    // in a list of symbols it stays the symbol
+    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∼</mo><mo>,</mo><mo>∨</mo></mrow></math>"##;
+    test_braille(CODE, expr, r##"sim , or"##)?;
+    return Ok(());
+}

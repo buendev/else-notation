@@ -24,6 +24,9 @@
  - "λ": [t: "𝐖~l𝐖"]                      # 0x3bb (lambda is the mapping in ELSE)
  - "ϵ": [t: "𝐖epsilon𝐖"]                 # 0x3f5
  - "–": [t: "-"]                          # 0x2013 (en dash as minus)
+ - "‐": [t: "-"]                          # 0x2010 (hyphen)
+ - "℃": [t: "°C"]                         # 0x2103
+ - "℉": [t: "°F"]                         # 0x2109
  - "​": [t: ""]                           # 0x200b
  - "↔": [t: "<=>"]                        # 0x2194 (ASCIIMath writes harr, which ELSE does not know)
  - "∇": [t: "𝐖nabla𝐖"]                   # 0x2207

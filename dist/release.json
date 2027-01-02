@@ -1,20 +1,20 @@
 {
-  "release": "else-notation/1.3.0+6f5ee8bdd31d",
+  "release": "else-notation/1.3.0+ecb75e22adbd",
   "notationVersion": "1.3.0",
-  "commit": "6f5ee8bdd31d",
+  "commit": "ecb75e22adbd",
   "sha256": {
-    "else-notation.min.js": "2c61d2aa81bd43fce4c4e531d2139784b26b8fd6a912d23ee4537dfa32e0ab1a",
-    "SPEC.md": "cdf164e05ceafe16101b6f0ff78cde4b927f2ce1aa1446b17fc0b78055ddbcba",
-    "SPEC.de.md": "cdae0396e37504107be3bde5520b999ffcf6ed0ffb38375418284a2ea196a984",
-    "conformance.json": "69798fd257e3c2d8580f3e80472f4864678db81c9b7fe849410ad518b2644ffc",
-    "mathcat/Rules/Braille/ELSE/ELSE_Rules.yaml": "fc60b8899a2bbb0ad502c990114e6649ecdeeacb98f89d29438a5aa43cff568f",
+    "else-notation.min.js": "0265610fbc71b86ae96da7415ea60f09b476e17206812130574871fc5c613363",
+    "SPEC.md": "b4f3f418e1550dd4569d042c4a28fa26937bad497578083b0386bd263c12406d",
+    "SPEC.de.md": "18fa2f36c2093e4c086193c03cec7d0e91b209ca0a89853b327f84d26decacbe",
+    "conformance.json": "a73863b2befabb5de44c6d39dd3c2ce5908fb07e45bd03a827b3d1553e5cc541",
+    "mathcat/Rules/Braille/ELSE/ELSE_Rules.yaml": "19f9d7fc41d0671fb9a525ffe2a29ce0fc4ebc5827122c5b925f2fb9a03a57e9",
     "mathcat/Rules/Braille/ELSE/definitions.yaml": "1c0a9a5ade75950d964cf157c3a13db79a9db499bcfca798d7d9a482cca6c808",
     "mathcat/Rules/Braille/ELSE/unicode-full.yaml": "fce682654a38bf1151323781f199ae4921a1fbd424c0a6ae4a8ced899c304c48",
-    "mathcat/Rules/Braille/ELSE/unicode.yaml": "a42bb77484d6243370fa59daeda26de211d77f1ddbc6552c675fcb8829300d7d",
-    "mathcat/mathcat-else.patch": "57f331bca122c4566dcbf3c2c07e90a0a4afe5c21145fe3cac0b223797070519",
-    "mathcat/tests_else.rs": "897ebc8d3b2f4ca816a79fc5112a100aae26cf5e94460c976663cce1e9921716",
+    "mathcat/Rules/Braille/ELSE/unicode.yaml": "dd9238ed943f49b2968b0f5046b4ac1affbe68e4b41de25d06fb9c80c90cdad1",
+    "mathcat/mathcat-else.patch": "6654d5be0701e629771ec149041d7b3f6e9f4f51fcca1418a13004ae794d7282",
+    "mathcat/tests_else.rs": "921f06e19def357e6d3523ba3f607990cfb686eaf85740411d6c8b508d7f7b55",
     "mathcat/braille_cells.rs": "fa4746d13928971896395e8d286ccbad5deb4c0fc2e6ca2798a812bd4caddadf",
     "mathcat/LICENSE-MathCAT.txt": "f8f65c73234f59213ab269286902dea96b3ff5dceaa2e977c882c6da469508d1",
-    "mathcat/README.md": "f2643aa5137e886e49a8a85116124b8f83b05640443327afdef0b6933d3fb865"
+    "mathcat/README.md": "1e258e774b34c89128a18e21efb3f43b913726f94697424a7a436b84aba4d3a2"
   }
 }

@@ -375,5 +375,5 @@ c) log_(10)(1000)
 ## About this page
 
 Ideas and criticism are welcome by email to [info@buen.dev](mailto:info@buen.dev). For developers: the examples
-are also available as test cases with LaTeX and MathML in [conformance.json](conformance.json). As of commit 6f5ee8bdd31d.
+are also available as test cases with LaTeX and MathML in [conformance.json](conformance.json). As of commit ecb75e22adbd.
 Publisher: Knut Büttner. Licence of this text: CC BY-ND 4.0.

@@ -1,30 +1,30 @@
 diff --git a/Cargo.toml b/Cargo.toml
-index e3d42983..8de62d33 100644
+index 26811b67..02ba5566 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -27,7 +27,7 @@ default = ["rules-all"]
+@@ -28,7 +28,7 @@ default = ["rules-all"]
  # These only change what is embedded: without `include-zip`, the Rules directory is read from disk.
  rules-all = ["lang-all", "braille-all"]
- lang-all = ["lang-de", "lang-el", "lang-en", "lang-es", "lang-fi", "lang-fr", "lang-hu", "lang-id", "lang-ja", "lang-nb", "lang-pl", "lang-pt", "lang-ru", "lang-sv", "lang-vi", "lang-zh"]
--braille-all = ["braille-asciimath", "braille-cmu", "braille-french", "braille-latex", "braille-nemeth", "braille-russian", "braille-swedish", "braille-ueb", "braille-vietnam"]
-+braille-all = ["braille-asciimath", "braille-cmu", "braille-else", "braille-french", "braille-latex", "braille-nemeth", "braille-russian", "braille-swedish", "braille-ueb", "braille-vietnam"]
+ lang-all = ["lang-de", "lang-el", "lang-en", "lang-es", "lang-fa", "lang-fi", "lang-fr", "lang-hu", "lang-id", "lang-ja", "lang-nb", "lang-pl", "lang-pt", "lang-ru", "lang-sv", "lang-uz", "lang-vi", "lang-zh"]
+-braille-all = ["braille-asciimath", "braille-cmu", "braille-french", "braille-japanese", "braille-latex", "braille-nemeth", "braille-polish", "braille-russian", "braille-swedish", "braille-ueb", "braille-vietnam"]
++braille-all = ["braille-asciimath", "braille-cmu", "braille-else", "braille-french", "braille-japanese", "braille-latex", "braille-nemeth", "braille-polish", "braille-russian", "braille-swedish", "braille-ueb", "braille-vietnam"]
  lang-de = []
  lang-el = []
  lang-en = []
-@@ -46,6 +46,7 @@ lang-vi = []
+@@ -49,6 +49,7 @@ lang-vi = []
  lang-zh = []
  braille-asciimath = []
  braille-cmu = []
 +braille-else = []
  braille-french = []
+ braille-japanese = []
  braille-latex = []
- braille-nemeth = []
 diff --git a/Rules/Braille/ELSE/ELSE_Rules.yaml b/Rules/Braille/ELSE/ELSE_Rules.yaml
 new file mode 100644
-index 00000000..229e07e1
+index 00000000..7596cf03
 --- /dev/null
 +++ b/Rules/Braille/ELSE/ELSE_Rules.yaml
-@@ -0,0 +1,881 @@
+@@ -0,0 +1,898 @@
 +---
 +# Braille code "ELSE" for MathCAT: ELSE notation, a standard for maths input as text,
 +# first used in a German school. ELSE is ASCIIMath with a few differences: this file only holds the differences and includes the ASCIIMath file.
@@ -286,6 +286,15 @@ index 00000000..229e07e1
 +  - t: "°"
 +
 +-
++  name: else-degree-punctuation
++  # 22°. in one mn: MathCAT splits off "°." as a unit; it is the degree sign and the end of the sentence, not text
++  tag: mi
++  match: "string-length(.)=2 and starts-with(., '°') and contains('.,;:', substring(., 2))"
++  replace:
++  - t: "°"
++  - x: "substring(., 2)"
++
++-
 +  # z^∗ (conjugate, adjoint) is z^*; elsewhere ∗ is the star operator f ** g
 +  name: else-star
 +  tag: mo
@@ -457,6 +466,14 @@ index 00000000..229e07e1
 +  replace:
 +  - t: "𝐖not𝐖"
 +  - x: "*[2]"
++
++-
++  # the same in a longer row, without an mrow of its own: ∼(p∨q) ≡ ...
++  name: else-tilde-not-prefix
++  tag: mo
++  match: "(.='∼' or .='~') and parent::m:mrow and not(preceding-sibling::*) and following-sibling::*[1][not(self::m:mo[.=',' or .=';' or .='.'])]"
++  replace:
++  - t: "𝐖not𝐖"
 +
 +-
 +  # ∇f, ∇·F, ∇×F are grad(f), div(F), rot(F)
@@ -963,10 +980,10 @@ index 00000000..d41e9264
 + - "ℓ": [t: "l"]                          # 0x2113 (script l is an ordinary variable; ASCIIMath writes cc l)
 diff --git a/Rules/Braille/ELSE/unicode.yaml b/Rules/Braille/ELSE/unicode.yaml
 new file mode 100644
-index 00000000..5abec8c5
+index 00000000..c011af9d
 --- /dev/null
 +++ b/Rules/Braille/ELSE/unicode.yaml
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,49 @@
 +---
 +# Braille code "ELSE" for MathCAT: ELSE notation, a standard for maths input as text,
 +# first used in a German school. ELSE is ASCIIMath with a few differences: this file only holds the differences and includes the ASCIIMath file.
@@ -993,6 +1010,9 @@ index 00000000..5abec8c5
 + - "λ": [t: "𝐖~l𝐖"]                      # 0x3bb (lambda is the mapping in ELSE)
 + - "ϵ": [t: "𝐖epsilon𝐖"]                 # 0x3f5
 + - "–": [t: "-"]                          # 0x2013 (en dash as minus)
++ - "‐": [t: "-"]                          # 0x2010 (hyphen)
++ - "℃": [t: "°C"]                         # 0x2103
++ - "℉": [t: "°F"]                         # 0x2109
 + - "​": [t: ""]                           # 0x200b
 + - "↔": [t: "<=>"]                        # 0x2194 (ASCIIMath writes harr, which ELSE does not know)
 + - "∇": [t: "𝐖nabla𝐖"]                   # 0x2207
@@ -1086,40 +1106,33 @@ index 00000000..5848077c
 +    }
 +}
 diff --git a/src/braille.rs b/src/braille.rs
-index ff344422..58eb8e13 100644
+index b0058904..ecc69179 100644
 --- a/src/braille.rs
 +++ b/src/braille.rs
-@@ -271,6 +271,7 @@ fn get_braille_code(code: &str) -> Option<&'static dyn BrailleCode> {
-         "French" => &French,
-         "LaTeX" => &LaTeX,
-         "ASCIIMath" => &AsciiMath,
-+        "ELSE" => &Else,
-         _ => return None,
-     });
+@@ -430,7 +430,7 @@ macro_rules! braille_codes {
+     };
  }
-@@ -286,6 +287,7 @@ struct French;
- #[allow(non_camel_case_types)]
- struct LaTeX;
- struct AsciiMath;
-+struct Else;
  
- impl BrailleCode for Nemeth {
-     fn name(&self) -> &'static str { "Nemeth" }
-@@ -379,6 +381,13 @@ impl BrailleCode for AsciiMath {
-     fn cleanup(&self, pref_manager: Ref<PreferenceManager>, raw_braille: String) -> String { ASCIIMath_cleanup(pref_manager, raw_braille) }
+-braille_codes!(Nemeth, UEB, Vietnam, CMU, Russian, Swedish, Polish, French, Japanese, LaTeX, AsciiMath);
++braille_codes!(Nemeth, UEB, Vietnam, CMU, Russian, Swedish, Polish, French, Japanese, LaTeX, AsciiMath, Else);
+ 
+ /// Look up the implementation for a braille code name. Returns `None` for unknown codes.
+ fn get_braille_code(code: &str) -> Option<&'static dyn BrailleCode> {
+@@ -534,6 +534,13 @@ impl BrailleCode for AsciiMath {
+     fn cleanup(&self, pref_manager: Ref<PreferenceManager>, raw_braille: TrackedBraille) -> TrackedBraille { ASCIIMath_cleanup(pref_manager, raw_braille) }
  }
  
 +/// ELSE notation, a linear maths notation for input as text, first used in a German school (see Rules/Braille/ELSE/). Same text-based output
 +/// pipeline as ASCIIMath: the rules emit U+1D416/U+1D430 as space markers that the cleanup turns into blanks.
 +impl BrailleCode for Else {
 +    fn name(&self) -> &'static str { "ELSE" }
-+    fn cleanup(&self, pref_manager: Ref<PreferenceManager>, raw_braille: String) -> String { ASCIIMath_cleanup(pref_manager, raw_braille) }
++    fn cleanup(&self, pref_manager: Ref<PreferenceManager>, raw_braille: TrackedBraille) -> TrackedBraille { ASCIIMath_cleanup(pref_manager, raw_braille) }
 +}
 +
  // FIX: if 8-dot braille is needed, perhaps the highlights can be shifted to a "highlighted" 256 char block in private space 
  //   they would need to be unshifted for the external world
  fn is_highlighted(ch: char) -> bool {
-@@ -620,7 +629,7 @@ pub fn get_navigation_node_from_braille_position(mathml: Element, position: usiz
+@@ -815,7 +822,7 @@ pub fn get_navigation_node_from_braille_position(mathml: Element, position: usiz
              }
              // We can't know what encoding the user is using for LaTeX and ASCIIMath -- assume 8-dot braille
              let braille_code = PreferenceManager::get().borrow().pref_to_string("BrailleCode");
@@ -1129,10 +1142,10 @@ index ff344422..58eb8e13 100644
              } else {    
                  return match leaf_name {
 diff --git a/src/speech.rs b/src/speech.rs
-index fef14b29..57e3f4a7 100644
+index a883d119..b2e89182 100644
 --- a/src/speech.rs
 +++ b/src/speech.rs
-@@ -292,21 +292,25 @@ pub fn process_include<F>(current_file: &Path, new_file_name: &str, mut read_new
+@@ -368,21 +368,25 @@ pub fn process_include<F>(current_file: &Path, new_file_name: &str, mut read_new
          Err(e) => bail!("process_include: canonicalize failed for {} with message {}", parent_path.unwrap().display(), e),
      };
  
@@ -1162,7 +1175,18 @@ index fef14b29..57e3f4a7 100644
      info!("...processing include: {new_file_name}...");
      let new_file = match crate::shim_filesystem::canonicalize_shim(new_file.as_path()) {
          Ok(buf) => buf,
-@@ -3227,6 +3231,33 @@ mod tests {
+@@ -3399,8 +3403,8 @@ impl<'c, 's:'c, 'r, 'm:'c> SpeechRulesWithContext<'c, 's,'m> {
+             return Ok(self.escape_string_for_safety(String::from(ch)));
+         } else if ('\u{2800}'..='\u{28ff}').contains(&ch) {   // braille -- leave as braille
+             return Ok(self.escape_string_for_safety(String::from(ch)));
+-        } else if matches!(rules.pref_manager.borrow().pref_to_string("BrailleCode").as_str(), "LaTeX" | "ASCIIMath") {
+-            // LaTeX and ASCIIMath are print notations that take any Unicode character (and their
++        } else if matches!(rules.pref_manager.borrow().pref_to_string("BrailleCode").as_str(), "LaTeX" | "ASCIIMath" | "ELSE") {
++            // LaTeX, ASCIIMath, and ELSE are print notations that take any Unicode character (and their
+             // input parsers read it back), so the character is written as is, not spelled in hex
+             return Ok(self.escape_string_for_safety(String::from(ch)));
+         } else {
+@@ -3475,6 +3479,33 @@ mod tests {
  
      use super::*;
  
@@ -1194,14 +1218,14 @@ index fef14b29..57e3f4a7 100644
 +    }
 +
      #[test]
-     fn test_read_statement() {
-         let str = r#"---
+     fn match_uses_only_own_variables() {
+         // Evaluating a rule's variables is slow, so it should only be done before the match if the match uses one of them.
 diff --git a/tests/braille.rs b/tests/braille.rs
-index 86bf80e9..fd7a066c 100644
+index 10f10ef9..7c910c10 100644
 --- a/tests/braille.rs
 +++ b/tests/braille.rs
-@@ -34,6 +34,10 @@ mod braille {
-         mod swedish;
+@@ -42,6 +42,10 @@ mod braille {
+         mod japanese;
      }
  
 +    mod ELSE {
@@ -1213,10 +1237,10 @@ index 86bf80e9..fd7a066c 100644
          mod other;
 diff --git a/tests/braille/ELSE/once.rs b/tests/braille/ELSE/once.rs
 new file mode 100644
-index 00000000..916ed801
+index 00000000..5d5ee66b
 --- /dev/null
 +++ b/tests/braille/ELSE/once.rs
-@@ -0,0 +1,1372 @@
+@@ -0,0 +1,1411 @@
 +// Tests for the braille code "ELSE" (input: MathML as produced by the parser of ELSE notation, without annotations).
 +// The expected values were first obtained with MathCAT 0.7.2 (NVDA 2026.2) and an emulation of the ASCIIMath
 +// cleanup; they pass unchanged against MathCAT main b6bbaec with the rules in Rules/Braille/ELSE
@@ -2587,5 +2611,44 @@ index 00000000..916ed801
 +    test_braille(CODE, expr, r##"A = O/"##)?;
 +    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>{</mo><mi>∅</mi><mo>}</mo></mrow><mo>=</mo><mrow><mo>{</mo><mrow><mo>{</mo><mo>}</mo></mrow><mo>}</mo></mrow></math>"##;
 +    test_braille(CODE, expr, r##"set(O/) = set(O/)"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_hyphen() -> Result<()> {
++    // MathML as in English textbooks (hyphen): a hyphen in an mtext is the minus sign of ELSE
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mtext>-</mtext><mi>y</mi></mrow></math>"##;
++    test_braille(CODE, expr, r##"x-y"##)?;
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>40</mn><mo>∘</mo></msup><mtext>-</mtext><msup><mn>50</mn><mo>∘</mo></msup><mtext>-</mtext><msup><mn>90</mn><mo>∘</mo></msup></mrow></math>"##;
++    test_braille(CODE, expr, r##"40°-50°-90°"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_degree_units() -> Result<()> {
++    // MathML as in English textbooks (degree-units): °C and °F, also where MathCAT makes them one character
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>25°F</mn></math>"##;
++    test_braille(CODE, expr, r##"25°F"##)?;
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>21</mn><mtext>°C</mtext></mrow></math>"##;
++    test_braille(CODE, expr, r##"21°C"##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_degree_final_punctuation() -> Result<()> {
++    // MathML as in English textbooks (degree-final-punctuation): the punctuation after the degree sign in one mn is not text
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi><mo>=</mo><mn>35°.</mn></mrow></math>"##;
++    test_braille(CODE, expr, r##"B = 35°."##)?;
++    return Ok(());
++}
++
++#[test]
++fn else_en_tilde_not_in_row() -> Result<()> {
++    // MathML as in English textbooks (tilde-not-in-row): a tilde in front of a group is the negation, also in a longer row
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext>~</mtext><mo stretchy="false">(</mo><mi>p</mi><mo>∧</mo><mi>q</mi><mo stretchy="false">)</mo><mo>≡</mo><mi>r</mi></mrow></math>"##;
++    test_braille(CODE, expr, r##"not(p and q) -= r"##)?;
++    // in a list of symbols it stays the symbol
++    let expr = r##"<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∼</mo><mo>,</mo><mo>∨</mo></mrow></math>"##;
++    test_braille(CODE, expr, r##"sim , or"##)?;
 +    return Ok(());
 +}
